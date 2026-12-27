@@ -57,6 +57,14 @@ python3 -m http.server -d dist  # open http://localhost:8000
 
 To add a language, copy `i18n/TRANSLATE.md`, replace the translations and run `i18n/from_md.py` on it.
 
+## Thanks
+
+- [Hanboost](https://github.com/Hanboost/T1-Developer-Resources), for the T1 developer resources.
+- [ESP3D](https://github.com/luc-github/ESP3D) by Luc Lebosse, the web server firmware these pages talk to.
+- [Grbl](https://github.com/gnea/grbl) and its contributors, for the motion control these pages command.
+
+These projects do not endorse this one. No files from them are included here.
+
 ## License
 
 GNU General Public License, version 3 or later. See [LICENSE](LICENSE). No warranty.
