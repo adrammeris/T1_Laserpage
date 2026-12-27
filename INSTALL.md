@@ -2,6 +2,8 @@
 
 Do this while the machine is idle. Join the engraver Wi-Fi; the address is `http://192.168.4.1`.
 
+**Upload the `.gz` files as they are. Do not unpack them, rename them or upload `.html` files.**
+
 ## 1. Back up the original page
 
 On a PC on the engraver Wi-Fi (in Windows PowerShell type `curl.exe`):
