@@ -88,15 +88,27 @@ svg.pv{background:#14161a;border-radius:8px;display:block;width:100%;user-select
 'use strict';
 /*COMMON-START (from common.js, the same block is in all three pages; change it there and run build.py) */
 /* Terms of use. Raise v when the text changes, then everybody is asked again. English is the binding text. */
-var TERMS={v:1,date:"2026-12-27",items:[
+var TERMS={v:2,date:"2026-12-28",safety:[
+ "<b>The laser can blind, burn and start a fire.</b> Even the weak positioning light can harm eyes.",
+ "<b>Aim only at the material that you want to engrave or cut.</b> Never at yourself, other people, animals or anything else.",
+ "<b>Keep mirrors, shiny metal, glass and glossy surfaces away from the beam.</b> They can throw it back or sideways, into eyes or onto things that burn.",
+ "<b>The beam goes through glass, clear plastic and thin material.</b> It can burn or injure what is behind or under it.",
+ "<b>Everybody in the room needs goggles made for this laser (445 nm).</b> Sunglasses do not protect.",
+ "<b>Never leave the machine alone while it works.</b> Keep children and animals away, a fire extinguisher near and a hand near the power switch.",
+ "<b>Lifting the machine does not turn the laser off.</b> Do not lift it, turn it over or look under it while the laser is on.",
+ "<b>STOP works only on the engraver Wi-Fi.</b> If the page does not react, switch the power off.",
+ "<b>Do not hand it over.</b> Do not switch the machine on, accept these terms and then give the machine or this device to somebody else. Switch the machine off first. The next person must read and accept the terms on their own device."],items:[
  "This software is free, open source and provided \"as is\", without any warranty. It may contain errors.",
  "It is unofficial. It is not made, checked or approved by Hanboost.",
  "It controls a laser that can cause fire, eye injury, burns and other damage. Its safety functions can fail. They do not replace laser goggles, constant supervision and the power switch.",
- "You decide if and how you use it. You are fully responsible for your actions and for any injury, damage or loss, to yourself, other people and property.",
- "As far as the law allows, the developers, contributors and translators are not liable for any injury, damage or loss caused by this software or its use.",
+ "The person who uses the machine is responsible: the one who holds it, switches it on, gives it a command or accepts these terms. This covers every action and any injury, damage or loss, to yourself, other people, animals and property.",
+ "Whoever accepts these terms is responsible for everything that happens until the machine is switched off, also if another person got access to it, used it wrongly or caused damage.",
+ "As far as the law allows, nobody else is responsible or liable: not the author, the developers, the contributors or the translators.",
  "If you do not agree, do not use this software.",
  "The software is licensed under the GNU General Public License, version 3 or later. Anyone who distributes a changed version must publish its source code under the same license.",
+ "The safety rules are about using the machine. They do not limit your rights to the software under that license.",
  "If a translation differs from the English text, the English text applies."]};
+function safetyHtml(){return'<ul class="terms">'+TERMS.safety.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ul>'}
 function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>'+(Lang.code==="en"?"":'<p class="mu m"><b>English text (binding)</b></p><ol class="terms en" lang="en" translate="no">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>')}
 
 /* Languages. English is written in the pages. A language file (lang-xx.json in the controller storage) lists English texts with their
@@ -105,7 +117,7 @@ function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){retu
    {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
 var Lang=(function(){
  var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
- var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xnvnooy2luy6wmopaq2yxeqa9yieishm7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtt69stqxrjfjjli96hqz66j2tagt84s680jaq71h34oq4rmmmqlvt7kqz813tf7z20z305q52m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2e2zzfboup3ao3blkt9qw3gof8b88880173omwtlkrfook7ruucrn0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr4kd19oefzyr46su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaigsa1lmhbxalatc8wfbgriammdl9va7y1nhip3ffc01axz2q9b8",TOTAL=1213;
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogun93vc",TOTAL=1244;
  function norm(s){return s.replace(/\s+/g," ").trim()}
  function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
@@ -191,7 +203,7 @@ var Lang=(function(){
 Lang.init('create');
 /* T1 Create. Separate drawing page for the Hanboost T1. Talks to the stock firmware only.
    Modules: Cfg, Net, Machine, Files, Store, Doc, Render, Trace, Gcode, View, UI, Screens. */
-const VERSION='0.3.0';
+const VERSION='0.3.1';
 
 /* ---------- Cfg: every command and address in one place ---------- */
 const CMD={status:'?',settings:'$$',info:'[ESP800]',home:'$H',off:'M5',pause:'!',resume:'~',reset:'\x18'};

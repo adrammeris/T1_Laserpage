@@ -21,7 +21,7 @@ class App:
             s.pg.expose_binding("t1rec",lambda src,x:(out.write(json.dumps(x)+"\n"),out.flush()));s.pg.add_init_script(REC)
         s.pg.on("pageerror",lambda e:s.errs.append(str(e)));s.pg.goto(url or serve());s.wait(1500)
         if terms:
-            s.m("localStorage.setItem('t1.terms',JSON.stringify({v:1,date:'2026-12-27 00:00:00'}))")
+            s.m("localStorage.setItem('t1.terms',JSON.stringify({v:2,date:'2026-12-27 00:00:00'}))")
             if lang:s.m("localStorage.setItem('t1.lang','%s');localStorage.setItem('t1.langfile',LANGS['lang-%s.json'].text)"%(lang,lang))
             s.m("go('/')")
         s.wait(2500)
@@ -35,9 +35,15 @@ class App:
             f=s.f
             if f.is_visible("#ask"):
                 x=f.inner_text("#ask")
-                if yes and f.query_selector("#askc") and not f.is_checked("#askc"):f.click("#askc")
+                if yes:
+                    for c in f.query_selector_all("#ask .askck"):c.check()
+                    if f.query_selector("#askw"):f.fill("#askw","confirm")
                 f.click("#asky" if yes else "#askn");return x
             s.wait(100)
         s.pg.wait_for_selector("#dlg:not([hidden])",timeout=1000);x=s.pg.inner_text("#dtx");s.pg.click("#dok" if yes else "#dno");return x
+    def enable(s,yes=True):
+        """Settings: the whole way to manual mode, then its screen on Control."""
+        s.tap("#nav [data-id=settings]");s.wait(300);s.tap("#munlock");s.wait(200);s.ok();s.f.wait_for_selector("#askt:has-text('finished')",timeout=15000);s.tap("#asky" if yes else "#askn");s.wait(400)
+        if yes:s.tap("#nav [data-id=control]");s.wait(200);s.tap("#openm");s.wait(200)
     def m(s,e):return s.pg.evaluate(e)
     def top(s):return s.f.inner_text("#stopbar").replace("\n"," | ")

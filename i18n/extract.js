@@ -36,6 +36,6 @@ for(const p of['main','create','help']){let t=fs.readFileSync(`${D}/pages/${p}.h
  script(js,p);
  if(p==='help'){const d=new JSDOM(t).window.document;d.querySelectorAll('.group').forEach(g=>add(g.textContent,p,'group heading'));d.querySelectorAll('summary').forEach(s=>add(s.textContent,p,'section title'));d.querySelectorAll('details').forEach(x=>html(x.querySelector('.in').innerHTML,p,'section '+x.querySelector('summary').textContent));d.querySelectorAll('details').forEach(x=>x.remove());html(d.body.innerHTML,p,'top and bottom')}
  else html(t.slice(t.indexOf('<body>')+6,a-8),p,'fixed parts')}
-const terms=eval('('+/items:(\[[\s\S]*?\])\};/.exec(fs.readFileSync(D+'/common.js','utf8'))[1]+')');terms.forEach(x=>add(x,'main','Terms of use'));add('English text (binding)','main','Terms of use');add('<b>English text (binding)</b>','main','x');
+const cj=fs.readFileSync(D+'/common.js','utf8'),terms=eval('('+/safety:(\[[\s\S]*?\]),items:/.exec(cj)[1]+')').concat(eval('('+/items:(\[[\s\S]*?\])\};/.exec(cj)[1]+')'));terms.forEach(x=>add(x,'main','Terms of use'));add('English text (binding)','main','Terms of use');add('<b>English text (binding)</b>','main','x');
 fs.writeFileSync(__dirname+'/found.json',JSON.stringify([...out.values()].map(x=>({...x,where:[...x.where]})),null,0));
 console.log(out.size)

@@ -6,7 +6,7 @@ with sync_playwright() as p:
     a=App(p);T=lambda s:s.lower() in a.f.inner_text("body").lower();lm=lambda:a.f.inner_text("#screen")
     ck("connects",'IDLE' in a.f.inner_text("header, #stopbar").upper() if a.f.query_selector("header") else 'IDLE' in a.f.inner_text("body").upper())
     # manual laser
-    a.tap("#openm");a.wait(200);a.tap("#munlock");a.wait(200);a.tap("#askc");a.tap("#asky");a.f.wait_for_selector("#askt:has-text('finished')",timeout=15000);a.tap("#asky");a.wait(300);a.tap("#mstart");q=a.ok();ck("manual asks",'manual laser' in q.lower());a.wait(4000)
+    a.enable();a.tap("#mstart");q=a.ok();ck("manual asks",'manual laser' in q.lower());a.wait(4000)
     ck("manual laser on at 1%",a.m("M.laser&&M.power===10"),a.m("JSON.stringify([M.laser,M.power,M.state])"));ck("Create locked while firing",a.f.is_disabled("#navcreate"))
     a.tap("#stopbar button:has-text('STOP')");a.wait(150);ck("STOP turns laser off",a.m("!M.laser&&M.state==='Idle'"));a.wait(1500)
     ck("disconnected after STOP",a.m("!T1.up()"));a.pg.screenshot(path="/tmp/p1.png");a.pg.click("#bwifi");a.wait(4500);ck("reconnects",a.m("!!T1.ws"))
@@ -32,9 +32,9 @@ with sync_playwright() as p:
     a.tap("#nav [data-id=engrave]");a.wait(800);a.tap("#pnew");a.pg.wait_for_selector("#din:not([hidden])");a.pg.fill("#din","Wood");a.pg.click("#dok");a.wait(1500);ck("preset saved","Wood" in a.m("SDc.f['/t1-presets.json']||''"))
     # page install and roll back
     a.tap("#nav [data-id=settings]");a.wait(300);a.tap("#openf");a.wait(1500);import re
-    t=open("pages/main.html").read().replace('PAGE_VERSION="0.8.0','PAGE_VERSION="0.8.9',1)
+    t=open("pages/main.html").read().replace('PAGE_VERSION="0.9.0','PAGE_VERSION="0.8.9',1)
     a.f.set_input_files("#flup",{"name":"index.html","mimeType":"text/html","buffer":t.encode()});q=a.ok();ck("install asks",'0.8.9' in q,q);a.wait(9000);ck("installed",a.m("Flash1.f['index.html.gz'].text.includes('0.8.9')")and a.m("!!T1.ws"),a.m("T1.log.slice(-6).join('/')"))
-    a.tap("#nav [data-id=settings]");a.wait(300);a.tap("#pgroll");q=a.ok();ck("roll back asks",'0.8.0' in q);a.wait(7000);ck("rolled back",a.m("Flash1.f['index.html.gz'].text===PAGES.main.text"))
+    a.tap("#nav [data-id=settings]");a.wait(300);a.tap("#pgroll");q=a.ok();ck("roll back asks",'0.9.0' in q);a.wait(7000);ck("rolled back",a.m("Flash1.f['index.html.gz'].text===PAGES.main.text"))
     # create -> engrave
     a.tap("#navcreate");a.wait(3500);ck("Create opens",a.m("loc.pathname")=='/create.html' and T("Review and save"));a.f.click("text=+ Text");a.wait(200);a.f.fill("#txt","Hi");a.f.click("text=Review and save");a.wait(3000);a.pg.screenshot(path="/tmp/p5.png")
     a.f.click("button:text-is('Save to SD card')");a.wait(2500);a.f.click("button:text-is('Send to engrave')");a.wait(500);a.f.click("button:text-is('Leave without saving')");a.wait(5000)

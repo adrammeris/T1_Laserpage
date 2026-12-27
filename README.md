@@ -6,15 +6,20 @@ Laser-only web pages for phones and PCs, replacing the stock web page of the Han
 
 ## Safety first
 
-This software controls a laser that can cause fire, eye injury and burns. **You use it at your own risk.** Its safety functions can fail.
+This software controls a laser that can blind, burn and start a fire. **You use it at your own risk.** Its safety functions can fail.
 
-- Wear goggles made for your laser.
-- Never leave the machine working alone.
-- Know where the power switch is, and keep a fire extinguisher near.
-- **STOP and PAUSE work only while your device is on the engraver Wi-Fi.** If the page says "Not connected", use the power switch.
-- Keep tilt protection on. It reacts to the tilt angle, and only while the head moves.
+- **Aim only at the material that you want to engrave or cut.** Never at yourself, other people, animals or anything else.
+- **Keep mirrors, shiny metal, glass and glossy surfaces away from the beam.** They can throw it into eyes or onto things that burn.
+- **The beam goes through glass, clear plastic and thin material.** It can burn or injure what is behind or under it.
+- Everybody in the room needs goggles made for this laser (445 nm). Sunglasses do not protect.
+- Never leave the machine alone while it works. Keep children and animals away, a fire extinguisher near and a hand near the power switch.
+- Lifting the machine does not turn the laser off. Tilt protection reacts only to the tilt angle, and only while the head moves.
+- **STOP and PAUSE work only while your device is on the engraver Wi-Fi.** If the page does not react, use the power switch.
 - The web interface has no login. Anyone on the engraver Wi-Fi can control the machine.
+- Do not accept the terms and then give the machine to somebody else. Switch it off first. The next person must read and accept the terms on their own device.
 - Remove fumes. Never engrave PVC or vinyl.
+
+**Responsibility:** only the person who uses the machine is responsible, the one who holds it, switches it on, gives it a command or accepts the terms. As far as the law allows, nobody else is: not the author, the developers, the contributors or the translators.
 
 ## What it does
 
@@ -22,7 +27,7 @@ This software controls a laser that can cause fire, eye injury and burns. **You 
 - **Create:** make a G-code file from pictures, text and shapes.
 - **Help:** manual, command list, recovery and terms of use.
 - **Languages:** English, and Latvian as an extra file.
-- Manual high-power mode is locked after every start. A laser test must pass before the laser can be used.
+- **Manual high-power mode** is off and hidden after every start, needs a full warning and a light test, and fires at most 10 seconds per block. Laser tests must pass before the laser can be used at all.
 
 ## Tested on
 

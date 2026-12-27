@@ -6,37 +6,40 @@ with sync_playwright() as p:
     print("size",w,h)
     a=App(p,w,h);scr=lambda:a.f.inner_text("#screen");ask=lambda:a.f.is_visible("#ask");vis=lambda s:a.f.is_visible(s);S=lambda n:a.pg.screenshot(path=f"/tmp/s{w}-{n}.png")
     click=lambda i:a.m(f"document.getElementById('{i}').click()")
-    def manual():a.tap("#nav [data-id=control]");a.tap("#openm");a.wait(200)
+    off=lambda:(vis("#munlock") or vis("#mset")) and not vis("#mstart")
+    hidden=lambda:not vis("#openm") and not vis("#manbox")
+    def manual():a.tap("#nav [data-id=settings]");a.wait(300)
     def unlock(yes=True,word=False,stop=False):
-        a.tap("#munlock");a.wait(150)
-        if word:
-            a.tap("#askc");r=a.f.is_disabled("#asky");a.f.fill("#askw","confir");r=r and a.f.is_disabled("#asky");a.f.fill("#askw","Confirm ");ck("needs checkbox and word",r and a.f.is_enabled("#asky"));S("tilt-unlock")
-        else:
-            ck("yes waits for the checkbox",a.f.is_disabled("#asky"));S("warn");a.tap("#askc")
+        if not vis("#munlock"):manual()
+        a.tap("#munlock");a.wait(150);n=len(a.f.query_selector_all("#ask .askck"));ck("three boxes, four without tilt",n==(4 if word else 3),n)
+        ck("starts blocked",a.f.is_disabled("#asky"));S("tilt-unlock" if word else "warn")
+        for c in a.f.query_selector_all("#ask .askck")[:-1]:c.check()
+        a.f.fill("#askw","confirm");ck("one box missing: blocked",a.f.is_disabled("#asky"));a.f.query_selector_all("#ask .askck")[-1].check();a.f.fill("#askw","confir");ck("word missing: blocked",a.f.is_disabled("#asky"));a.f.fill("#askw","Confirm ");ck("all given: enabled",a.f.is_enabled("#asky"))
         a.tap("#asky");a.wait(2500)
         if stop:return
         ck("light test at 1% only",a.m("M.laser&&M.power===10"),a.m("JSON.stringify([M.laser,M.power,M.state])"))
         a.f.wait_for_selector("#askt:has-text('finished')",timeout=15000);ck("laser off when asked",a.m("!M.laser"));S("q")
         a.tap("#asky" if yes else "#askn");a.wait(300)
-    ck("connected idle",'IDLE' in a.f.inner_text("#hdr").upper());ck("control says locked","Locked" in a.f.inner_text("#manst"))
-    manual();ck("locked at start",vis("#munlock") and not vis("#mstart"));S("locked")
+        if yes:S("enabled");a.tap("#nav [data-id=control]");a.wait(200);ck("button shows on Control",vis("#openm"));S("control-on");a.tap("#openm");a.wait(200)
+    ck("connected idle",'IDLE' in a.f.inner_text("#hdr").upper());ck("hidden on Control",hidden() and "manual" not in scr().lower(),scr());S("control")
+    manual();ck("off at start",off());a.f.evaluate("document.getElementById('manset').scrollIntoView({block:'center'})");S("settings")
     a.tap("#munlock");a.wait(150);ck("STOP reachable over the warning",a.f.evaluate("(()=>{const r=document.querySelector('#stopbar button').getBoundingClientRect();return !!document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).closest('#stopbar')})()"));a.tap("#askn");a.wait(150);ck("cancel keeps locked",vis("#munlock") and a.m("!M.laser"))
-    unlock();ck("unlocked",vis("#mstart"));S("open")
-    a.tap("#mstart");a.ok();a.wait(3000);ck("fires",a.m("M.laser&&M.file.includes('t1-run')"));a.tap("#stopbar button:has-text('STOP')");a.wait(200);ck("STOP laser off",a.m("!M.laser"));a.wait(3500);ck("STOP locks",vis("#munlock"),scr());S("stopped")
+    unlock();ck("unlocked",vis("#mstart"));S("open");a.f.fill("#f_manSec","60");a.f.press("#f_manSec","Tab");a.wait(200);ck("60 s typed becomes 10",a.f.input_value("#f_manSec")=="10",a.f.input_value("#f_manSec"))
+    a.tap("#mstart");a.ok();a.wait(3000);ck("fires",a.m("M.laser&&M.file.includes('t1-run')"));ck("counts down from 10 s",int(a.f.inner_text("#mcount").split()[0])<=10,a.f.inner_text("#mcount"));S("live");a.tap("#stopbar button:has-text('STOP')");a.wait(200);ck("STOP laser off",a.m("!M.laser"));a.wait(3500);ck("STOP switches it off",off(),scr());S("stopped")
     click("bwifi");a.wait(5000)
     # stop during the light test
-    unlock(stop=True);a.tap("#stopbar button:has-text('STOP')");a.wait(4000);ck("STOP in test: off, locked, no question",a.m("!M.laser") and not ask() and vis("#munlock"));click("bwifi");a.wait(5000)
+    unlock(stop=True);a.tap("#stopbar button:has-text('STOP')");a.wait(4000);ck("STOP in test: off, locked, no question",a.m("!M.laser") and not ask() and off());click("bwifi");a.wait(5000)
     # ten minutes
     unlock();a.f.evaluate("window.__d=Date.now;Date.now=()=>__d()+590000");a.wait(2500)
-    a.f.evaluate("Date.now=()=>__d()+601000");a.wait(2500);ck("locks after 10 minutes",vis("#munlock") and "10 minutes" in scr(),scr());a.f.evaluate("Date.now=__d");a.wait(1500)
+    a.f.evaluate("Date.now=()=>__d()+601000");a.wait(2500);ck("off after 10 minutes",off() and "10 minutes" in scr(),scr());a.f.evaluate("Date.now=__d");a.wait(1500)
     # power cycle with the page open
-    unlock();a.m("T1.power()");a.wait(1000);ck("power off locks",vis("#munlock"));a.wait(12000);ck("still locked when back",a.m("!!T1.ws") and vis("#munlock"))
+    unlock();a.m("T1.power()");a.wait(1000);ck("power off switches it off",off());a.wait(12000);ck("still locked when back",a.m("!!T1.ws") and off())
     # page change locks
-    unlock();a.tap("#mback");ck("control says unlocked","Unlocked" in a.f.inner_text("#manst"));a.m("go('/')");a.wait(3500);manual();ck("reload locks",vis("#munlock"))
+    unlock();a.tap("#mback");a.wait(150);ck("Control shows it while on",vis("#openm"));a.m("go('/')");a.wait(3500);ck("hidden again after reload",hidden());manual();ck("reload locks",vis("#munlock"))
     # switching tilt off
     unlock();a.tap("#nav [data-id=settings]");a.wait(200);a.tap("#tiltbtn");a.wait(200);ck("tilt off asks",ask());a.tap("#askn");a.wait(300);ck("cancel keeps tilt on",a.m("M.set[42]===1") and a.f.is_checked("#tiltbtn"))
     a.tap("#tiltbtn");a.wait(200);a.f.fill("#askw","confirm");ck("word alone is not enough",a.f.is_disabled("#asky"));a.tap("#askc");S("tilt-off");a.tap("#asky");a.wait(2500);ck("tilt off",a.m("M.set[42]===0") and not a.f.is_checked("#tiltbtn"));ck("chip",vis("#tilt"));a.wait(4000);ck("stays off in this session",a.m("M.set[42]===0"))
-    manual();ck("tilt off locked manual",vis("#munlock") and "OFF" in scr());S("tilt-locked");unlock(word=True);ck("unlocked without tilt, warning stays",vis("#mstart") and "OFF" in scr());S("tilt-open")
+    manual();ck("tilt off switched manual off",off());S("tilt-locked");unlock(word=True);ck("unlocked without tilt, warning stays",vis("#mstart") and "OFF" in scr());S("tilt-open")
     a.tap("#mstart");q=a.ok(False);ck("start names tilt",'tilt protection is off' in q.lower())
     # engrave
     a.tap("#nav [data-id=engrave]");a.wait(2500);a.f.select_option("#esel","/coaster.nc");a.wait(2500)

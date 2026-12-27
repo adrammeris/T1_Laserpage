@@ -73,7 +73,7 @@ def md(C,out,meta):
         o.append('')
     open(out,'w',encoding='utf-8').write('\n'.join(o))
 if __name__=='__main__':
-    META={'code':'lv','name':'Latviešu','version':'1','translator':'Claude, not yet reviewed','for':'main 0.8.0, Create 0.3.0'}
+    META={'code':'lv','name':'Latviešu','version':'2','translator':'Claude, not yet reviewed','for':'main 0.9.0, Create 0.3.1'}
     if os.path.exists(FIX):
         f=json.load(open(FIX,encoding='utf-8'));META.update(f['meta'])
         for c in C:c['lv']=f['texts'].get(c['en'],c['lv'])

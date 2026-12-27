@@ -76,6 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:5px 6px;bord
 #note{position:sticky;top:calc(81px + env(safe-area-inset-top,0px));z-index:7;display:flex;flex-direction:row;align-items:center;gap:10px;margin-bottom:12px}#note span{flex:1}#note button{flex:none;min-width:64px}
 @media print{body{background:#fff;padding:0}body>*{display:none!important}#prn{display:block!important;color:#000;text-align:center;font:16px sans-serif}#prn .qr{width:70mm;margin:4mm auto}#prn section{margin-bottom:10mm;break-inside:avoid}}
 .enl{float:right;min-height:30px;min-width:38px;margin:0 0 2px 10px;padding:0 8px;font-size:12px;font-weight:700;background:none;color:inherit;border:1px solid currentColor;border-radius:7px;opacity:.8}
+.grp{display:grid;gap:10px}.warn p{margin:0}.warn p+p{margin-top:6px}
 #ask .enl{align-self:flex-end;float:none;margin:0 0 -30px}#ask h2{padding-right:46px}.terms{margin:0;padding-left:20px;font-size:14px}.terms li{margin:6px 0}.terms.en{color:var(--mu);font-size:13px}
 .legal{font-size:13.5px;margin:0;border-top:1px solid var(--ln);padding-top:10px}.lk{min-height:36px;padding:0;border:0;background:none;color:var(--am);text-decoration:underline;font-weight:600}
 </style></head><body>
@@ -86,15 +87,27 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:5px 6px;bord
 "use strict";
 /*COMMON-START (from common.js, the same block is in all three pages; change it there and run build.py) */
 /* Terms of use. Raise v when the text changes, then everybody is asked again. English is the binding text. */
-var TERMS={v:1,date:"2026-12-27",items:[
+var TERMS={v:2,date:"2026-12-28",safety:[
+ "<b>The laser can blind, burn and start a fire.</b> Even the weak positioning light can harm eyes.",
+ "<b>Aim only at the material that you want to engrave or cut.</b> Never at yourself, other people, animals or anything else.",
+ "<b>Keep mirrors, shiny metal, glass and glossy surfaces away from the beam.</b> They can throw it back or sideways, into eyes or onto things that burn.",
+ "<b>The beam goes through glass, clear plastic and thin material.</b> It can burn or injure what is behind or under it.",
+ "<b>Everybody in the room needs goggles made for this laser (445 nm).</b> Sunglasses do not protect.",
+ "<b>Never leave the machine alone while it works.</b> Keep children and animals away, a fire extinguisher near and a hand near the power switch.",
+ "<b>Lifting the machine does not turn the laser off.</b> Do not lift it, turn it over or look under it while the laser is on.",
+ "<b>STOP works only on the engraver Wi-Fi.</b> If the page does not react, switch the power off.",
+ "<b>Do not hand it over.</b> Do not switch the machine on, accept these terms and then give the machine or this device to somebody else. Switch the machine off first. The next person must read and accept the terms on their own device."],items:[
  "This software is free, open source and provided \"as is\", without any warranty. It may contain errors.",
  "It is unofficial. It is not made, checked or approved by Hanboost.",
  "It controls a laser that can cause fire, eye injury, burns and other damage. Its safety functions can fail. They do not replace laser goggles, constant supervision and the power switch.",
- "You decide if and how you use it. You are fully responsible for your actions and for any injury, damage or loss, to yourself, other people and property.",
- "As far as the law allows, the developers, contributors and translators are not liable for any injury, damage or loss caused by this software or its use.",
+ "The person who uses the machine is responsible: the one who holds it, switches it on, gives it a command or accepts these terms. This covers every action and any injury, damage or loss, to yourself, other people, animals and property.",
+ "Whoever accepts these terms is responsible for everything that happens until the machine is switched off, also if another person got access to it, used it wrongly or caused damage.",
+ "As far as the law allows, nobody else is responsible or liable: not the author, the developers, the contributors or the translators.",
  "If you do not agree, do not use this software.",
  "The software is licensed under the GNU General Public License, version 3 or later. Anyone who distributes a changed version must publish its source code under the same license.",
+ "The safety rules are about using the machine. They do not limit your rights to the software under that license.",
  "If a translation differs from the English text, the English text applies."]};
+function safetyHtml(){return'<ul class="terms">'+TERMS.safety.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ul>'}
 function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>'+(Lang.code==="en"?"":'<p class="mu m"><b>English text (binding)</b></p><ol class="terms en" lang="en" translate="no">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>')}
 
 /* Languages. English is written in the pages. A language file (lang-xx.json in the controller storage) lists English texts with their
@@ -103,7 +116,7 @@ function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){retu
    {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
 var Lang=(function(){
  var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
- var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xnvnooy2luy6wmopaq2yxeqa9yieishm7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtt69stqxrjfjjli96hqz66j2tagt84s680jaq71h34oq4rmmmqlvt7kqz813tf7z20z305q52m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2e2zzfboup3ao3blkt9qw3gof8b88880173omwtlkrfook7ruucrn0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr4kd19oefzyr46su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaigsa1lmhbxalatc8wfbgriammdl9va7y1nhip3ffc01axz2q9b8",TOTAL=1213;
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogun93vc",TOTAL=1244;
  function norm(s){return s.replace(/\s+/g," ").trim()}
  function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
@@ -186,7 +199,7 @@ var Lang=(function(){
   ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]})};
  return L})();
 /*COMMON-END*/
-var PAGE_VERSION="0.8.0 (languages, terms of use)";
+var PAGE_VERSION="0.9.0 (safety texts, manual mode hidden)";
 
 /* Command reference table. Every firmware command lives here. If testing shows a command is wrong, change it here only.
    tested:false means not yet confirmed on the machine. {x} {y} {f} {s} {d} are filled in when the command is sent. */
@@ -213,7 +226,7 @@ var ALARMS={1:"hard limit",2:"soft limit",3:"reset while moving",4:"probe fail",
    All other keys live in the browser and can be saved to a file on the SD card. */
 var Store={
  d:{areaX:55,areaY:55,stepX:1,stepY:1,jogSpeed:300,jogMin:10,jogMax:1000,relX:0,relY:0,
-    posPct:1,lightSec:4,limitPct:30,limitSec:10,alignFeed:1000,alignRepeats:3,manPct:1,manSec:10,pf:100,ps:100,laserOk2:0},
+    posPct:1,lightSec:4,alignFeed:1000,alignRepeats:3,manPct:1,manSec:10,pf:100,ps:100,laserOk2:0},
  mem:{},
  isMem:function(k){return k.indexOf("man")===0||k==="pf"||k==="ps"},
  has:function(k){if(this.isMem(k))return k in this.mem;try{return localStorage.getItem("t1."+k)!==null}catch(e){return false}},
@@ -223,8 +236,8 @@ var Store={
  set:function(k,v){if(this.isMem(k)){this.mem[k]=v;return}try{localStorage.setItem("t1."+k,String(v))}catch(e){}},
  del:function(k){if(this.isMem(k)){delete this.mem[k];return}try{localStorage.removeItem("t1."+k)}catch(e){}}
 };
-var KEYS=["areaX","areaY","stepX","stepY","jogSpeed","jogMin","jogMax","posPct","lightSec","limitPct","limitSec","alignFeed","alignRepeats"];
-var LABELS={areaX:"area width",areaY:"area depth",stepX:"step X",stepY:"step Y",jogSpeed:"jog speed",jogMin:"lowest jog speed",jogMax:"highest jog speed",posPct:"positioning light power",lightSec:"light time",limitPct:"time-limit level",limitSec:"time limit",alignFeed:"align speed",alignRepeats:"align passes"};
+var KEYS=["areaX","areaY","stepX","stepY","jogSpeed","jogMin","jogMax","posPct","lightSec","alignFeed","alignRepeats"];
+var LABELS={areaX:"area width",areaY:"area depth",stepX:"step X",stepY:"step Y",jogSpeed:"jog speed",jogMin:"lowest jog speed",jogMax:"highest jog speed",posPct:"positioning light power",lightSec:"light time",alignFeed:"align speed",alignRepeats:"align passes"};
 
 /* Safety rules. Position is measured from home (front-left corner). Returns a message when a move is not allowed. */
 var Safety={
@@ -322,9 +335,21 @@ Exec.go=function(path,kind,o){
   logLine("#","run "+path+" ("+kind+")");raw("[ESP220]"+path);draw()})};
 Exec.runText=function(text,kind,o){
  var m=Exec.refuse();if(m)return Promise.resolve({ok:false,reason:m});
- var stops=S.stops;Exec.writing=true;draw();logLine("#","writing "+RUNFILE+" to the SD card");
- return SD.write(RUNFILE,text).then(function(){Exec.writing=false;if(S.stops!==stops){SD.del("/",RUNFILE,false);draw();return{ok:false,reason:"stopped"}}return Exec.go("/"+RUNFILE,kind,o)},
+ var stops=S.stops;Exec.writing=true;LS.set("runLeft",true);draw();logLine("#","writing "+RUNFILE+" to the SD card");
+ return SD.write(RUNFILE,text).then(function(){Exec.writing=false;if(S.stops!==stops){runClean();draw();return{ok:false,reason:"stopped"}}return Exec.go("/"+RUNFILE,kind,o)},
   function(){Exec.writing=false;return{ok:false,reason:"could not write the file to the SD card"}})};
+/* The laser file must not stay on the card: another app could run it. The mark in the browser stays until the card confirms that the file is gone,
+   so it is also removed on the next connection, after a reload or a power cut. */
+async function runClean(){
+ function gone(t){var j=JSON.parse(t);if(!Array.isArray(j.files))throw 0;return!j.files.some(function(f){return String(f.name).replace(/^\//,"")===RUNFILE})}
+ if(!S.ws||S.ws.readyState!==1||S.state==="Disconnected")return;
+ var ok=false,n;
+ for(n=0;n<3&&!ok;n++){
+  try{ok=gone((await SD.del("/",RUNFILE,false)).text)}catch(e){try{ok=(await SD.list("/")).files.every(function(f){return f.name!==RUNFILE})}catch(x){}}
+  if(Exec.busy||Exec.writing||S.state==="Disconnected")return;
+  if(!ok){await sleep(1500);if(Exec.busy||Exec.writing||S.state==="Disconnected")return}}
+ if(ok)LS.set("runLeft",false);
+ else note("WARNING: The laser file "+RUNFILE+" could not be removed from the SD card. Do not start it from another app or device: the laser would fire at once. Switch the engraver off and on, then open this page again. You are responsible for what happens.")}
 Exec.fin=function(ok,reason){
  if(!Exec.busy)return;
  if(!ok&&Exec.userStop)reason="stopped";
@@ -332,7 +357,7 @@ Exec.fin=function(ok,reason){
  var keep=Exec.keep,kind=Exec.kind;
  Exec.busy=false;Exec.res=null;
  logLine("#","file run ended: "+(ok?"done":reason));
- if(kind!=="job"&&!keep){if(S.ws&&S.ws.readyState===1&&S.state!=="Disconnected")SD.del("/",RUNFILE,false);else S.leftover=true}
+ if(kind!=="job"&&!keep){runClean()}
  draw();if(r)r(res);else if(res.kind==="job")eJobDone(res)};
 Exec.tick=function(){
  var st=S.state;
@@ -385,7 +410,8 @@ var Hold={on:false,busy:false,from:null,
     else msg=" The position could not be read."}
   }catch(e){}
   Hold.on=false;Hold.busy=false;draw();return msg}};
-function limitSecFor(p,sec){return p>Store.get("limitPct")?Math.min(sec,Store.get("limitSec")):sec}
+/* A manual high-power block is never longer than this, at any power. Not a setting. */
+var MANMAX=10;
 /* The firmware's tilt sensor stops the laser only while the machine reports a movement. During a wait (G4) it does nothing, on or off.
    So the head trembles by 0.05 mm (4 motor steps) instead of waiting, and ends exactly where it began. No G4 while the laser fires. */
 function tremble(x,sec,d){
@@ -433,7 +459,7 @@ async function tiltTest(){
  function say(t){TT.msg=t;tiltUi()}
  if(!tiltSafe())return say("Switch tilt protection on first.");
  var m=Exec.refuse()||(!pollSec()?"Status requests must be on.":"");if(m)return say(m);
- if(!await askSafe({title:"Tilt test",html:'<p>The laser stays <b>off</b>. The head trembles very slightly for 30 seconds.</p><p>During that time, tilt the machine clearly to one side, more than 15 degrees, and hold it. Lifting it straight up does not count.</p>'+mu("It must stop. The connection then drops for about 20 seconds, which is normal."),yes:"Start test",calm:true}))return;
+ if(!await askSafe({title:"Tilt test",html:'<p>The laser stays <b>off</b>. The head trembles very slightly for 30 seconds.</p><p>During that time, tilt the machine clearly to one side, more than 15 degrees, and hold it. Lifting it straight up does not count.</p>'+mu("It must stop. The connection then drops for about 20 seconds, which is normal."),yes:"Start test",calm:true,legal:true}))return;
  m=Exec.refuse();if(m)return say(m);
  say("Tilt the machine now.");Hold.begin();
  var r=await Exec.runText(lightText(0,30,"tilt test, no laser"),"tilttest",{expect:32,min:30}),ok=r.reason==="the machine was tilted";
@@ -445,14 +471,14 @@ async function tiltTest(){
  say(r.ok?"The sensor did not react. Do not rely on tilt protection.":"Tilt test failed: "+r.reason+". Do not rely on tilt protection.")}
 function moveTest(){
  var m=Safety.checkPoint(25,25);if(m)return tmsg(m);
- if(!S.homed&&!confirm("The machine is not homed, so positions may be wrong. Run the move test anyway?"))return;
+ if(!S.homed&&!confirm("The machine is not homed, so positions may be wrong. Run the move test anyway?\n\nYou are responsible for what happens."))return;
  tmsg("Running the move test...");
  Exec.runText("; move test, no laser\nM5\nG21\nG90\nG94\nG1 X25 Y25 F300\nG1 X0 Y0 F300\nM5\n","movetest",{expect:Math.ceil(2*Math.hypot(25,25)/300*60)+3}).then(function(r){
   if(r.ok){S.moveOk=true;LS.set("tMove",true);tmsg("Move test finished. If the head moved 25 mm diagonally and back and the connection stayed up, the test passed. Run the STOP test next.")}
   else tmsg("Move test failed: "+r.reason);testUi()})}
 async function lightTest(){
  if(!S.stopOk&&Store.get("laserOk2")!==1)return tmsg("Run the move test and the STOP test first.");
- if(!await askSafe({title:"WARNING: Light test",html:"<ul><li>The laser turns on at 1% for 4 seconds, then off by itself.</li><li>Wear laser goggles and point the laser at a safe surface.</li><li>Keep your hand near the power switch.</li></ul>",yes:"Start light test",legal:true}))return;
+ if(!await askSafe({title:"WARNING: Light test",html:"<ul><li>The laser turns on at 1% for 4 seconds, then off by itself.</li><li>Wear laser goggles. Put scrap material under the laser.</li><li>Keep your hand near the power switch.</li></ul>"+AIMS,yes:"Start light test",legal:true}))return;
  tmsg("Light test running...");
  Hold.begin();Exec.runText(lightText(1,4,"positioning light test"),"lighttest",{laser:true,expect:6,min:4}).then(async function(r){Hold.end();
   if(!r.ok){tmsg("Light test failed: "+r.reason);testUi();return}
@@ -465,22 +491,25 @@ async function lightTest(){
    legal (adds the responsibility line), keep (stays open when the connection drops). Resolves to true or false.
    STOP, a lost connection and Cancel answer false. */
 var askRes=null,askKeep=false;
-var LEGAL='<div class="legal"><p style="margin:0">By continuing, I take full responsibility for this action and for any injury or damage it causes.</p><button type="button" class="lk" data-terms>Full terms</button><div hidden>'+'</div></div>';
+/* Short forms of the safety rules. The full list is TERMS.safety. */
+var AIMS='<p><b>Aim only at your material.</b> Never at yourself, other people, animals or anything else. Mirrors, shiny, glass and clear surfaces can send the beam into eyes.</p>';
+var RESP="You are responsible for everything that the laser and the machine do.";
+var LEGAL='<div class="legal"><p style="margin:0"><b>I am responsible, nobody else.</b> By continuing, I take full responsibility for this action and for any injury or damage, also if another person uses the machine.</p><button type="button" class="lk" data-terms>Full terms</button><div hidden>'+'</div></div>';
 /* The terms open in place: going to Help would reload the page and lock the manual laser. */
 function legalBind(root){Array.prototype.forEach.call(root.querySelectorAll("[data-terms]"),function(b){b.onclick=function(){var d=b.nextElementSibling;if(!d.firstChild)d.innerHTML=termsHtml();d.hidden=!d.hidden}})}
 function askEnd(v){if(!askRes)return;var f=askRes;askRes=null;el("ask").hidden=true;el("ask").innerHTML="";el("screen").inert=false;el("nav").inert=false;f(v)}
 function askSafe(o){
  askEnd(false);
  return new Promise(function(res){
-  askRes=res;askKeep=!!o.keep;var word=o.word?Lang.tr(o.word):"";var a=el("ask");
+  askRes=res;askKeep=!!o.keep;var ck=[].concat(o.check||[]);var word=o.word?Lang.tr(o.word):"";var a=el("ask");
   a.innerHTML='<section class="box'+(o.calm?" calm":"")+'" role="dialog" aria-modal="true" aria-labelledby="askt"><h2 id="askt" tabindex="-1">'+o.title+'</h2>'+o.html+
-   (o.check?'<label class="chk"><input id="askc" type="checkbox"><span>'+o.check+'</span></label>':"")+
+   ck.map(function(t,i){return'<label class="chk"><input id="askc'+(i||"")+'" class="askck" type="checkbox"><span>'+t+'</span></label>'}).join("")+
    (o.word?'<div><label for="askw">Type &quot;'+esc(word)+'&quot; to continue</label><input id="askw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>':"")+
    (o.legal?LEGAL:"")+row(o.no===false?"":btn("askn",o.no||"Cancel"),btn("asky",o.yes,o.calm?"act":"danger"))+'</section>';
   a.hidden=false;a.scrollTop=0;el("screen").inert=true;el("nav").inert=true;el("askt").focus();
-  function good(){return(!o.check||el("askc").checked)&&(!o.word||[o.word,word.toLowerCase()].indexOf(el("askw").value.trim().toLowerCase())>=0)}
+  function good(){return qsa("#ask .askck").every(function(c){return c.checked})&&(!o.word||[o.word,word.toLowerCase()].indexOf(el("askw").value.trim().toLowerCase())>=0)}
   function ui(){el("asky").disabled=!good()}
-  if(o.check)el("askc").onchange=ui;
+  qsa("#ask .askck").forEach(function(c){c.onchange=ui});
   if(o.word){el("askw").oninput=ui;el("askw").onkeydown=function(e){if(e.key==="Enter")this.blur()}}
   legalBind(a);if(o.no!==false)el("askn").onclick=function(){askEnd(false)};el("asky").onclick=function(){if(good())askEnd(true)};ui()})}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")askEnd(false)});
@@ -490,7 +519,7 @@ function termsOk(){var t=LS.get("terms",null);return!!(t&&t.v===TERMS.v)}
 async function termsGate(){
  while(!termsOk()){
   Lng.want=true;
-  var q=askSafe({title:"Terms of use",html:'<div class="fbtn" id="tlang" translate="no"></div>'+termsHtml(),check:"I have read the terms, I agree, and I am responsible for how I use this machine.",yes:"Agree and continue",no:false,calm:true,keep:true});lngUi();
+  var q=askSafe({title:"WARNING: Read this first",html:'<div class="fbtn" id="tlang" translate="no"></div><h3>Safety rules</h3>'+safetyHtml()+'<h3>Terms of use</h3>'+termsHtml(),check:["I have read and understood the safety rules and the terms, and I agree.","I am responsible for everything that happens with the machine, also if another person gets access to it."],yes:"Agree and continue",no:false,calm:true,keep:true});lngUi();
   if(await q)LS.set("terms",{v:TERMS.v,date:stamp(new Date())});
   else await sleep(50)}
  Lng.want=false}
@@ -513,7 +542,7 @@ async function lngList(){
 async function lngAdd(f){
  function say(t){Lng.msg=t;lngUi()}
  try{var j=Lang.parse(await unzip(await f.arrayBuffer())),n="lang-"+j.code+".json.gz",m=Exec.refuse();if(m)return say("The file was not added. "+m);
-  if(!await askSafe({title:"Add this language?",html:"<p><b translate=no>"+esc(j.name||lngName(j.code))+"</b></p><p>Translations made by others can contain mistakes, also in warnings. EN next to a warning shows the English original.</p>",yes:"Add",calm:true}))return;
+  if(!await askSafe({title:"Add this language?",html:"<p><b translate=no>"+esc(j.name||lngName(j.code))+"</b></p><p>Translations made by others can contain mistakes, also in warnings. EN next to a warning shows the English original.</p>",yes:"Add",calm:true,legal:true}))return;
   say("Saving...");await Flash.put(n,await zip(JSON.stringify(j)));Lng.list=null;Lng.msg="";await lngUse(j.code)
  }catch(e){say("The file was not added: "+(e&&e.message||"error")+".")}}
 async function lngUse(c){
@@ -547,21 +576,21 @@ function tiltWatch(){
 /* One warning with a checkbox before a job while the protection is off. */
 function tiltAsk(what){
  if(tiltSafe())return Promise.resolve(true);
- return askSafe({title:"WARNING: Tilt protection is off",legal:true,html:(S.tilt===0?'':'<p><b>'+tiltWarn()+'</b></p>')+'<p>The laser keeps firing if the machine is tilted or falls over. The beam can then hit eyes, skin or start a fire.</p>'+mu("You can switch it on in Settings, Machine."),
+ return askSafe({title:"WARNING: Tilt protection is off",legal:true,html:(S.tilt===0?'':'<p><b>'+tiltWarn()+'</b></p>')+'<p>The laser keeps firing if the machine is tilted or falls over. The beam can then hit eyes, skin or start a fire.</p>'+AIMS+mu("You can switch it on in Settings, Machine."),
   check:"The machine stands firmly and nobody will move it. I stay next to it.",yes:what||"Continue"})}
 
 /* Manual high-power mode: a short block file is run again for as long as you keep pressing Acknowledge.
    Locked at every page start. It opens only after a safety question and a light test, and locks again after STOP, a restart,
    a lost connection, a change of the tilt protection to off, or 10 minutes without use. Nothing of this is stored. */
 var MANIDLE=600;
-var Man={on:false,acked:false,len:0,pct:0,msg:"",tm:null,open:false,tiltOk:false,testing:false,used:0,n:0,why:"It is locked after every start."};
-function manShow(){if(S.tab==="manual")show("manual")}
+var Man={on:false,acked:false,len:0,pct:0,msg:"",tm:null,open:false,tiltOk:false,testing:false,used:0,n:0,why:"It is switched off after every start."};
+function manShow(){if(S.tab==="manual")show("manual");manSet()}
 function manUi(){
  var b=el("mack");if(!b||!Man.on)return;
  var left=Math.max(0,Math.ceil(Man.len-(Date.now()-Exec.t0)/1000));if(!Exec.busy)left=Man.len;
  el("mcount").textContent=left+" s";el("mbar").value=left/Man.len*100;
  b.textContent=Man.acked?"Acknowledged":"Acknowledge";b.disabled=Man.acked}
-Man.lock=function(why){Man.n++;if(!Man.open)return;Man.open=false;Man.tiltOk=false;Man.why=why;logLine("#","manual laser locked: "+why);if(!Man.on)manShow();manState()};
+Man.lock=function(why){Man.n++;if(!Man.open)return;Man.open=false;Man.tiltOk=false;Man.why=why;Man.msg="";logLine("#","manual laser switched off: "+why);if(!Man.on)manShow();manState()};
 /* A controller that was switched off and on may leave a dead connection open, so fresh status readings are required too. */
 Man.live=function(){return!!(pollSec()&&Date.now()-(S.stAt||0)<pollSec()*1000+5000)};
 Man.gate=function(){return laserGate()||(!pollSec()?"Status requests must be on (Settings, Console and connection).":"")||Exec.refuse()||(!Man.live()?"The engraver does not answer. Wait or reload the page.":"")};
@@ -570,32 +599,43 @@ Man.watch=function(){
  if(Date.now()-Man.used>MANIDLE*1000)Man.lock("It was not used for "+MANIDLE/60+" minutes.");
  else if(!Man.live()&&!Net.busy)Man.lock("The engraver stopped answering.")};
 setInterval(Man.watch,2000);
-function manState(){var e=el("manst");if(e)e.textContent=Man.open?"Unlocked. It locks after "+MANIDLE/60+" minutes without use.":"Locked. Opening it needs a safety check and a light test."}
-var MANRISK='<ul><li>Full set power for the whole block, even if the head does not move. It can start a fire.</li><li>Wear goggles made for this laser. Everyone in the room needs them.</li><li>Nothing that burns or reflects near the beam. No hands in the beam.</li><li>Stay next to the machine with a hand near the power switch. STOP works only on the engraver Wi-Fi.</li></ul>';
+/* Control shows manual mode only while it is on. It is switched on in Settings, Laser safety. */
+function manState(){var e=el("manbox");if(e)e.hidden=!Man.open;manSet()}
+function manSet(){
+ var d=el("manset");if(!d)return;
+ var m=Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"";
+ if(Man.open)d.innerHTML='<b>Manual mode is on.</b>'+m+mu("The button is now on Control. It switches off after "+MANIDLE/60+" minutes without use.")+row(btn("mgo","Open manual laser","danger"),btn("moff","Switch off"));
+ else d.innerHTML='<b>Off</b>'+mu(esc(Man.why))+mu("For handheld engraving or cutting at high power, at most "+MANMAX+" seconds per block. Hidden on Control until you enable it here.")+
+  '<ol class="steps"><li>Read the whole warning, tick every box and type <b>confirm</b>.</li><li>The laser fires at 1% for 4 seconds where the head is now. Put scrap material under it.</li><li>Answer if it went off by itself.</li></ol>'+
+  btn("munlock",Man.testing?"Light test running":"Enable manual high-power mode","danger big",Man.testing)+m+
+  mu("It switches off after STOP, a restart, a lost connection, a tilt, a reload (also after opening Create or Help) or "+MANIDLE/60+" minutes without use. Then you start again from step 1.");
+ if(Man.open){el("mgo").onclick=function(){show("manual")};el("moff").onclick=function(){Man.msg="";Man.lock("You switched it off.")}}
+ else el("munlock").onclick=Man.unlock}
+var MANRISK='<ul><li>Full set power for the whole block, even if the head does not move. It can start a fire.</li><li>In this mode <b>you</b> aim the laser. The page cannot see where it points.</li><li>No hands in the beam. Nothing that burns near it.</li></ul>';
 Man.unlock=async function(){
  function say(t){Man.msg=t;manShow()}
  if(Man.testing||Man.open)return;
  var g=Man.gate();if(g)return say(g);
  var safe=tiltSafe();
- if(!await askSafe({title:"DANGER: Manual laser",legal:true,html:(safe?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>')+MANRISK+'<p>Next: a light test. The laser fires at 1% for 4 seconds where the head is now.</p>',
-  check:safe?"I have read the warning. Goggles are on and the area is clear.":"I have read the warning. Goggles are on, the area is clear and I accept working without tilt protection.",word:safe?"":"confirm",yes:"Start light test"}))return;
+ if(!await askSafe({title:"DANGER: Enable manual high-power mode",legal:true,html:(safe?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>')+MANRISK+safetyHtml()+'<p>Next: a light test. The laser fires at 1% for 4 seconds where the head is now.</p>',
+  check:["I have read and understood the whole warning.","Goggles are on. No people, animals, mirrors, shiny or clear surfaces are near the beam.","I am responsible for everything that happens, also if another person uses the machine."].concat(safe?[]:["I accept working without tilt protection."]),word:"confirm",yes:"Start light test"}))return;
  g=Man.gate()||(safe&&!tiltSafe()?"Tilt protection was switched off. Start again.":"");if(g)return say(g);
  var n=Man.n;Man.testing=true;Hold.begin();say("Light test running: 1% for 4 seconds.");
  var r=await Exec.runText(lightText(1,4,"manual mode light test"),"mantest",{laser:true,expect:6,min:4}),x=await Hold.end();
  Man.testing=false;
- if(!r.ok||n!==Man.n)return say("Light test failed: "+(r.reason||"interrupted")+". Manual mode stays locked."+x);
+ if(!r.ok||n!==Man.n)return say("Light test failed: "+(r.reason||"interrupted")+". Manual mode stays off."+x);
  say("");
  var yes=await askSafe({title:"Light test finished",html:'<p>Did the laser come on for about 4 seconds and go off <b>by itself</b>?</p>'+mu("If the laser is still on, switch the power off now. The answer &quot;No&quot; locks the laser completely until the three tests in Settings pass again."),yes:"Yes, it went off",no:"No",calm:true});
- if(n!==Man.n)return say("Interrupted. Manual mode stays locked.");
+ if(n!==Man.n)return say("Interrupted. Manual mode stays off.");
  if(!yes){laserLock();return say("The laser is locked. Check the machine, then run the three tests in Settings.")}
- if(safe&&!tiltSafe())return say("Tilt protection was switched off. Manual mode stays locked.");
- Man.open=true;Man.tiltOk=!safe;Man.used=Date.now();logLine("#","manual laser unlocked"+(safe?"":", tilt protection off"));say(x.trim());manState()};
+ if(safe&&!tiltSafe())return say("Tilt protection was switched off. Manual mode stays off.");
+ Man.open=true;Man.tiltOk=!safe;Man.used=Date.now();logLine("#","manual laser enabled"+(safe?"":", tilt protection off"));say(x.trim());manState()};
 function laserLock(){Store.set("laserOk2",0);S.moveOk=S.stopOk=false;LS.set("tMove",false);LS.set("tStop",false);Man.lock("The laser was locked.")}
 Man.start=async function(){
- function no(){Man.watch();var g=Man.open?Man.gate():"Manual mode is locked.";if(g){Man.msg=g;manShow()}return g}
+ function no(){Man.watch();var g=Man.open?Man.gate():"Manual mode is off.";if(g){Man.msg=g;manShow()}return g}
  if(no())return;
- var p=Store.get("manPct"),len=limitSecFor(p,Store.get("manSec"));
- if(!await askSafe({title:"DANGER: Start the manual laser?",html:(tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+"</b></div>")+"<p>The laser fires at <b>"+p+"%</b> power in blocks of "+len+" s. It stops after a block unless you press Acknowledge during it.</p><p>Goggles on, area clear, hand near the power switch?</p>",yes:"Start laser",legal:true}))return;
+ var p=Store.get("manPct"),len=Math.max(1,Math.min(MANMAX,Math.round(+Store.get("manSec"))||1));
+ if(!await askSafe({title:"DANGER: Start the manual laser?",html:(tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+"</b></div>")+"<p>The laser fires at <b>"+p+"%</b> power in blocks of "+len+" s. It stops after a block unless you press Acknowledge during it.</p>"+AIMS+"<p>Goggles on, nobody near the beam, hand near the power switch?</p>",yes:"Start laser",legal:true}))return;
  if(no())return;
  Man.used=Date.now();Man.on=true;Man.acked=false;Man.len=len;Man.pct=p;Man.msg="";clearInterval(Man.tm);Man.tm=setInterval(manUi,250);Hold.begin();manShow();
  Exec.runText(lightText(p,len,"manual block"),"manual",{laser:true,keep:true,expect:len+2,min:len}).then(Man.after)};
@@ -603,7 +643,7 @@ Man.after=function(r){
  if(Man.on&&r.ok&&Man.acked){Man.acked=false;Exec.go("/"+RUNFILE,"manual",{laser:true,keep:true,expect:Man.len+2,min:Man.len}).then(Man.after);manUi();return}
  Man.end(r.ok?"Time ran out. Laser is off.":r.reason==="stopped"?"Stopped. Laser is off.":"Stopped: "+r.reason+".")};
 Man.end=async function(msg){Man.on=false;Man.used=Date.now();clearInterval(Man.tm);Man.msg=msg;
- if(S.state!=="Disconnected")SD.del("/",RUNFILE,false);else S.leftover=true;
+ runClean();
  var e=Hold.end();manShow();draw();Man.msg=msg+await e;manShow()};
 Man.test=async function(){
  function say(t){Man.msg=t;manShow()}
@@ -632,7 +672,7 @@ function openWs(url){
  S.ws=ws;ws.binaryType="arraybuffer";
  ws.onopen=function(){if(S.ws!==ws)return;S.state="Connected";S.needClear=true;S.tilt=null;S.tiltChk=true;S.tiltAt=Date.now();logLine("#","connected");
   if(Q.link&&!Q.read){Q.read=true;setTimeout(function(){if(!sdBusy()&&E.sel===Q.link)eSelect(Q.link)},1500)}linkOpen();send("info");send("settings");draw();
-  if(S.leftover)setTimeout(function(){if(S.leftover&&S.ws===ws&&ws.readyState===1&&!sdBusy()){S.leftover=false;SD.del("/",RUNFILE,false)}},4000);
+  if(LS.get("runLeft",false))setTimeout(function(){if(S.ws===ws&&ws.readyState===1&&!sdBusy()&&!Exec.writing)runClean()},4000);
   if(LS.get("sdBoot",false)&&!S.sdTried){S.sdTried=true;sdLoad({}).then(sdFirst)}};
  ws.onmessage=function(m){if(S.ws===ws)lines(typeof m.data==="string"?m.data:new TextDecoder().decode(m.data))};
  ws.onclose=function(ev){if(S.ws!==ws)return;
@@ -805,8 +845,8 @@ register("control","Control",function(){
   '<div class="row end">'+fld("Step X (mm)","stepX",0.01,55,0.1)+fld("Step Y (mm)","stepY",0.01,55,0.1)+'</div>',
   sld("Move speed","jogSpeed",Store.get("jogMin"),Store.get("jogMax"),10,"mm/min"),'<hr><h3>Go to position</h3>',
   '<div class="row end"><div class="fd"><label for="gx">X (mm)</label><input id="gx" type="number" inputmode="decimal" step="0.1" min="0"></div><div class="fd"><label for="gy">Y (mm)</label><input id="gy" type="number" inputmode="decimal" step="0.1" min="0"></div>'+btn("go","Go","act")+'</div>',btn("relzero","Set your zero here"))+
- box("Laser",'<h3>Positioning light</h3>',sld("Power","posPct",0.1,5,0.1,"%",0.5),sld("Time","lightSec",1,30,1,"s"),row(btn("light","Light on","act"),btn("loff","Laser off")),'<div id="lmsg"></div>',mu("5% at most. For more power, use manual mode."),
-  '<hr><h3>Manual high-power mode</h3>',btn("openm","Open manual laser","danger"),mu("","manst"))+
+ box("Laser",'<h3>Positioning light</h3>',sld("Power","posPct",0.1,5,0.1,"%",0.5),sld("Time","lightSec",1,30,1,"s"),row(btn("light","Light on","act"),btn("loff","Laser off")),'<div id="lmsg"></div>',mu("5% at most."),'<div class="box warn">'+AIMS+'<p>'+RESP+'</p></div>',
+  '<div id="manbox" class="grp" hidden><hr><h3>Manual high-power mode</h3>'+btn("openm","Open manual laser","danger")+mu("It is on. You can switch it off in Settings, Laser safety.")+'</div>')+
  box("Last job",'<p class="num" id="lastjob" style="margin:0;font-size:14px">'+esc(S.lastLog?"Last job: "+S.lastLog:"No job read yet. It shows after you open Engrave or Files.")+'</p>',btn("openlast","Open in Engrave","",!LS.get("last","")))
 },function(){
  qsa("[data-m]").forEach(function(b){b.onclick=function(){var d=b.dataset.m.split(",");moveBy(+d[0]*Store.get("stepX"),+d[1]*Store.get("stepY"))}});
@@ -935,7 +975,7 @@ async function eStart(){
  else eConfirm()}
 async function eConfirm(){
  var ok=E.tiltOk;E.tiltOk=false;if(!ok&&!await tiltAsk("Continue"))return eRender();
- if(await askSafe({title:"WARNING: Start engraving?",html:'<p class="nm"><b translate="no">'+esc(eName(E.sel))+"</b></p>"+(LS.get("frame",true)?"":"<p>Framing is off.</p>")+(Store.get("pf")!==100||Store.get("ps")!==100?"<p>Speed "+Store.get("pf")+"%, power "+Store.get("ps")+"%.</p>":"")+"<p>The laser starts at once. Goggles on, material in place, nothing that burns nearby. Stay next to the machine.</p>",yes:"Start engraving",legal:true}))eRun();
+ if(await askSafe({title:"WARNING: Start engraving?",html:'<p class="nm"><b translate="no">'+esc(eName(E.sel))+"</b></p>"+(LS.get("frame",true)?"":"<p>Framing is off.</p>")+(Store.get("pf")!==100||Store.get("ps")!==100?"<p>Speed "+Store.get("pf")+"%, power "+Store.get("ps")+"%.</p>":"")+"<p>The laser starts at once. Goggles on, material in place, nothing that burns nearby. Stay next to the machine.</p>"+AIMS,yes:"Start engraving",legal:true}))eRun();
  else{E.stage=E.stage==="aligned"?"aligned":"idle";eRender()}}
 function eRun(){
  var m=laserGate()||Exec.refuse();if(m){E.msg=m;return eRender()}
@@ -1029,7 +1069,7 @@ register("engrave","Engrave",function(){
  function mb(m){return'<button data-mode="'+m[0]+'"'+(m[0]===mode?' class="on" aria-pressed="true"':"")+'>'+m[1]+'</button>'}
  if(fr){fh=row(MODES.slice(0,3).map(mb).join(""))+row(MODES.slice(3).map(mb).join(""));
   if(mode==="sweep")fh+='<div class="row end"><div class="fd"><label for="eax">Sweep along</label><select id="eax"><option value="x"'+(ax==="x"?" selected":"")+'>X</option><option value="y"'+(ax==="y"?" selected":"")+'>Y</option></select></div><div class="fd"><label for="epos">At '+(ax==="x"?"Y":"X")+' (mm, blank = center)</label><input id="epos" type="number" step="0.1" value="'+esc(LS.get("sweepPos",""))+'"></div></div>';
-  fh+=sld("Framing speed","alignFeed",50,1000,50,"mm/min")+sld("Passes","alignRepeats",1,10,1,"")+btn("ealign","Trace now","",busy||!G||!G.has)+mu("Uses the positioning light power, "+Math.min(5,Store.get("posPct"))+"%.")}
+  fh+=sld("Framing speed","alignFeed",50,1000,50,"mm/min")+sld("Passes","alignRepeats",1,10,1,"")+btn("ealign","Trace now","",busy||!G||!G.has)+mu("Uses the positioning light power, "+Math.min(5,Store.get("posPct"))+"%.")+'<div class="box warn">'+AIMS+'<p>'+RESP+'</p></div>'}
  h+=box("Preset",'<div class="fd"><label for="ppick">Use preset</label><select id="ppick"><option value="">None</option>'+Presets.list.map(function(p,i){return'<option value="'+i+'"'+(p.name===E.pname?" selected":"")+'>'+esc(p.name)+'</option>'}).join("")+'</select></div>',
   sld("Speed","pf",10,200,1,"%",10),sld("Power","ps",10,200,1,"%",10),mu("Percent of the values in the file."),'<hr><h3>Framing</h3>',
   '<label class="chk"><input id="eframe" type="checkbox"'+(fr?" checked":"")+'><span>Trace the outline before the job</span></label>',fh,'<hr>',
@@ -1115,7 +1155,7 @@ register("ready","Save as ready job",function(){
 var L={file:"",bad:"",read:false};
 function linkRead(){var m=/[?&]engrave=([^&]+)/.exec(location.search),n="";if(!m)return;
  try{n=decodeURIComponent(m[1].replace(/\+/g," "))}catch(e){}
- if(n&&!/[\/\\\x00-\x1f]/.test(n)&&GEXT.test(n))L.file="/"+n;else L.bad="The link does not name a G-code file."}
+ if(n&&!/[\/\\\x00-\x1f]/.test(n)&&GEXT.test(n)&&n.toLowerCase()!==RUNFILE)L.file="/"+n;else L.bad="The link does not name a G-code file."}
 function linkOpen(){
  if(!L.file||L.read)return;L.read=true;
  setTimeout(async function(){
@@ -1164,7 +1204,7 @@ register("quick","Quick start",function(){
  var o=E.ready,busy=Q.busy||Exec.busy||Exec.writing,bm=E.G?eBoundsMsg():"";
  return box("Ready job",'<b class="nm" style="font-size:22px">'+esc(eName(E.sel)||"No job")+'</b>',E.loading?mu("Reading the file..."):E.gErr?mu("The job could not be read from the SD card. Check the name and the connection, then open it again."):E.G?prevHtml()+mu(esc(infoText())+(o?" "+esc(quickText(o)):"")):"",bm?'<div class="box blocked">'+esc(bm)+'</div>':"")+
   (E.msg?'<div class="box warn" role="status">'+esc(E.msg)+'</div>':"")+
-  btn("qstart","Start engraving","act huge",busy||!o||!E.G||!!bm)+mu("Goggles on and material in place? STOP works only while this device is on the engraver Wi-Fi. Without it, use the power switch.")+LEGAL.replace("By continuing","By starting")+
+  btn("qstart","Start engraving","act huge",busy||!o||!E.G||!!bm)+mu("Goggles on and material in place? STOP works only while this device is on the engraver Wi-Fi. Without it, use the power switch.")+'<div class="box warn">'+AIMS+'</div>'+LEGAL.replace("By continuing","By starting")+
   row(btn("qcodes","QR codes","",!E.sel),btn("qfull","Open the full page"))
 },function(){
  if(jobOn()){runBind();return eUpdate()}
@@ -1247,7 +1287,7 @@ function sdFirst(){if(S.sdUsed)return;S.sdUsed=true;return Flags.load().then(boo
 /* On first use of the card: remove a temporary run file left over from an earlier session, and read the last job log line. */
 function bootCleanup(){
  return SD.list("/").then(function(j){
-  if(!Exec.busy&&(j.files||[]).some(function(f){return f.name===RUNFILE}))return SD.del("/",RUNFILE,false)}).catch(function(){}).then(loadLastLog).then(function(){if(S.tab==="control")show("control")})}
+  if(!Exec.busy&&(j.files||[]).some(function(f){return f.name===RUNFILE}))return runClean()}).catch(function(){}).then(loadLastLog).then(function(){if(S.tab==="control")show("control")})}
 
 /* ---- Files (SD card) ---- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1280,7 +1320,7 @@ function fkey(n){return F.path+n}
 function fRender(){if(S.tab==="files")show("files")}
 function fVisible(){
  var l=F.list.filter(function(f){
-  if(F.path==="/"&&f.name===Flags.name&&!f.dir)return false;
+  if(F.path==="/"&&(f.name===Flags.name||f.name===RUNFILE)&&!f.dir)return false;
   return f.dir||F.all||GEXT.test(f.name)});
  l.sort(function(a,b){return a.dir!==b.dir?(a.dir?-1:1):a.name.toLowerCase()<b.name.toLowerCase()?-1:1});
  return l}
@@ -1370,14 +1410,14 @@ async function changeTilt(on){
  if(on){if(!await tiltSet(true))note("Tilt protection could not be switched on. Wait until the machine is idle and try again.");return}
  show("settings");
  var m=Exec.refuse();if(m)return note("Tilt protection was not changed. "+m);
- if(!await askSafe({title:"WARNING: Switch tilt protection off?",legal:true,html:'<ul><li>The laser keeps firing if the machine is tilted or falls over.</li><li>The beam can then hit eyes or skin, or start a fire.</li><li>Manual mode locks and has to be opened again.</li></ul>'+mu("The page switches the protection on again after a restart, a reload or a new connection. A job started from another app before that runs without it."),
+ if(!await askSafe({title:"WARNING: Switch tilt protection off?",legal:true,html:'<ul><li>The laser keeps firing if the machine is tilted or falls over.</li><li>The beam can then hit eyes or skin, or start a fire.</li><li>Manual mode switches off and has to be enabled again.</li></ul>'+mu("The page switches the protection on again after a restart, a reload or a new connection. A job started from another app before that runs without it."),
   check:"I have read the warning. The machine stands firmly and I stay next to it.",word:"confirm",yes:"Switch off"}))return;
  m=Exec.refuse();if(m)return note("Tilt protection was not changed. "+m);
  if(!await tiltSet(false))note("Tilt protection was not switched off.")}
 function conHtml(full){
  return'<pre id="clog" aria-label="Console log"'+(full?' class="full"':"")+'></pre>'+row(btn("cpause","Pause"),btn("cclear","Clear"),btn("cfull",full?"Close":"Full screen"))+
  '<div class="row end"><div class="fd" style="flex:3"><label for="cin">Command</label><input id="cin" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send"></div>'+btn("csend","Send","act")+'</div>'+
- mu("Commands sent here skip the area check, the laser lock and all confirmations.")}
+ mu("Commands sent here skip the area check, the laser lock and all confirmations. You are responsible for what they do.")}
 register("settings","Settings",function(){
  var rows=Object.keys(CMD).map(function(k){var c=CMD[k].c;if(Array.isArray(c))c=c.join(" + ");
   return"<tr><td>"+k+"</td><td>"+esc(printable(c))+"</td><td>"+(CMD[k].tested?"tested":CMD[k].stock?"as stock page":"not tested")+"</td></tr>"}).join("");
@@ -1388,7 +1428,7 @@ register("settings","Settings",function(){
   '<label class="chk"><input id="csd" type="checkbox"'+(LS.get("sdBoot",false)?" checked":"")+'><span>Read the SD card on connect (after a reload)</span></label>',btn("ctab","Command table"),'<div id="ctable" hidden><table>'+rows+'</table></div>')+
  box("Machine",'<div class="row end">'+fld("Area width X (mm)","areaX",1,55,0.5)+fld("Area depth Y (mm)","areaY",1,55,0.5)+'</div>','<div class="row end">'+fld("Slowest move (mm/min)","jogMin",1,1000,10)+fld("Fastest move (mm/min)","jogMax",1,1000,10)+'</div>',
   '<label class="chk"><input id="tiltbtn" type="checkbox"'+(S.tilt===1?" checked":"")+(S.tilt===null?" disabled":"")+'><span>Tilt protection</span><span class="mu" style="flex:none">'+(S.tilt===1?"On":S.tilt===0?"Off, the laser can fire when tilted":"Not read yet")+'</span></label>',mu("Off is only for now: the page switches it on again after a restart or reload."))+
- box("Laser safety",'<div class="row end">'+fld("Limit block time above (%)","limitPct",0,100,0.5)+fld("Longest block (s)","limitSec",1,600,1)+'</div>','<hr><h3>Laser tests</h3>',mu("","tstate"),row(btn("tmove","1. Move"),btn("tstop","2. STOP"),btn("tlight","3. Light")),'<div id="tmsg"></div>',btn("tlock","Lock the laser"),'<hr><h3>Tilt test, no laser</h3>',mu("","tilst"),btn("ttilt","Run tilt test"),'<div id="tiltmsg"></div>','<hr><h3>Manual high-power mode</h3>',mu("","manst"))+
+ box("Laser safety",'<h3>Laser tests</h3>',mu("","tstate"),row(btn("tmove","1. Move"),btn("tstop","2. STOP"),btn("tlight","3. Light")),'<div id="tmsg"></div>',btn("tlock","Lock the laser"),'<hr><h3>Tilt test, no laser</h3>',mu("","tilst"),btn("ttilt","Run tilt test"),'<div id="tiltmsg"></div>','<hr><h3>Manual high-power mode</h3><div id="manset" class="grp"></div>')+
  box("Save and backup",'<h3>Settings on the SD card</h3>',mu("","sdstat"),row(btn("sdsave","Save","act"),btn("sdrest","Restore")),'<hr><h3>Backup file on this device</h3>',mu("Settings, presets and favorites in one file."),row(btn("cfgs","Save file"),'<label class="btn">Load file<input id="cfgl" type="file" accept=".json" hidden></label>'),'<div id="cfgmsg"></div>')+
  box("Web page and storage",mu("Page "+PAGE_VERSION+"<br>Firmware "+esc(S.fw||"not read yet")),row(btn("pgback","Back up page"),btn("pgroll","Roll back")),'<label class="btn act">Install new page<input id="pgfile" type="file" accept=".gz,.html" hidden></label>','<div id="pgmsg"></div>',btn("openf","Files in the controller storage"))+
  box("Terms of use",mu("Accepted: "+(LS.get("terms",{}).date||"not yet")+"."),'<button type="button" class="lk" data-terms style="text-align:left">Full terms</button><div hidden></div>')},
@@ -1485,7 +1525,7 @@ function pageUpdate(f){return pageRun(async function(){
  var v=verOf(t),u=new Uint8Array(buf);
  if(!confirm("Install this page: "+v+"?\n\nInstalled now: "+PAGE_VERSION+"\nThe installed page is backed up to the SD card first."+(v==="unknown page"?"\n\nWarning: this is not a version of the laser page.":"")))throw new Error("cancelled");
  if(!Page.failed){
-  try{await backupMake()}catch(e){if(!confirm("The backup failed: "+(e.message||"error")+".\n\nInstall anyway, without a way to roll back?"))throw new Error("cancelled, nothing was changed")}}
+  try{await backupMake()}catch(e){if(!confirm("The backup failed: "+(e.message||"error")+".\n\nInstall anyway, without a way to roll back?\n\nYou are responsible for what happens."))throw new Error("cancelled, nothing was changed")}}
  await pageInstall(t,u[0]===0x1f&&u[1]===0x8b?new Blob([buf]):await zip(t))})}
 function pageRollback(){return pageRun(async function(){
  pmsg("Reading the backup...");var t=await backupRead();
@@ -1508,7 +1548,7 @@ register("flash","Flash files",function(){
    if(Flash.list.some(function(x){return x.name===f.name})&&!confirm("Replace "+f.name+" in the flash storage?"))return;
    await Flash.put(f.name,f);pmsg("Uploaded "+f.name+".")})};
  qsa("[data-fd]").forEach(function(b){b.onclick=function(){var n=b.dataset.fd;
-  if(!confirm("Delete "+n+" from the flash storage?"+(n===PAGE?"\n\nWARNING: this is the web page you are using. It will be gone after a reload, until a new one is uploaded.":"")))return;
+  if(!confirm("Delete "+n+" from the flash storage?"+(n===PAGE?"\n\nWARNING: this is the web page you are using. It will be gone after a reload, until a new one is uploaded.\n\nYou are responsible for what happens.":"")))return;
   run(async function(){await Flash.del(n);pmsg("Deleted "+n+".")})}});
  if(!Flash.list&&!Flash.err)run(Flash.load);pmsg(Page.msg)
 },true);
@@ -1559,19 +1599,15 @@ register("manual","Manual laser",function(){
  if(Man.on)return'<section class="box live"><h2>Manual high-power mode</h2><div style="text-align:center"><div class="num" id="mcount" style="font-size:72px;font-weight:700;line-height:1.1"></div>'+mu("until the laser turns off")+'</div><progress id="mbar" max="100" value="100"></progress>'+
   btn("mack","Acknowledge","act","")+mu("Press once during each block to run another "+Man.len+" s. The head stays where it is.")+row('<span class="mu">Power <b style="color:var(--tx)">'+Man.pct+'%</b></span>','<span class="mu" style="text-align:right">Block <b style="color:var(--tx)">'+Man.len+' s</b></span>')+'</section>';
  var busy=Exec.busy||Exec.writing||Hold.busy;
- if(!Man.open)return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",'<div class="top"><b style="font-size:18px">Locked</b>'+LOCK.replace(/"12"/g,'"22"')+'</div>',mu(esc(Man.why)),
-  tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b></div>',
-  '<ol class="steps"><li>Read the safety warning and tick the box'+(tiltSafe()?"":', then type <b>confirm</b>')+'.</li><li>The laser fires at 1% for 4 seconds where the head is now. Put scrap material under it.</li><li>Answer if it went off by itself.</li></ol>',
-  btn("munlock",Man.testing?"Light test running":"Unlock manual laser","danger big",busy||Man.testing),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",
-  mu("It locks again after STOP, a restart, a lost connection, a reload (also after opening Create or Help) or "+MANIDLE/60+" minutes without use."));
- return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is moved.</div>','<div class="box warn">Goggles on. Never leave the laser alone. Full power for the whole block can start a fire.</div>',sld("Power","manPct",0.1,100,0.1,"%",5),sld("Block time","manSec",2,60,1,"s"),mu("Above "+Store.get("limitPct")+"% a block is "+Store.get("limitSec")+" s at most. You can change this limit in Settings."),
+ if(!Man.open)return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",'<div class="top"><b style="font-size:18px">Off</b>'+LOCK.replace(/"12"/g,'"22"')+'</div>',mu(esc(Man.why)),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",mu("To use it again, enable it from the start in Settings, Laser safety."),btn("mset","Go to Settings","act"));
+ return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>','<div class="box warn">'+AIMS+'<p>Goggles on. Never leave the laser alone. Full power for the whole block can start a fire.</p><p>'+RESP+'</p></div>',sld("Power","manPct",0.1,100,0.1,"%",5),sld("Block time","manSec",1,MANMAX,1,"s"),mu("At most "+MANMAX+" seconds per block, at any power."),
   btn("mstart","Start manual laser","act big",busy),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",mu("Asks before it starts. Runs one block, then stops unless you press Acknowledge. The head stays where it is."),
-  '<hr><h3>Check without the laser</h3>',mu("Runs a 2 second block with the laser off and checks that the head did not move."),btn("mtest","Test: head stays in place","",busy),'<hr>',btn("mlock","Lock manual laser"))
+  '<hr><h3>Check without the laser</h3>',mu("Runs a 2 second block with the laser off and checks that the head did not move."),btn("mtest","Test: head stays in place","",busy),'<hr>',btn("mlock","Switch off manual mode"))
 },function(){
  if(Man.on){el("mack").style.minHeight="120px";el("mack").style.fontSize="24px";el("mack").onclick=function(){Man.acked=true;manUi()};return manUi()}
  el("mback").onclick=function(){show("control")};
- if(!Man.open){el("munlock").onclick=Man.unlock;return}
- el("mstart").onclick=Man.start;el("mtest").onclick=Man.test;el("mlock").onclick=function(){Man.msg="";Man.lock("You locked it.")};
+ if(!Man.open){el("mset").onclick=function(){show("settings");el("manset").scrollIntoView({block:"center"})};return}
+ el("mstart").onclick=Man.start;el("mtest").onclick=Man.test;el("mlock").onclick=function(){Man.msg="";Man.lock("You switched it off.")};
  qsa("#screen input,#screen .sl button").forEach(function(i){i.addEventListener(i.tagName==="BUTTON"?"click":"input",function(){Man.used=Date.now()})})
 },true);
 
@@ -1657,7 +1693,7 @@ window.addEventListener("pageshow",function(e){if(e.persisted&&S.left){S.left=fa
 
 Lang.init("main");
 function show(id){
- if(S.tab==="manual"&&id!=="manual"&&!Man.testing)Man.msg="";
+ if(/^(manual|settings)$/.test(S.tab)&&!/^(manual|settings)$/.test(id)&&!Man.testing)Man.msg="";
  S.tab=id;S.jobView=jobOn();var sc=Screens.filter(function(s){return s.id===id})[0];
  el("screen").innerHTML=sc.render();
  bindInputs();

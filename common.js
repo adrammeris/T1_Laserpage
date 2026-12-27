@@ -1,14 +1,26 @@
 /*COMMON-START (from common.js, the same block is in all three pages; change it there and run build.py) */
 /* Terms of use. Raise v when the text changes, then everybody is asked again. English is the binding text. */
-var TERMS={v:1,date:"2026-12-27",items:[
+var TERMS={v:2,date:"2026-12-28",safety:[
+ "<b>The laser can blind, burn and start a fire.</b> Even the weak positioning light can harm eyes.",
+ "<b>Aim only at the material that you want to engrave or cut.</b> Never at yourself, other people, animals or anything else.",
+ "<b>Keep mirrors, shiny metal, glass and glossy surfaces away from the beam.</b> They can throw it back or sideways, into eyes or onto things that burn.",
+ "<b>The beam goes through glass, clear plastic and thin material.</b> It can burn or injure what is behind or under it.",
+ "<b>Everybody in the room needs goggles made for this laser (445 nm).</b> Sunglasses do not protect.",
+ "<b>Never leave the machine alone while it works.</b> Keep children and animals away, a fire extinguisher near and a hand near the power switch.",
+ "<b>Lifting the machine does not turn the laser off.</b> Do not lift it, turn it over or look under it while the laser is on.",
+ "<b>STOP works only on the engraver Wi-Fi.</b> If the page does not react, switch the power off.",
+ "<b>Do not hand it over.</b> Do not switch the machine on, accept these terms and then give the machine or this device to somebody else. Switch the machine off first. The next person must read and accept the terms on their own device."],items:[
  "This software is free, open source and provided \"as is\", without any warranty. It may contain errors.",
  "It is unofficial. It is not made, checked or approved by Hanboost.",
  "It controls a laser that can cause fire, eye injury, burns and other damage. Its safety functions can fail. They do not replace laser goggles, constant supervision and the power switch.",
- "You decide if and how you use it. You are fully responsible for your actions and for any injury, damage or loss, to yourself, other people and property.",
- "As far as the law allows, the developers, contributors and translators are not liable for any injury, damage or loss caused by this software or its use.",
+ "The person who uses the machine is responsible: the one who holds it, switches it on, gives it a command or accepts these terms. This covers every action and any injury, damage or loss, to yourself, other people, animals and property.",
+ "Whoever accepts these terms is responsible for everything that happens until the machine is switched off, also if another person got access to it, used it wrongly or caused damage.",
+ "As far as the law allows, nobody else is responsible or liable: not the author, the developers, the contributors or the translators.",
  "If you do not agree, do not use this software.",
  "The software is licensed under the GNU General Public License, version 3 or later. Anyone who distributes a changed version must publish its source code under the same license.",
+ "The safety rules are about using the machine. They do not limit your rights to the software under that license.",
  "If a translation differs from the English text, the English text applies."]};
+function safetyHtml(){return'<ul class="terms">'+TERMS.safety.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ul>'}
 function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>'+(Lang.code==="en"?"":'<p class="mu m"><b>English text (binding)</b></p><ol class="terms en" lang="en" translate="no">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>')}
 
 /* Languages. English is written in the pages. A language file (lang-xx.json in the controller storage) lists English texts with their

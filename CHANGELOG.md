@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 (2026-12-28, not released): main page 0.9.0, Create 0.3.1, Help, Latvian version 2
+
+- Manual high-power mode is hidden on Control until it is enabled in Settings. Enabling needs the full warning, three checkboxes, the word "confirm" and a light test. It is never stored: a reload, restart, STOP, lost connection, tilt or 10 minutes without use switches it off.
+- A manual block is at most 10 seconds at any power. The two settings for this limit are gone. Acknowledge still runs another block.
+- The temporary laser file is hidden in all file lists. It is also removed after a power cut or reload, and the page warns if it cannot be removed.
+- New safety rules: what not to aim at, mirrors and shiny surfaces, clear and thin material, lifting, handing the machine over. Shown on first use, before manual mode and in Help, with a short form at every laser start.
+- New terms of use. Everybody has to accept them again.
+
 ## 0.8.0 (2026-12-27): main page 0.8.0, Create 0.3.0, Help, Latvian
 
 First public version.
