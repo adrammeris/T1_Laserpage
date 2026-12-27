@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0 (2026-12-28, not released): main page 0.9.0, Create 0.3.1, Help, Latvian version 2
+## 0.9.0 (2026-12-28): main page 0.9.0, Create 0.3.1, Help, Latvian version 2
 
 - Manual high-power mode is hidden on Control until it is enabled in Settings. Enabling needs the full warning, three checkboxes, the word "confirm" and a light test. It is never stored: a reload, restart, STOP, lost connection, tilt or 10 minutes without use switches it off.
 - A manual block is at most 10 seconds at any power. The two settings for this limit are gone. Acknowledge still runs another block.

@@ -18,7 +18,7 @@ Write down the output of the `$$` command too.
 
 ## 2. First install
 
-1. Download the four `.gz` files from `release/0.8.0/`. Do not unpack or rename them. You can check them against `SHA256SUMS`.
+1. Download the four `.gz` files from `release/0.9.0/`. Do not unpack or rename them. You can check them against `SHA256SUMS`.
 2. In the original page open About > Update WEBUI.
 3. Upload `create.html.gz` and `help.html.gz`.
 4. Upload `index.html.gz` last. It replaces the original page.
@@ -28,8 +28,13 @@ Latvian is optional: in Settings, at the top, add `lang-lv.json.gz`.
 
 ## Update
 
-- Create and Help: Settings > Files in the controller storage.
-- Main page: Settings > Web page and storage > Install new page.
+Install in this order, with the machine idle:
+
+1. Create and Help: Settings > Files in the controller storage.
+2. Main page: Settings > Web page and storage > Install new page.
+3. Latvian, if you use it: Settings, at the top, Add a language file.
+
+After an update to 0.9.0 the page asks you to read and accept the new safety rules and terms.
 
 ## Roll back
 

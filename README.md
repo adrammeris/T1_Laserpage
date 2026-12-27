@@ -31,7 +31,7 @@ This software controls a laser that can blind, burn and start a fire. **You use 
 
 ## Tested on
 
-One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed this version and reports that it works. Not every function has been checked one by one on the machine; the end of the Help page lists what is not confirmed. Other hardware or firmware versions are untested.
+One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.8.0 and reports that it works. Version 0.9.0 is tested in the simulator only. Not every function has been checked one by one on the machine; the end of the Help page lists what is not confirmed. Other hardware or firmware versions are untested.
 
 ## Not reviewed
 
@@ -40,7 +40,7 @@ One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm).
 
 ## Install
 
-Read [INSTALL.md](INSTALL.md) first, and **back up your original page before you change anything**. Ready-made files are in [`release/0.8.0/`](release/0.8.0/).
+Read [INSTALL.md](INSTALL.md) first, and **back up your original page before you change anything**. Ready-made files are in [`release/0.9.0/`](release/0.9.0/).
 
 ## Develop
 
