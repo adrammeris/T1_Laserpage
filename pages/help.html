@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help - T1 laser</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:176px}
+body{margin:0;background:#14161a;color:#e8eaed;font:15px/1.45 Inter,system-ui,sans-serif}
+.wrap{max-width:480px;margin:0 auto}
+header{position:sticky;top:0;z-index:2;background:#1c1f25;border-bottom:1px solid #2c3038;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center}
+.row b{flex:1;font-size:16px;letter-spacing:.04em}
+.btn{height:44px;border-radius:10px;border:1px solid #3a3f49;background:#262a32;color:#e8eaed;font:600 14px Inter,system-ui,sans-serif;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.pri{background:#ffb020;border-color:#ffb020;color:#1a1200;font-weight:800}
+input{height:44px;flex:1;min-width:0;border-radius:10px;border:1px solid #3a3f49;background:#14161a;color:#e8eaed;padding:0 10px;font:15px Inter,system-ui,sans-serif}
+.nostop{margin:0;font-size:13px;color:#ff9a9d}
+main{padding:12px 14px 90px;display:flex;flex-direction:column;gap:12px}
+.group{margin:8px 0 -4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a9b2}
+details{background:#1c1f25;border:1px solid #2c3038;border-radius:12px}
+summary{list-style:none;cursor:pointer;min-height:48px;padding:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c3c8d0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:#ffb020}
+details[open]>summary::after{content:"\2212"}
+details[open]>summary{border-bottom:1px solid #2c3038}
+.in{padding:4px 12px 14px}
+h3{margin:16px 0 6px;font-size:14px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+a{color:#ffb020}
+.m{font-size:13px;color:#a3a9b2}
+.warn{border-left:3px solid #cf3238;background:#2a1a1d;border-radius:0 8px 8px 0;padding:8px 10px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{border-bottom:1px solid #2c3038;padding:7px 8px 7px 0;text-align:left;vertical-align:top}
+th{color:#a3a9b2;font-weight:600}
+tr:last-child td{border:0}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+code{background:#0f1114;border:1px solid #2c3038;border-radius:5px;padding:0 4px;word-break:break-word}
+pre{background:#0f1114;border:1px solid #2c3038;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;color:#c3c8d0;user-select:all;-webkit-user-select:all}
+.tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:#2c3038;color:#ffd277;white-space:nowrap}
+.ok{color:#9be39b}
+#toc a{display:block;padding:11px 0;border-bottom:1px solid #2c3038;text-decoration:none;color:#e8eaed}
+#toc .group{margin:14px 0 2px}
+#top{position:fixed;right:14px;bottom:14px;z-index:3;box-shadow:0 4px 14px #0008}
+[hidden]{display:none!important}
+.enl{float:right;min-height:30px;min-width:38px;margin:0 0 2px 10px;padding:0 8px;font-size:12px;font-weight:700;background:none;color:inherit;border:1px solid currentColor;border-radius:7px;opacity:.8}.terms.en{color:#a3a9b2;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row"><b>HELP</b><button class="btn" id="all" type="button">Open all</button><a class="btn pri" href="/">&larr; Main page</a></div>
+  <div class="row"><input id="q" type="search" placeholder="Search help" aria-label="Search help"></div>
+  <p class="nostop">This page has no STOP. To stop the machine, go to the main page or switch the power off.</p>
+</header>
+<main>
+
+<details id="toc" open><summary>Contents</summary><div class="in" id="tocList"></div></details>
+
+<div class="group">Start here</div>
+
+<details id="safety" data-g="Start here"><summary>Safety rules</summary><div class="in">
+<div class="warn">Wear goggles made for your laser. Never leave the machine working alone. Know where the power switch is.</div>
+<ul>
+<li>STOP and PAUSE work only while your device is on the engraver Wi-Fi. If the page shows <b>Not connected</b>, use the power switch.</li>
+<li>STOP turns the laser off at once. The engraver then restarts its connection and is back in about 20 seconds. This is normal. A temporary laser file is removed after reconnecting.</li>
+<li>PAUSE turns the laser off. RESUME continues the job.</li>
+<li>Keep <a href="#tiltp">tilt protection</a> on. Without it the laser keeps firing when the machine is tilted or falls over.</li>
+<li><a href="#manual">Manual high-power mode</a> is locked after every start and opens only after a warning and a light test.</li>
+<li>The laser fires only through files on the SD card, which the machine runs itself. The page's files always end with laser off.</li>
+<li>Do not fire the laser by typing commands in the console or a browser address. This has dropped the Wi-Fi and once left the laser on until the power was cut.</li>
+<li>Remove fumes with ventilation. Keep a fire extinguisher near. Never engrave PVC or vinyl.</li>
+<li>Anyone on the engraver Wi-Fi can control the machine. The web interface has no login.</li>
+</ul>
+</div></details>
+
+<details id="connect" data-g="Start here"><summary>Connect and first use</summary><div class="in">
+<ol>
+<li>Switch the engraver on.</li>
+<li>Join the engraver Wi-Fi with your phone or PC.</li>
+<li>Open <code>http://192.168.4.1</code></li>
+<li>Wait for <b>Idle</b> in the top block.</li>
+<li>Press <b>Home</b>. The position then shows X 0, Y 0 at the front-left corner.</li>
+<li>On first use, pass the three <a href="#tests">laser tests</a>.</li>
+<li>Focus the laser by hand on the machine. The page has no Z control.</li>
+</ol>
+<p>Use one browser and one tab. Extra tabs can open parallel sessions to the controller.</p>
+<p class="m">A PC may leave the engraver Wi-Fi by itself because it has no internet. Windows has done this on this setup.</p>
+</div></details>
+
+<details id="layout" data-g="Start here"><summary>Screen layout and top block</summary><div class="in">
+<p>The top block is the same on every main page screen.</p>
+<table>
+<tr><td><b>State</b></td><td>Idle, Run, Hold, Alarm and so on.</td></tr>
+<tr><td><b>Position</b></td><td>Head position, or a warning such as not homed.</td></tr>
+<tr><td><b>TILT OFF</b></td><td><a href="#tiltp">Tilt protection</a> is switched off.</td></tr>
+<tr><td><b>Home</b></td><td>Homes X and Y.</td></tr>
+<tr><td><b>STOP</b></td><td>Emergency stop. During a job it shows Cancel job with PAUSE or RESUME.</td></tr>
+</table>
+<p>Bottom bar: <b>Control, Engrave, Files, Create, Settings, Help</b>.</p>
+<table>
+<tr><th>Page</th><th>When it opens</th></tr>
+<tr><td>Create</td><td>Only connected and Idle, with no job and no laser on. Also locked during uploads, SD saves, page installs and with status reading off.</td></tr>
+<tr><td>Help</td><td>Only Idle or Alarm. Locked while anything runs.</td></tr>
+</table>
+</div></details>
+
+<div class="group">Screens and functions</div>
+
+<details id="control" data-g="Screens and functions"><summary>Control: move and light</summary><div class="in">
+<h3>Move</h3>
+<ul>
+<li><b>From home</b> is the machine position. <b>From your zero</b> counts from the point you set.</li>
+<li>Arrows move one step per tap. Set the step for X and Y separately. There is no continuous movement.</li>
+<li><b>Move speed</b> sets how fast the arrows and Go move the head.</li>
+<li><b>Go to position</b>: enter X and Y, press Go.</li>
+<li><b>Set your zero here</b> makes the current place your zero.</li>
+</ul>
+<p>Every move is checked against the working area (default 55 x 55 mm). A move outside is refused, with the edge and the distance named. Not homed gives a warning only.</p>
+<h3>Positioning light</h3>
+<ul>
+<li>A weak dot to place your material. Default 1% for 4 seconds, never above 5%.</li>
+<li>The head trembles by 0.05 mm while the light is on. This is on purpose: the <a href="#tiltp">tilt sensor</a> reacts only while the head moves.</li>
+<li><b>Laser off</b> switches the laser off.</li>
+<li>Needs the laser to be unlocked.</li>
+</ul>
+<h3>Last job</h3>
+<p>Shows the last line of the job log. <b>Open in Engrave</b> loads that file.</p>
+</div></details>
+
+<details id="manual" data-g="Screens and functions"><summary>Manual high-power laser</summary><div class="in">
+<div class="warn">For handheld engraving or cutting. The laser stays at full set power for the whole block.</div>
+<p>This mode is <b>locked after every start</b>, so it cannot be used by accident.</p>
+<h3>Unlock</h3>
+<ol>
+<li>On Control, press the red <b>Open manual laser</b> button, then <b>Unlock manual laser</b>. The three <a href="#tests">laser tests</a> must have passed before.</li>
+<li>Read the safety warning and tick the box. If tilt protection is off, also type <b>confirm</b>.</li>
+<li>Press <b>Start light test</b>. The laser fires at 1% for 4 seconds where the head is, so put scrap material under it.</li>
+<li>Answer if the laser came on and went off by itself. <b>No</b> locks the laser completely until the three tests pass again.</li>
+</ol>
+<h3>It locks again after</h3>
+<ul>
+<li>STOP or Cancel job, a restart or power-off, a lost connection, a page reload (also after opening Create or Help)</li>
+<li>10 minutes without use, switching tilt protection off, or <b>Lock manual laser</b></li>
+</ul>
+<h3>Use</h3>
+<ol>
+<li>Set <b>Power</b> and <b>Block time</b>.</li>
+<li>Press <b>Start manual laser</b> and confirm.</li>
+<li>Press <b>Acknowledge</b> during the block to get another block. If you do not, the laser stops at the end.</li>
+</ol>
+<ul>
+<li>The head stays where it is.</li>
+<li>Above 30% a block is at most 10 seconds. Both limits are editable in Settings.</li>
+<li>Power and time go back to 1% and 10 seconds after a reload.</li>
+<li>A test without the laser is available.</li>
+</ul>
+</div></details>
+
+<details id="tiltp" data-g="Screens and functions"><summary>Tilt protection</summary><div class="in">
+<p>Stops the machine and turns the laser off when it is tilted. Switch it in Settings, under Machine.</p>
+<ul>
+<li>It reacts to the <b>angle</b> (setting $49, normally 15 degrees). Lifting the machine straight up does not trigger it.</li>
+<li>It reacts only <b>while the head moves</b>. The positioning light, manual laser and framing therefore move the head very slightly all the time. A file with the laser on during a wait (<code>G4</code>) is not protected during that wait.</li>
+<li>After it triggers, the connection drops for about 20 seconds. Set the machine down and press Home.</li>
+</ul>
+<h3>Tilt test</h3>
+<p>In Settings, under Laser safety, press <b>Run tilt test</b>. The laser stays off, the head trembles for 30 seconds, and the machine must stop when you tilt it. Run it after a firmware change or when in doubt.</p>
+<h3>On and off</h3>
+<ul>
+<li><b>Switching it off</b> needs a tick on the safety warning and the word <b>confirm</b>. It works only while the machine is idle.</li>
+<li><b>Off is only for now.</b> The page switches it on again after a restart, a reload or a new connection, once the machine is idle, and tells you.</li>
+<li>While it is off, the top block shows TILT OFF, and each engraving or ready job first asks for a tick on a warning.</li>
+<li>If the setting could not be read, the page treats it as off.</li>
+</ul>
+<div class="warn">The engraver itself remembers "off" even without power. Until this page is opened, a job started from another app runs without the protection.</div>
+</div></details>
+
+<details id="tests" data-g="Screens and functions"><summary>Laser lock and three tests</summary><div class="in">
+<p>The laser stays locked until three tests pass, in this order. Find them in Settings, under Laser safety.</p>
+<ol>
+<li><b>Move</b>: the head moves to 25 / 25 and back. No laser.</li>
+<li><b>STOP</b>: a slow move that you stop. No laser. If STOP fails, the laser locks.</li>
+<li><b>Light</b>: 1% for 4 seconds. You confirm what you saw.</li>
+</ol>
+<p><b>Lock the laser</b> locks it again. A saved ready job runs on other devices without these tests.</p>
+</div></details>
+
+<details id="engrave" data-g="Screens and functions"><summary>Engrave: run a job</summary><div class="in">
+<h3>Pick a file</h3>
+<p>Choose from the SD card list, <b>Last job</b>, or a favorite (&#9733;). Favorites are kept in this browser and in the backup file only.</p>
+<h3>Preview and checks</h3>
+<ul>
+<li>10 mm grid, job shape, box around it and head position. Can be hidden.</li>
+<li>Shows job size, area size, estimated time and highest power in the file.</li>
+<li>Files over 2 MB have no preview and no framing.</li>
+<li>The job is checked against the area. If it does not fit, change its place or size.</li>
+</ul>
+<h3>Speed, power and presets</h3>
+<ul>
+<li>Speed and power are percent of the values in the file, from 10 to 200%.</li>
+<li>A preset keeps speed, power and framing. Use, Save, Save as new, Delete.</li>
+</ul>
+<h3>Framing</h3>
+<p>Traces the job position at positioning power before you engrave. Options show only when framing is ticked.</p>
+<table>
+<tr><td><b>Box</b></td><td>Rectangle around the job.</td></tr>
+<tr><td><b>Shape</b></td><td>Outer shape of the paths.</td></tr>
+<tr><td><b>Center</b></td><td>Center lines.</td></tr>
+<tr><td><b>Corners</b></td><td>Around the corners.</td></tr>
+<tr><td><b>Sweep</b></td><td>Back and forth along one axis, to line up the object.</td></tr>
+</table>
+<p>Set framing speed and passes. <b>Trace now</b> traces without starting. A trace that leaves the area is refused as a whole.</p>
+<h3>Start</h3>
+<p>Press <b>Start engraving</b>: framing (if on), confirmation, overrides reset to 100%, your speed and power set, file runs.</p>
+<h3>While running</h3>
+<ul>
+<li>PAUSE and Cancel job. When paused: RESUME and Cancel job.</li>
+<li>Progress, time and an approximate line number.</li>
+<li>Speed and power can be changed. <b>Both back to 100%</b> resets them.</li>
+<li>Framing is locked. When paused, you may move inside the area.</li>
+<li>A job started from another device is named as such.</li>
+</ul>
+<p>Each finished job adds one line to <code>joblog.txt</code>.</p>
+</div></details>
+
+<details id="ready" data-g="Screens and functions"><summary>Ready jobs, quick start, QR codes</summary><div class="in">
+<p>A ready job is a copy of a file with speed, power and framing already built in. The original is not changed.</p>
+<ol>
+<li>On Engrave, set speed, power and framing.</li>
+<li>Press <b>Save as ready job</b>. The laser must be unlocked.</li>
+<li>Choose Home before the job and the pause after framing. It is saved as <code>name_ready.nc</code>.</li>
+</ol>
+<p><b>Quick start</b> opens from Engrave, Files, or this link:</p>
+<pre>http://192.168.4.1/?job=name_ready.nc</pre>
+<p>The link never starts the laser. Only the Start button does.</p>
+<p><b>QR codes</b>: one joins the Wi-Fi, one opens the job. Each has text to copy, print and image. You type the Wi-Fi password once; it stays in that browser.</p>
+<div class="warn">Anyone with the Wi-Fi QR code or its text can join the engraver.</div>
+</div></details>
+
+<details id="files" data-g="Screens and functions"><summary>Files: SD card</summary><div class="in">
+<ul>
+<li><b>G-code</b> or <b>All files</b>, Refresh, folders.</li>
+<li>Upload any file type. Replacing an existing name asks first.</li>
+<li>Per file: Send to engrave, View, Download, Protect, Delete.</li>
+<li>Select all, Deselect, delete many. Protected files are skipped.</li>
+<li>New files are not protected by default.</li>
+<li>Tap a Ready file to open quick start or QR codes.</li>
+<li>Draft files (<code>.t1p</code>) show only under All files.</li>
+</ul>
+<p>The engraver runs G-code files with the <code>.nc</code> extension.</p>
+</div></details>
+
+<details id="create" data-g="Screens and functions"><summary>Create: make a .nc file</summary><div class="in">
+<p>For drafts from pictures, text and basic shapes. It is not a full vector editor. Home and STOP are at the top (Cancel job and PAUSE during a job). <b>Main page</b> and <b>Review and save</b> are at the bottom.</p>
+<h3>Screen</h3>
+<ul>
+<li>The preview stays at the top. Drag an object to move it, drag its corners to resize it. The line under it shows the size, or in red which edge is crossed.</li>
+<li><b>+ Image</b>, <b>+ Text</b>, <b>+ Shape</b> add objects. Tap an object button to pick it. On a small screen these share one row that scrolls sideways.</li>
+<li>Four tabs: <b>Edit</b>, <b>Output</b>, <b>Laser</b>, <b>Draft</b>. Scroll inside a tab to see all of it.</li>
+<li><b>Undo</b> brings back deleted objects (the last 10). It does not undo other changes.</li>
+</ul>
+<h3>Edit: the picked object</h3>
+<ul>
+<li><b>Text</b>: wording, font from your device, bold, italic, letter height, left, center or right, place, duplicate, delete.</li>
+<li><b>Picture</b>: width, height, place, keep proportions, Fit to area, Center, Rotate 90&deg;, duplicate, delete.</li>
+<li><b>Shape</b>: rectangle, ellipse, line, polygon or star, corner radius or number of corners, then size and place as for a picture.</li>
+<li>To paste a picture, use the paste box. It shows when nothing or a picture is picked. SVG, JPG or PNG, up to 40 MB, SVG up to 3 MB.</li>
+</ul>
+<h3>Output: how the picked object is engraved</h3>
+<ul>
+<li><b>Filled</b> is engraved line by line. <b>Outline</b> makes the laser follow the edges. A line shape can only be an outline.</li>
+<li>Pictures, Filled: grayscale or black and white (with threshold), brightness, contrast, invert.</li>
+<li>Pictures, Outline: trace threshold, smoothing, ignore small specks, brightness, contrast, invert. SVG files can use the drawing's own lines.</li>
+</ul>
+<h3>Laser: the whole file</h3>
+<ul>
+<li>Laser module (1.6 W or 0.5 W), speed, power and line spacing (0.05 to 0.5 mm, for filled parts).</li>
+<li>Last values are remembered for each module. Test on scrap first.</li>
+</ul>
+<p>One speed and power per file. For different settings, save separate files.</p>
+<h3>Save the engraving file</h3>
+<ul>
+<li><b>Review and save</b> is off while an object is outside the area.</li>
+<li>Then press <b>Save to SD card</b> at the bottom, or Download to this device. <b>Design</b> goes back. An existing name gets a number; nothing is overwritten.</li>
+<li>A file over 3 MB can take minutes to upload. A wider line spacing makes it smaller.</li>
+<li>Saving does not start the laser. <b>Send to engrave</b> only opens the file.</li>
+</ul>
+<h3>Draft tab (.t1p files)</h3>
+<ul>
+<li><b>Save draft</b> keeps the objects for later editing. A draft is not an engraving file.</li>
+<li><b>Open draft</b> reads the SD card: <b>Edit original</b> overwrites it on the next save, <b>Open a copy</b> keeps it. <b>Open from this device</b> and <b>Download to this device</b> use your phone or PC.</li>
+<li>While the machine works, a draft is kept in this browser and copied to the SD card when Create is open and the machine is idle.</li>
+<li>Leaving with unsaved changes asks first. Create starts empty next time.</li>
+</ul>
+</div></details>
+
+<details id="settings" data-g="Screens and functions"><summary>Settings and console</summary><div class="in">
+<h3>Console and connection</h3>
+<ul>
+<li>Lines sent and received with time stamps. Pause, Clear, full screen.</li>
+<li>Command field with Send.</li>
+<li>Status reading: every second, every 3 seconds, or off.</li>
+<li>Show status readings; read the SD card on connect.</li>
+<li>Command table.</li>
+</ul>
+<div class="warn">Console commands skip the working area check and the power confirmation.</div>
+<h3>Machine</h3>
+<ul>
+<li>Area width and depth, slowest and fastest move.</li>
+<li><a href="#tiltp">Tilt protection</a>. Switching it off is only for now.</li>
+</ul>
+<h3>Laser safety</h3>
+<p>Power and time limits, the three tests, the tilt test, Lock the laser, and if manual mode is locked.</p>
+<h3>Save and backup</h3>
+<ul>
+<li>Changes apply at once but stay in this browser until you press <b>Save</b> (SD card). <b>Restore</b> reads them back.</li>
+<li>Changed values are marked and can be set back to default.</li>
+<li>Backup file: settings, presets, favorites and framing choice.</li>
+</ul>
+<h3>Web page and storage</h3>
+<ul>
+<li>Page and firmware version.</li>
+<li><b>Back up page</b>, <b>Install new page</b>, <b>Roll back</b>. These are for the main page.</li>
+<li>Files in the controller storage: list, upload, delete. Use it to update <code>create.html.gz</code> and <code>help.html.gz</code>.</li>
+</ul>
+<div class="warn">Deleting <code>index.html.gz</code> removes the main page. See <a href="#recovery">Recovery</a>.</div>
+</div></details>
+
+<div class="group">Limits and problems</div>
+
+<details id="limits" data-g="Limits and problems"><summary>All restrictions</summary><div class="in">
+<table>
+<tr><th>Item</th><th>Limit</th></tr>
+<tr><td>Working area</td><td>55 x 55 mm from front-left home</td></tr>
+<tr><td>Move speed</td><td>up to 1000 mm/min</td></tr>
+<tr><td>Power scale</td><td>S0 to S1000 (1% = S10)</td></tr>
+<tr><td>Positioning light</td><td>5% at most</td></tr>
+<tr><td>Manual block</td><td>above 30%: 10 s at most (editable)</td></tr>
+<tr><td>Job overrides</td><td>10 to 200%</td></tr>
+<tr><td>Preview and framing</td><td>files up to 2 MB</td></tr>
+<tr><td>Create pictures</td><td>40 MB at most, SVG 3 MB</td></tr>
+<tr><td>Z axis</td><td>not controlled, focus by hand</td></tr>
+<tr><td>Soft limits</td><td>off in the controller ($20=0). The page checks its own moves, not console commands.</td></tr>
+<tr><td>Laser</td><td>locked until three tests pass</td></tr>
+<tr><td>Manual mode</td><td>locked after every start and after 10 minutes without use</td></tr>
+<tr><td>Create</td><td>only when Idle</td></tr>
+<tr><td>Help</td><td>only Idle or Alarm</td></tr>
+<tr><td>Commands</td><td>one at a time, 8 s timeout, 20 waiting at most</td></tr>
+</table>
+<h3>Known gaps</h3>
+<ul>
+<li>The line number during a job and on pause is approximate.</li>
+<li>STOP works only while your device is on the engraver Wi-Fi.</li>
+<li>No message about which device started a run.</li>
+<li>A job is not logged if the page is closed.</li>
+<li>Favorites are not saved on the SD card.</li>
+</ul>
+</div></details>
+
+<details id="trouble" data-g="Limits and problems"><summary>Troubleshooting</summary><div class="in">
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>Create is locked</td><td>Wait until Idle. After an alarm, home on the main page. Turn status reading on.</td></tr>
+<tr><td>Not connected</td><td>Check you are on the engraver Wi-Fi. Turn off automatic switching to other networks. Reload.</td></tr>
+<tr><td>Lost after STOP</td><td>Wait about 20 seconds.</td></tr>
+<tr><td>Laser will not stop</td><td>Switch the power off.</td></tr>
+<tr><td>Strange behaviour after an update</td><td>Clear the browser cache and reload.</td></tr>
+<tr><td>Move refused</td><td>Home, check the area size in Settings.</td></tr>
+<tr><td>Laser buttons locked</td><td>Pass the three tests.</td></tr>
+<tr><td>Manual laser is locked again</td><td>Normal after STOP, a restart, a reload or 10 minutes without use. Unlock it with the light test.</td></tr>
+<tr><td>Tilt protection came back on</td><td>Normal after a restart, a reload or a new connection.</td></tr>
+<tr><td>"index.html.gz missing"</td><td>See <a href="#recovery">Recovery</a>.</td></tr>
+<tr><td>Laser does not fire with M3</td><td>In laser mode, M3 alone does not fire. It needs an active G1 move. G0 never fires.</td></tr>
+</table>
+<h3>Alarm codes</h3>
+<p class="m">Standard GRBL 1.1 meanings, not tested on this machine.</p>
+<table>
+<tr><td>1</td><td>Limit switch hit</td></tr>
+<tr><td>2</td><td>Move target outside travel</td></tr>
+<tr><td>3</td><td>Reset while moving, position may be lost</td></tr>
+<tr><td>4, 5</td><td>Probe failed</td></tr>
+<tr><td>6</td><td>Homing reset</td></tr>
+<tr><td>7</td><td>Door opened while homing</td></tr>
+<tr><td>8</td><td>Homing could not leave the switch</td></tr>
+<tr><td>9</td><td>Homing could not find the switch</td></tr>
+</table>
+<p>After an alarm, press Home again.</p>
+</div></details>
+
+<details id="lang" data-g="Screens and functions"><summary>Languages</summary><div class="in">
+<ul>
+<li>Choose the language in Settings, at the top. It counts for the main page, Create and Help in this browser. The page reloads, so do it while the machine is idle.</li>
+<li>English is built in. Every other language is one file in the controller storage, for example <code>lang-lv.json.gz</code>.</li>
+<li><b>Add a language file</b> checks the file, stores it and switches to it.</li>
+<li>A text without a translation stays in English. The button STOP is always in English.</li>
+<li><b>EN</b> next to a warning shows the English original.</li>
+</ul>
+<h3>Make a translation</h3>
+<p>Copy an existing language file, change <code>code</code>, <code>name</code> and <code>translator</code>, and translate the text on the right side of each line. Keep the left side, <code>{0}</code> and the tags as they are. No page code has to be changed.</p>
+</div></details>
+
+<div class="group">Native commands</div>
+
+<details id="gcode" data-g="Native commands"><summary>G-code commands</summary><div class="in">
+<div class="warn">M3 and M4 control the laser. Use them in files, not typed by hand.</div>
+<table>
+<tr><th>Code</th><th>Meaning</th></tr>
+<tr><td><code>G0 X Y</code></td><td>Fast move, laser does not fire</td></tr>
+<tr><td><code>G1 X Y F</code></td><td>Move at feed F (mm/min), laser fires here</td></tr>
+<tr><td><code>G2 G3</code></td><td>Arcs, clockwise and counter-clockwise</td></tr>
+<tr><td><code>G4 P4</code></td><td>Wait 4 seconds</td></tr>
+<tr><td><code>G20 G21</code></td><td>Inches, millimetres</td></tr>
+<tr><td><code>G90 G91</code></td><td>Absolute, relative positions</td></tr>
+<tr><td><code>G92 X0 Y0</code></td><td>Count the current place as zero</td></tr>
+<tr><td><code>G92.1</code></td><td>Remove that zero</td></tr>
+<tr><td><code>G94</code></td><td>Feed in units per minute</td></tr>
+<tr><td><code>G10 L20 P0 X0 Y0</code></td><td>Save the current place as work zero</td></tr>
+<tr><td><code>M3 S100</code></td><td>Laser on, constant power (10%)</td></tr>
+<tr><td><code>M4 S100</code></td><td>Laser on, power follows speed</td></tr>
+<tr><td><code>M5</code></td><td>Laser off</td></tr>
+</table>
+<p class="m">G2, G3, G20 and G10 are standard GRBL. The rest are used by this page or listed by Hanboost.</p>
+<h3>Light test file (example)</h3>
+<pre>M5
+G21
+G94
+M3 S10
+G1 F1000
+G4 P4
+M5</pre>
+<p class="m">This is the Hanboost app's light test: 1% for 4 seconds. Always end a file with M5.</p>
+<p class="m">During <code>G4</code> the tilt sensor does nothing. The page's own light and manual files therefore use very small moves (<code>G1 X0.05 F40</code>, <code>G1 X0</code>, repeated) instead of <code>G4</code>. They also have <code>G92 X0 Y0</code> after G94. The firmware sends the head to zero when a file ends, so this keeps it in place. <code>G92.1</code> follows after the run.</p>
+</div></details>
+
+<details id="access" data-g="Native commands"><summary>Controller commands</summary><div class="in">
+<h3>Information and movement</h3>
+<table>
+<tr><td><code>?</code></td><td>Status and position</td></tr>
+<tr><td><code>$$</code></td><td>All settings</td></tr>
+<tr><td><code>$I</code></td><td>Firmware info</td></tr>
+<tr><td><code>$H</code></td><td>Home</td></tr>
+<tr><td><code>$J=G91G21X5Y0F300</code></td><td>Move by a distance</td></tr>
+<tr><td><code>$J=G90G21X25Y25F300</code></td><td>Move to a position</td></tr>
+<tr><td><code>$42=1</code> / <code>$42=0</code></td><td>Tilt protection on / off. The engraver stores it, but the page switches it on again</td></tr>
+<tr><td><code>$X</code></td><td>Unlock an alarm <span class="tag">not tested</span></td></tr>
+<tr><td><code>$#</code> <code>$G</code> <code>$N</code></td><td>Offsets, modes, startup lines <span class="tag">not tested</span></td></tr>
+</table>
+<h3>Realtime characters</h3>
+<table>
+<tr><td><code>!</code></td><td>Pause</td></tr>
+<tr><td><code>~</code></td><td>Resume</td></tr>
+<tr><td><code>0x18</code></td><td>Reset, stops everything</td></tr>
+<tr><td><code>0x90</code> <code>0x91</code> <code>0x92</code> <code>0x93</code> <code>0x94</code></td><td>Speed: reset, +10, -10, +1, -1</td></tr>
+<tr><td><code>0x99</code> <code>0x9A</code> <code>0x9B</code> <code>0x9C</code> <code>0x9D</code></td><td>Power: reset, +10, -10, +1, -1</td></tr>
+</table>
+<h3>ESP commands</h3>
+<p class="m">Only [ESP800] and [ESP220] are used by this page. The others come from the stock page; their meaning is not tested.</p>
+<table>
+<tr><td><code>[ESP800]</code></td><td>Firmware and connection info</td></tr>
+<tr><td><code>[ESP220]/name.nc</code></td><td><b>Runs</b> a file from the SD card. The laser may fire.</td></tr>
+<tr><td><code>[ESP200]</code></td><td>SD card status</td></tr>
+<tr><td><code>[ESP400]</code></td><td>List settings</td></tr>
+<tr><td><code>[ESP401]P=..</code></td><td>Change a setting</td></tr>
+<tr><td><code>[ESP410]</code></td><td>Wi-Fi network list</td></tr>
+<tr><td><code>[ESP420]</code></td><td>System status</td></tr>
+<tr><td><code>[ESP700]</code></td><td>Seen in the stock page, purpose not confirmed</td></tr>
+<tr><td><code>[ESP444]RESTART</code></td><td>Restart the controller</td></tr>
+</table>
+<h3>Main $ settings</h3>
+<table>
+<tr><th>Setting</th><th>This machine</th></tr>
+<tr><td>$10 status report mask</td><td>0</td></tr>
+<tr><td>$20 soft limits</td><td>0 (off)</td></tr>
+<tr><td>$21 hard limits</td><td>1 (on)</td></tr>
+<tr><td>$22 homing</td><td>1 (on)</td></tr>
+<tr><td>$23 homing direction</td><td>3</td></tr>
+<tr><td>$30 / $31 power max / min</td><td>1000 / 0</td></tr>
+<tr><td>$32 laser mode</td><td>1</td></tr>
+<tr><td>$42 tilt protection</td><td>1 on, 0 off</td></tr>
+<tr><td>$110 / $111 max speed</td><td>1000 mm/min</td></tr>
+<tr><td>$130 / $131 / $132 travel</td><td>55 / 55 / 50 mm</td></tr>
+</table>
+<div class="warn">Write down the output of <code>$$</code> before you change any setting.</div>
+</div></details>
+
+<details id="http" data-g="Native commands"><summary>HTTP links: GET and POST</summary><div class="in">
+<p>Base address: <code>http://192.168.4.1</code>. Uploads use <b>POST</b>. No PUT request is known for this firmware. Deleting is a GET link, so opening it deletes at once.</p>
+<h3>Commands</h3>
+<pre>GET /command?plain=COMMAND</pre>
+<p>Encode special characters: <code>$</code> = %24, space = %20, <code>#</code> = %23, <code>?</code> = %3F, <code>!</code> = %21, reset = %18. Replies arrive on the websocket (address from [ESP800], subprotocol <code>arduino</code>).</p>
+<p>The stock page uses <code>/command?commandText=</code> and <code>/command_silent?commandText=</code>.</p>
+<h3>SD card: /upload</h3>
+<pre>GET  /upload?path=/
+GET  /upload?path=/&amp;action=delete&amp;filename=NAME
+GET  /upload?path=/&amp;action=createdir&amp;filename=NAME
+GET  /upload?path=/&amp;action=deletedir&amp;filename=NAME
+POST /upload   fields: path, /NAMES (size), myfile[]
+GET  /SD/NAME  (or /sd/NAME)</pre>
+<h3>Controller storage: /files</h3>
+<pre>GET  /files?action=list&amp;filename=all&amp;path=/
+GET  /files?action=delete&amp;filename=NAME&amp;path=/
+GET  /files?action=createdir&amp;filename=NAME&amp;path=/
+GET  /files?action=deletedir&amp;filename=NAME&amp;path=/
+POST /files    fields: path, /NAMES (size), myfile[]
+GET  /NAME</pre>
+<p><code>/upload</code> is the SD card. <code>/files</code> is the controller storage with the web pages. Do not mix them up. Createdir and deletedir are not used by this page.</p>
+<h3>Pages</h3>
+<pre>/
+/create.html
+/help.html
+/?job=name_ready.nc
+/?engrave=name.nc</pre>
+<p class="m">The stock page also uses <code>/login</code>. This setup has no login.</p>
+</div></details>
+
+<details id="curl" data-g="Native commands"><summary>curl commands</summary><div class="in">
+<p>For a PC on the engraver Wi-Fi. In Windows PowerShell type <code>curl.exe</code> instead of <code>curl</code>.</p>
+<h3>Delete a file from controller storage</h3>
+<pre>curl "http://192.168.4.1/files?path=/&amp;action=delete&amp;filename=index.html.gz"</pre>
+<h3>List controller storage</h3>
+<pre>curl "http://192.168.4.1/files?action=list&amp;filename=all&amp;path=/"</pre>
+<h3>Upload to controller storage</h3>
+<p>Replace SIZE with the file size in bytes. Keep this field order.</p>
+<pre>curl -F "path=/" -F "/index.html.gzS=SIZE" -F "myfile[]=@index.html.gz;filename=/index.html.gz" http://192.168.4.1/files</pre>
+<h3>SD card: list, delete, upload, download</h3>
+<pre>curl "http://192.168.4.1/upload?path=/"</pre>
+<pre>curl "http://192.168.4.1/upload?path=/&amp;action=delete&amp;filename=test.nc"</pre>
+<pre>curl -F "path=/" -F "/test.ncS=SIZE" -F "myfile[]=@test.nc;filename=/test.nc" http://192.168.4.1/upload</pre>
+<pre>curl -o test.nc "http://192.168.4.1/SD/test.nc"</pre>
+<h3>Send a command</h3>
+<p>Laser off:</p>
+<pre>curl "http://192.168.4.1/command?plain=M5"</pre>
+<p>Emergency stop (then send laser off):</p>
+<pre>curl "http://192.168.4.1/command?plain=%18"</pre>
+<p class="m">The delete command is the recorded recovery method. The upload commands follow the page's request format and are not tested with curl.</p>
+</div></details>
+
+<details id="storage" data-g="Native commands"><summary>Files the pages use</summary><div class="in">
+<h3>Controller storage</h3>
+<table>
+<tr><td><code>index.html.gz</code></td><td>Main page</td></tr>
+<tr><td><code>create.html.gz</code></td><td>Create page</td></tr>
+<tr><td><code>help.html.gz</code></td><td>This page</td></tr>
+<tr><td><code>lang-xx.json.gz</code></td><td>One language, for example lv</td></tr>
+</table>
+<h3>SD card</h3>
+<table>
+<tr><td><code>t1-settings.json</code></td><td>Saved settings</td></tr>
+<tr><td><code>t1-presets.json</code></td><td>Presets</td></tr>
+<tr><td><code>t1-protected.txt</code></td><td>Protected file list, hidden</td></tr>
+<tr><td><code>t1-page-backup.html.gz</code></td><td>Main page backup</td></tr>
+<tr><td><code>joblog.txt</code></td><td>One line per job</td></tr>
+<tr><td><code>t1-run.nc</code></td><td>Temporary laser file, deleted after use</td></tr>
+<tr><td><code>*_ready.nc</code></td><td>Ready jobs</td></tr>
+<tr><td><code>*.t1p</code></td><td>Create project files</td></tr>
+</table>
+</div></details>
+
+<details id="recovery" data-g="Native commands"><summary>Recovery</summary><div class="in">
+<h3>Main page broken</h3>
+<ol>
+<li>If Settings still opens, press <b>Roll back</b>.</li>
+<li>If not, join the engraver Wi-Fi on a PC and delete the page with the <a href="#curl">curl delete command</a>.</li>
+<li>Reload <code>http://192.168.4.1</code>. The controller should offer an upload screen.</li>
+<li>Upload a working <code>index.html.gz</code>.</li>
+</ol>
+<p>Keep a copy of a working <code>index.html.gz</code> on your PC. The SD card backup cannot be restored from a page that does not open.</p>
+<h3>Other ways in</h3>
+<p>The engraver also works over USB with LightBurn. Hanboost developer files: <code>github.com/Hanboost/T1-Developer-Resources</code></p>
+<p class="m">Avoid reflashing the controller firmware unless you must.</p>
+</div></details>
+
+<div class="group">Agreement</div>
+<details id="terms" data-g="Agreement"><summary>Terms of use</summary><div class="in">
+<div id="termsBox"></div>
+<h3>When you are asked</h3>
+<ul>
+<li>Once in each browser, before the first use, and again if this text changes. Settings shows the date.</li>
+<li>Every confirmation of a dangerous action repeats that you are responsible for it.</li>
+</ul>
+</div></details>
+
+<p class="m">Help for main page 0.8.0 and Create 0.3.0, updated 2026-12-27. Not yet confirmed on the machine: language files, the tilt test and the light and manual laser with small moves, Create 0.3.0, a ready job started from a phone by QR code, Send to engrave from Create, and a real engraving compared with Hanboost.</p>
+</main>
+</div>
+<button class="btn" id="top" type="button">&uarr; Contents</button>
+<script>
+/*COMMON-START (from common.js, the same block is in all three pages; change it there and run build.py) */
+/* Terms of use. Raise v when the text changes, then everybody is asked again. English is the binding text. */
+var TERMS={v:1,date:"2026-12-27",items:[
+ "This software is free, open source and provided \"as is\", without any warranty. It may contain errors.",
+ "It is unofficial. It is not made, checked or approved by Hanboost.",
+ "It controls a laser that can cause fire, eye injury, burns and other damage. Its safety functions can fail. They do not replace laser goggles, constant supervision and the power switch.",
+ "You decide if and how you use it. You are fully responsible for your actions and for any injury, damage or loss, to yourself, other people and property.",
+ "As far as the law allows, the developers, contributors and translators are not liable for any injury, damage or loss caused by this software or its use.",
+ "If you do not agree, do not use this software.",
+ "The software is licensed under the GNU General Public License, version 3 or later. Anyone who distributes a changed version must publish its source code under the same license.",
+ "If a translation differs from the English text, the English text applies."]};
+function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>'+(Lang.code==="en"?"":'<p class="mu m"><b>English text (binding)</b></p><ol class="terms en" lang="en" translate="no">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>')}
+
+/* Languages. English is written in the pages. A language file (lang-xx.json in the controller storage) lists English texts with their
+   translation. It is data only: it cannot add code, links or HTML. A text that is missing, or whose {0} places or tags do not match, stays
+   English. So a changed warning is never shown with an old translation.
+   {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
+var Lang=(function(){
+ var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xnvnooy2luy6wmopaq2yxeqa9yieishm7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtt69stqxrjfjjli96hqz66j2tagt84s680jaq71h34oq4rmmmqlvt7kqz813tf7z20z305q52m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2e2zzfboup3ao3blkt9qw3gof8b88880173omwtlkrfook7ruucrn0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr4kd19oefzyr46su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaigsa1lmhbxalatc8wfbgriammdl9va7y1nhip3ffc01axz2q9b8",TOTAL=1213;
+ function norm(s){return s.replace(/\s+/g," ").trim()}
+ function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
+ function clean(o){var r={};for(var k in o||{}){var v=o[k];if(typeof v==="string"&&v.trim()&&marks(k)===marks(v)&&!/<(?!\/?(?:b|code|a|br)>)(?=[A-Za-z\/!?])/.test(v))r[k]=v}return r}
+ /* Returns the checked file or throws. */
+ L.parse=function(text){var j=JSON.parse(text);
+  if(!j||j.t1lang!==1||!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(j.code)||typeof j.texts!=="object")throw new Error("this is not a language file");return j};
+ L.install=function(text){var j=L.parse(text);localStorage.setItem("t1.langfile",text);localStorage.setItem("t1.lang",j.code)};
+ L.english=function(){try{localStorage.setItem("t1.lang","en");localStorage.removeItem("t1.langfile")}catch(e){}};
+ function dict(j,page){exact=new Map();pats=[];var sets=[j.texts,j[page]],all=0;
+  sets.forEach(function(o){o=clean(o);for(var k in o){all++;exact.set(norm(k),o[k])}});
+  exact.forEach(function(v,k){if(!/\{\d\}/.test(k))return;var ids=[];
+   var re=k.split(/(\{\d\})/).map(function(p){if(/^\{\d\}$/.test(p)){ids.push(p);return"([\\s\\S]+?)"}return p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("");
+   pats.push({re:new RegExp("^"+re+"$"),ids:ids,v:v,n:k.replace(/\{\d\}/g,"").length})});
+  pats.sort(function(a,b){return b.n-a.n});
+  var have={};["texts","main","create","help"].forEach(function(n){var o=clean(j[n]);for(var k in o)have[hash(k)]=1});
+  L.info={version:j.version||"",translator:j.translator||"",count:Object.keys(have).length,total:TOTAL,warn:(WARN.match(/.{5}/g)||[]).filter(function(h){return!have[h]}).length}}
+ /* "strict" keeps a value from taking a whole following sentence with it. */
+ function one(s,strict){
+  if(exact.has(s))return exact.get(s);
+  for(var i=0;i<pats.length;i++){var m=pats[i].re.exec(s);if(!m||strict&&m.slice(1).some(function(x){return/[.?!] /.test(x)}))continue;
+   return pats[i].v.replace(/\{\d\}/g,function(p){var x=m[pats[i].ids.indexOf(p)+1];return tr(x)})}
+  return null}
+ /* Whole text first, then the longest known groups of sentences, so joined messages work too. */
+ function core(s){
+  var r=one(s,true);if(r!==null)return r;
+  var p=s.replace(/([.?!:]) /g,"$1\n").split("\n");if(p.length<2)return one(s);
+  var out=[],hit=false,i=0,left=0;
+  while(i<p.length){var j=p.length,x=null;for(;j>i;j--){if(i===0&&j===p.length)continue;x=one(p.slice(i,j).join(" "),true);if(x!==null)break}
+   if(x!==null){out.push(x);hit=true;i=j}else{if(/[A-Za-z]{3}/.test(p[i]))left++;out.push(p[i++])}}
+  if(left&&(r=one(s))!==null)return r;
+  return hit?out.join(" "):null}
+ function tr(t){
+  if(L.code==="en"||typeof t!=="string"||!/[A-Za-z]{2}/.test(t)||outs.has(t))return t;
+  if(memo.has(t))return memo.get(t);
+  var r,s=norm(t),x=core(s);
+  if(x!==null)r=/^\s*/.exec(t)[0]+x+/\s*$/.exec(t)[0];
+  else if(/\n/.test(t.trim()))r=t.split("\n").map(tr).join("\n");
+  else{r=t;if(window.T1miss)window.T1miss.add(s)}
+  if(memo.size>4000){memo.clear();outs.clear()}
+  memo.set(t,r);if(r!==t)outs.add(r);return r}
+ L.tr=tr;
+ var INL={B:1,CODE:1,A:1,BR:1},SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CANVAS:1,PRE:1,svg:1};
+ function skip(e){return SKIP[e.tagName]||e.getAttribute("translate")==="no"}
+ function isUnit(e){var c=e.children,t=false,i;if(!c.length)return false;for(i=0;i<c.length;i++)if(!INL[c[i].tagName]||c[i].children.length||(c[i].id&&c[i].tagName!=="A")||c[i].getAttribute("translate")==="no")return false;
+  for(i=e.firstChild;i;i=i.nextSibling)if(i.nodeType===3&&/[A-Za-z]/.test(i.data))t=true;return t}
+ function keyOf(e){var s="";for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3)s+=n.data;else if(n.nodeType===1){var g=n.tagName.toLowerCase();s+=g==="br"?"<br>":"<"+g+">"+n.textContent+"</"+g+">"}}return norm(s)}
+ L.keyOf=keyOf;L.isUnit=isUnit;
+ function remember(e,r){var w=e.closest(".box.warn,.box.blocked,div.warn,#ask .box");if(!w)return;var a=rec.get(w);if(!a||!w.querySelector(":scope>.enl")){a=[];rec.set(w,a);
+   var b=document.createElement("button");b.type="button";b.className="enl";b.textContent="EN";b.setAttribute("translate","no");b.setAttribute("aria-label","Show English");
+   b.onclick=function(ev){ev.stopPropagation();ev.preventDefault();var en=b.textContent==="EN";a.forEach(function(q){q(en)});b.textContent=en?L.code.toUpperCase():"EN";if(ob)ob.takeRecords()};
+   w.insertBefore(b,w.matches("#ask .box")?w.firstChild:w.querySelector(":scope>button"))}a.push(r)}
+ function unit(e){
+  var k=keyOf(e),v=one(k);if(v===null)return false;
+  var old=[].slice.call(e.childNodes),used={},now=[],re=/<(b|code|a)>([\s\S]*?)<\/\1>|<br>/g,m,p=0,n=0;
+  function text(s){if(s){s=s.replace(/&amp;/g,"&");now.push(document.createTextNode(s));outs.add(s)}}
+  while(m=re.exec(v)){text(v.slice(p,m.index));p=re.lastIndex;var c;if(!m[1])c=document.createElement("br");else{used[m[1]]=(used[m[1]]||0)+1;n=0;c=old.filter(function(q){return q.tagName===m[1].toUpperCase()&&++n===used[m[1]]})[0];c=c?c.cloneNode(false):document.createElement(m[1])}if(m[1]){c.textContent=m[2];outs.add(m[2])}now.push(c)}
+  text(v.slice(p));e.replaceChildren.apply(e,now);
+  remember(e,function(en){e.replaceChildren.apply(e,en?old:now)});return true}
+ function walk(n){
+  if(n.nodeType===3){var a=n.data,b=tr(a);if(b!==a){n.data=b;if(n.parentElement)remember(n.parentElement,function(en){n.data=en?a:b})}return}
+  if(n.nodeType!==1||n.getAttribute("translate")==="no")return;
+  ["aria-label","title","placeholder","alt"].forEach(function(k){var v=n.getAttribute(k);if(v){var x=tr(v);if(x!==v)n.setAttribute(k,x)}});
+  if(skip(n))return;
+  if(isUnit(n)&&unit(n))return;
+  var c=[].slice.call(n.childNodes);for(var i=0;i<c.length;i++)walk(c[i])}
+ function live(n){var e=n.nodeType===1?n:n.parentElement;return e&&e.isConnected&&!e.closest('[translate="no"],pre,textarea,svg,script,style')}
+ L.init=function(page){
+  var j=null;try{var c=localStorage.getItem("t1.lang");if(c&&c!=="en")j=L.parse(localStorage.getItem("t1.langfile"))}catch(e){}
+  if(!j)return;L.code=j.code;L.name=j.name||j.code;dict(j,page);document.documentElement.lang=j.code;
+  /* The browser's own questions */
+  ["confirm","alert","prompt"].forEach(function(k){var f=window[k];if(f)window[k]=function(t,d){return f.call(window,tr(t),d)}});window.T1tr=tr;
+  walk(document.body);
+  ob=new MutationObserver(function(q){q.forEach(function(r){
+    if(r.type==="attributes"){if(live(r.target)){var v=r.target.getAttribute(r.attributeName),x=v&&tr(v);if(x!==v)r.target.setAttribute(r.attributeName,x)}return}
+    if(r.type==="characterData"){if(live(r.target))walk(r.target);return}
+    if(!r.addedNodes.length||!live(r.target))return;
+    if(isUnit(r.target)){walk(r.target);return}
+    for(var i=0;i<r.addedNodes.length;i++)if(r.addedNodes[i].isConnected)walk(r.addedNodes[i])});ob.takeRecords()});
+  ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]})};
+ return L})();
+/*COMMON-END*/
+document.getElementById("termsBox").innerHTML=termsHtml();
+Lang.init("help");
+(function(){
+var toc=document.getElementById('toc'),list=document.getElementById('tocList'),
+parts=[].slice.call(document.querySelectorAll('details[data-g]')),
+groups=[].slice.call(document.querySelectorAll('main>.group')),
+all=document.getElementById('all'),q=document.getElementById('q'),g='';
+parts.forEach(function(d){
+  if(d.dataset.g!==g){g=d.dataset.g;var h=document.createElement('div');h.className='group';h.textContent=g;list.appendChild(h)}
+  var a=document.createElement('a');a.href='#'+d.id;a.textContent=d.querySelector('summary').textContent;list.appendChild(a);
+});
+function show(id){var d=document.getElementById(id);if(!d||d.tagName!=='DETAILS')return;
+  if(d.hidden){q.value='';filter()}d.open=true;d.scrollIntoView()}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  e.preventDefault();if(a.parentNode===list)toc.open=false;
+  history.replaceState(null,'',a.getAttribute('href'));show(a.getAttribute('href').slice(1));
+});
+var opened=false;
+all.onclick=function(){var o=opened=!opened;parts.forEach(function(d){d.open=o});all.textContent=o?'Close all':'Open all'};
+function filter(){
+  var t=q.value.trim().toLowerCase();
+  parts.forEach(function(d){var hit=!t||d.textContent.toLowerCase().indexOf(t)>-1;d.hidden=!hit;d.open=!!t&&hit});
+  groups.forEach(function(h){var n=h.nextElementSibling,any=false;while(n&&n.tagName==='DETAILS'){if(!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any});
+  toc.hidden=!!t;opened=false;all.textContent='Open all';
+}
+q.oninput=filter;
+document.getElementById('top').onclick=function(){q.value='';filter();toc.open=true;window.scrollTo(0,0)};
+if(location.hash)show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

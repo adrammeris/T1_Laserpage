@@ -1,0 +1,573 @@
+2|aparatūras robeža
+3|programmas robeža
+4|atiestate kustības laikā
+5|taustes kļūda
+6|sākuma meklēšana neizdevās
+7|sākuma slēdzis nav atrasts
+8|laukuma platums
+9|laukuma dziļums
+10|solis X
+11|solis Y
+12|pārvietošanas ātrums
+13|mazākais pārvietošanas ātrums
+14|lielākais pārvietošanas ātrums
+15|pozicionēšanas gaismas jauda
+16|gaismas laiks
+17|laika ierobežojuma jauda
+18|laika ierobežojums
+19|ierāmēšanas ātrums
+20|ierāmēšanas reizes
+21|Kustība pārsniegtu kreiso malu par {0} mm.
+22|Kustība pārsniegtu priekšējo malu par {0} mm.
+23|Kustība pārsniegtu labo malu par {0} mm.
+24|Kustība pārsniegtu aizmugurējo malu par {0} mm.
+25|Savienojas
+28|Jau darbojas cits fails.
+29|Pārbauda galvas pozīciju. Mēģiniet vēlreiz pēc dažām sekundēm.
+30|Iestata sasvēršanas aizsardzību. Mēģiniet vēlreiz pēc dažām sekundēm.
+31|Nav savienojuma ar iekārtu.
+32|Iekārta ir trauksmes (ALARM) stāvoklī. Vispirms nospiediet Sākums.
+33|Stāvoklis vēl nav zināms. Pārbaudiet, vai sadaļā Iestatījumi, Savienojums ir ieslēgta stāvokļa nolasīšana.
+34|Iekārta ir aizņemta ({0}).
+35|manuālais lāzers ir bloķēts
+36|apturēts
+37|failu nevarēja ierakstīt SD kartē
+38|Darba laikā priekšskatījumu neielādē.
+39|iekārta tika sasvērta
+40|savienojums zudis, iekārta turpina izpildīt failu pati
+42|iekārta nesāka izpildīt failu
+43|Tika izmantots STOP.
+44|Lāzers ir bloķēts. Vispirms sadaļā Iestatījumi veiciet trīs pārbaudes: kustība, STOP, gaisma.
+45|Galva pārvietojās {0} mm prom no savas vietas.
+46|Pozīciju nevarēja nolasīt.
+49|Ieslēdz gaismu uz {0} s...
+50|Gaisma beigusies. Tā izslēdzās pati.
+51|Gaisma apturēta: {0}.
+52|Lāzers ir atbloķēts.
+53|Lāzers ir bloķēts. Kustības pārbaude: {0}, STOP pārbaude: {1}, gaismas pārbaude: nav veikta.
+54|izturēta
+55|nav veikta
+56|Vispirms veiciet kustības pārbaudi.
+57|Vispirms nospiediet Sākums, tad veiciet STOP pārbaudi.
+58|STOP pārbaude, bez lāzera
+59|Galva aptuveni {0} sekundes lēni kustas pa labi. Kamēr tā kustas, augšā nospiediet sarkano STOP.
+60|Pēc tam savienojums pazūd uz aptuveni 20 sekundēm. Tas ir normāli.
+61|Sākt pārbaudi
+62|Nospiediet STOP tagad, kamēr galva kustas.
+63|Kustība beidzās bez STOP. Nospiediet Sākums un veiciet pārbaudi vēlreiz.
+64|STOP pārbaude neizdevās: {0}
+65|STOP pārbaude
+66|Vai galva apstājās aptuveni sekundes laikā?
+67|Jā, apstājās
+68|Nē
+69|STOP pārbaude izturēta. Pagaidiet, līdz lapa atkal ir savienota, nospiediet Sākums un veiciet gaismas pārbaudi.
+70|STOP nedarbojās. Lāzers paliek bloķēts. Neveiciet gaismas pārbaudi.
+71|Aizsardzība ir ieslēgta.
+72|Aizsardzība ir izslēgta.
+73|Pēdējoreiz izturēta: {0}.
+74|Vēl nav pārbaudīta.
+75|Vispirms ieslēdziet sasvēršanas aizsardzību.
+76|Jābūt ieslēgtai stāvokļa nolasīšanai.
+77|Sasvēršanas pārbaude
+78|Lāzers paliek <b>izslēgts</b>. Galva 30 sekundes ļoti nedaudz trīc.
+79|Šajā laikā skaidri sasveriet iekārtu uz vienu pusi, vairāk nekā par 15 grādiem, un turiet to tā. Taisna pacelšana uz augšu neskaitās.
+80|Iekārtai jāapstājas. Pēc tam savienojums pazūd uz aptuveni 20 sekundēm. Tas ir normāli.
+81|Tagad sasveriet iekārtu.
+83|Apturēts ar STOP. Sasvēršanas sensors netika pārbaudīts.
+84|Iekārta apstājās vai savienojums pazuda. Vai tas notika tieši tad, kad sasvērāt iekārtu?
+85|Jā
+86|Sasvēršanas pārbaude izturēta. Nolieciet iekārtu, pagaidiet, līdz lapa ir savienota, un nospiediet Sākums.
+87|Sensors nereaģēja. Nepaļaujieties uz sasvēršanas aizsardzību.
+88|Sasvēršanas pārbaude neizdevās: {0}. Nepaļaujieties uz sasvēršanas aizsardzību.
+89|Iekārtas sākums nav noteikts, tāpēc pozīcijas var būt nepareizas. Vai tomēr veikt kustības pārbaudi?
+90|Notiek kustības pārbaude...
+91|Kustības pārbaude pabeigta. Ja galva pa diagonāli pārvietojās par 25 mm un atgriezās un savienojums nepazuda, pārbaude ir izturēta. Tālāk veiciet STOP pārbaudi.
+92|Kustības pārbaude neizdevās: {0}
+93|Vispirms veiciet kustības pārbaudi un STOP pārbaudi.
+94|WARNING: Gaismas pārbaude
+95|Lāzers ieslēdzas ar 1% jaudu uz 4 sekundēm un pēc tam izslēdzas pats.
+96|Uzlieciet lāzera aizsargbrilles un pavērsiet lāzeru pret drošu virsmu.
+97|Turiet roku pie strāvas slēdža.
+98|Sākt gaismas pārbaudi
+99|Notiek gaismas pārbaude...
+101|Gaismas pārbaude neizdevās: {0}
+102|Gaismas pārbaude pabeigta
+103|Vai lāzers ieslēdzās aptuveni uz 4 sekundēm, izslēdzās pats un savienojums nepazuda?
+104|Lāzers paliek bloķēts.
+105|Turpinot es uzņemos pilnu atbildību par šo darbību un par jebkuru tās radītu traumu vai kaitējumu.
+106|Pilni noteikumi
+107|Lai turpinātu, ierakstiet "{0}"
+108|Atcelt
+109|Lietošanas noteikumi
+110|Esmu izlasījis noteikumus, piekrītu tiem un esmu atbildīgs par to, kā lietoju šo iekārtu.
+111|Piekrist un turpināt
+114|{0} brīdinājumi ir tikai angļu valodā.
+115|Visi brīdinājumi ir iztulkoti.
+116|Tulkojums: {0}, versija {1}.
+117|Vēl nav saglabāts neviens valodas fails. Pievienojiet to zemāk.
+118|Fails netika pievienots. {0}
+119|Pievienot šo valodu?
+120|Citu cilvēku veidotos tulkojumos var būt kļūdas, arī brīdinājumos. Poga EN blakus brīdinājumam parāda angļu oriģinālu.
+121|Pievienot
+122|Saglabā...
+123|Fails netika pievienots: {0}.
+124|kļūda
+125|Valoda netika nomainīta. {0}
+126|valodas failu nevarēja nolasīt
+127|Valoda netika nomainīta: {0}.
+128|Sasvēršanas aizsardzība ir IZSLĒGTA.
+129|Sasvēršanas aizsardzības iestatījums nav nolasīts, tāpēc tas tiek uzskatīts par IZSLĒGTU.
+130|Sasvēršanas aizsardzība bija izslēgta. Lapa to atkal ieslēdza.
+131|Sasvēršanas aizsardzība ir izslēgta, un to nevarēja ieslēgt. Mēģiniet vēlreiz sadaļā Iestatījumi.
+132|WARNING: Sasvēršanas aizsardzība ir izslēgta
+133|Lāzers turpina darboties, ja iekārtu sasver vai tā apgāžas. Stars tad var trāpīt acīs vai ādā vai izraisīt ugunsgrēku.
+134|To var ieslēgt sadaļā Iestatījumi, Iekārta.
+135|Iekārta stāv stabili, un neviens to nekustinās. Es palieku tai blakus.
+136|Turpināt
+137|Tas ir bloķēts pēc katras ieslēgšanas.
+138|Apstiprināts
+139|Apstiprināt
+140|Jābūt ieslēgtai stāvokļa nolasīšanai (Iestatījumi, Konsole un savienojums).
+141|Gravētājs neatbild. Pagaidiet vai pārlādējiet lapu.
+142|Tas netika lietots {0} minūtes.
+143|Gravētājs pārstāja atbildēt.
+144|Atbloķēts. Bloķējas, ja {0} minūtes netiek lietots.
+145|Bloķēts. Lai to atvērtu, vajadzīga drošības pārbaude un gaismas pārbaude.
+146|Visu bloka laiku lāzers strādā ar pilnu iestatīto jaudu, arī tad, ja galva nekustas. Tas var izraisīt ugunsgrēku.
+147|Lietojiet šim lāzeram paredzētas aizsargbrilles. Tās vajadzīgas visiem, kas ir telpā.
+148|Stara tuvumā nedrīkst būt nekā degoša vai atstarojoša. Nelieciet rokas starā.
+149|Palieciet blakus iekārtai un turiet roku pie strāvas slēdža. STOP darbojas tikai gravētāja Wi-Fi tīklā.
+150|DANGER: Manuālais lāzers
+151|Tālāk: gaismas pārbaude. Lāzers 4 sekundes darbojas ar 1% jaudu vietā, kur galva ir tagad.
+152|<b>{0}</b> Lāzers turpina darboties, ja iekārtu sasver vai tā apgāžas.
+153|Esmu izlasījis brīdinājumu. Aizsargbrilles ir uzliktas, un apkārtne ir brīva.
+154|Esmu izlasījis brīdinājumu. Aizsargbrilles ir uzliktas, apkārtne ir brīva, un es piekrītu strādāt bez sasvēršanas aizsardzības.
+155|apstiprinu
+156|Sasvēršanas aizsardzība tika izslēgta. Sāciet no jauna.
+157|Notiek gaismas pārbaude: 1% jauda, 4 sekundes.
+160|pārtraukts
+161|Vai lāzers ieslēdzās aptuveni uz 4 sekundēm un izslēdzās <b>pats</b>?
+162|Ja lāzers vēl ir ieslēgts, tūlīt izslēdziet strāvu. Atbilde "Nē" pilnībā bloķē lāzeru, līdz atkal ir izturētas trīs pārbaudes sadaļā Iestatījumi.
+163|Jā, izslēdzās
+164|Pārtraukts. Manuālais režīms paliek bloķēts.
+165|Lāzers ir bloķēts. Pārbaudiet iekārtu, tad veiciet trīs pārbaudes sadaļā Iestatījumi.
+166|Sasvēršanas aizsardzība tika izslēgta. Manuālais režīms paliek bloķēts.
+167|Lāzers tika bloķēts.
+168|Manuālais režīms ir bloķēts.
+169|DANGER: Vai ieslēgt manuālo lāzeru?
+170|Lāzers strādā ar <b>{0}%</b> jaudu blokos pa {1} s. Pēc bloka tas izslēdzas, ja bloka laikā nenospiežat Apstiprināt.
+171|Vai aizsargbrilles ir uzliktas, apkārtne brīva un roka pie strāvas slēdža?
+172|Ieslēgt lāzeru
+174|Laiks beidzās. Lāzers ir izslēgts.
+175|Apturēts. Lāzers ir izslēgts.
+176|Apturēts: {0}.
+177|Pozīcija nav zināma. Jābūt ieslēgtai stāvokļa nolasīšanai.
+178|Vispirms pārvietojiet galvu vismaz 5 mm no sākuma, tad veiciet pārbaudi.
+179|Notiek pārbaude, lāzers izslēgts...
+180|Pārbaude neizdevās: {0}.
+183|Pārbaude izturēta. Galva palika savā vietā.
+184|Savienots
+185|Savienojums zuda vai gravētājs tika restartēts.
+186|Nav savienojuma
+189|kods {0}
+191|iekārta atbildēja {0}
+192|Gravētājs tika restartēts.
+193|Sasvēršanas aizsardzība tika izslēgta.
+194|Iekārta tika sasvērta.
+195|Apturēts: iekārta tika sasvērta. Nolieciet to, pagaidiet, līdz lapa ir savienota, un nospiediet Sākums.
+196|iekārta kustas
+198|nolasīšana neizdevās
+201|augšupielāde neizdevās
+203|pēc augšupielādes fails nav atrasts
+204|Strādā ar SD karti...
+205|SD karte vēl nav nolasīta. Atjaunot nolasa saglabātos iestatījumus, Saglabāt ieraksta pašreizējos.
+207|Iestatījumu fails ir SD kartē, bet to nevarēja nolasīt. Iestatījumi paliek šajā pārlūkā.
+208|SD kartē vēl nav saglabātu iestatījumu. Nospiediet Saglabāt.
+210|Nesaglabātas izmaiņas: {0}.
+211|Nav nesaglabātu izmaiņu.
+215|{0} baiti
+216|Nevarēja saglabāt ({0}).
+217|Saglabātie iestatījumi ir atjaunoti.
+218|Atjaunot noklusējumu: {0}
+219|Atjaunot noklusējumu
+220|Mazāk: {0}
+221|Vairāk: {0}
+223|Pozīcija nav zināma. Jābūt ieslēgtai stāvokļa nolasīšanai (Iestatījumi, Savienojums).
+224|Ievadiet gan X, gan Y.
+225|Vadība
+226|Kustība
+227|No sākuma
+228|No jūsu nulles
+229|Atpakaļ, Y plus
+230|Pa kreisi, X mīnus
+231|Pa labi, X plus
+232|Uz priekšu, Y mīnus
+233|Solis X (mm)
+234|Solis Y (mm)
+235|Kustības ātrums
+237|Iet uz pozīciju
+240|Iet
+241|Iestatīt savu nulli šeit
+242|Lāzers
+243|Pozicionēšanas gaisma
+244|Jauda
+245|Laiks
+246|Ieslēgt gaismu
+247|Izslēgt lāzeru
+248|Ne vairāk par 5%. Lielākai jaudai izmantojiet manuālo režīmu.
+249|Manuālais lieljaudas režīms
+250|Atvērt manuālo lāzeru
+251|Pēdējais darbs
+252|Pēdējais darbs: {0}
+253|Vēl nav nolasīts neviens darbs. Tas parādās pēc sadaļas Gravēt vai Faili atvēršanas.
+254|Atvērt sadaļā Gravēt
+255|Fails ir pārāk liels priekšskatījumam. To tomēr var izpildīt.
+256|Failu nevarēja nolasīt priekšskatījumam. To tomēr var izpildīt, bet ierāmēšana nav pieejama.
+258|Šī faila forma nav zināma, tāpēc ierāmēšana nav pieejama.
+259|Ierāmēšana atteikta: {0}
+260|Notiek ierāmēšana...
+261|Ierāmēšana pabeigta. Pārbaudiet novietojumu, tad sāciet darbu.
+262|Ierāmēšana apturēta.
+263|Ierāmēšana neizdevās: {0}
+264|WARNING: Iekārtas sākums nav noteikts
+265|Pozīcija var būt nepareiza. Darbs var sākties nepareizā vietā vai galva var atsisties gājiena galā.
+266|Labāk: atceliet un vispirms nospiediet Sākums.
+267|Tomēr turpināt
+268|Vispirms izvēlieties failu.
+269|WARNING: Ārpus darba laukuma
+270|Galva var atsisties gājiena galā.
+271|Ierāmēšana ir ieslēgta, bet šī faila forma nav zināma. Lai sāktu bez tās, izslēdziet ierāmēšanu.
+272|WARNING: Vai sākt gravēšanu?
+273|Lāzers sāk darboties uzreiz. Aizsargbrilles uzliktas, materiāls vietā, tuvumā nekā degoša. Palieciet blakus iekārtai.
+274|Ierāmēšana ir izslēgta.
+275|Ātrums {0}%, jauda {1}%.
+276|Sākt gravēšanu
+277|Apturēts pirms darba sākuma.
+278|Darbs pabeigts, laiks {0}.
+279|Darbs beidzās: {0}, pēc {1}.
+280|nezināms
+282|pabeigts
+283|Žurnāls izveidots. Agrākā vēsture ir dzēsta.
+288|Pauze.
+289|no aptuveni {0}
+290|Taisnstūris
+291|Forma
+292|Centrs
+293|Stūri
+294|Līnija
+295|Norise
+296|Šis darbs tika sākts pirms šīs lapas atvēršanas vai no citas ierīces.
+297|Pielāgošana darba laikā
+298|Ātrums
+299|Abus atpakaļ uz 100%
+301|Darbs {0} x {1} mm no X {2}, Y {3}.
+302|Nav atrasta neviena gravēšanas kustība.
+303|Lielākā jauda failā {0}%.
+304|Sākums noteikts.
+305|Sākums nav noteikts.
+306|Failā izmantotas collas (G20), formas var būt nepareizas.
+307|Priekšskatījumā redzamas pirmās 30 000 kustību.
+308|Gravēt
+309|Gatavie darbi
+310|QR kodi
+311|Atvērt
+312|Izvēlieties failu
+313|Fails
+314|Fails SD kartē
+315|Nav pēdējā darba
+316|★ Izlasē
+317|☆ Pievienot izlasei
+318|Rādīt priekšskatījumu
+319|Nolasa failu...
+320|Līnija pa asi
+321|Pie {0} (mm, tukšs = centrs)
+322|Ierāmēšanas ātrums
+323|Reizes
+324|Apvilkt tagad
+325|Izmanto pozicionēšanas gaismas jaudu, {0}%.
+326|Profils
+327|Izmantot profilu
+328|Nav
+329|Procenti no failā norādītajām vērtībām.
+330|Ierāmēšana
+331|Pirms darba apvilkt kontūru
+332|Saglabāt
+333|Saglabāt kā jaunu
+334|Dzēst
+335|Sākt darbu
+337|Apvilkt vēlreiz
+338|Saglabāt kā gatavu darbu
+340|Ievadiet nosaukumu.
+341|Šajā failā izmantotas collas. Gatavie darbi strādā tikai ar failiem milimetros.
+342|{0} ir aizsargāts. Izvēlieties citu nosaukumu.
+343|Aizstāt {0}?
+344|Nevarēja saglabāt: {0}.
+345|← Atpakaļ uz Gravēt
+346|Nosaukums
+347|No faila
+348|Ātrums un jauda
+349|{0}, reizes: {1}
+350|Izslēgts
+351|Pirms darba noteikt sākumu
+352|Pauze pēc ierāmēšanas
+353|Saglabāt gatavo darbu
+354|Sākotnējais fails netiek mainīts.
+355|Saitē nav norādīts G-koda fails.
+356|Iekārta ir aizņemta. Izvēlieties failu vēlreiz, kad tā ir brīva.
+357|Saitē nav norādīts gatavs darbs.
+363|Šis nav gatavs darbs.
+364|Meklē sākumu...
+365|Apturēts.
+366|Meklējot sākumu, zuda savienojums. Darbs netika sākts.
+368|Sākuma meklēšana ilga pārāk ilgi. Darbs netika sākts.
+369|Nevarēja sākt.
+370|Ātrais starts
+371|Gatavs darbs
+372|Nav darba
+373|Darbu nevarēja nolasīt no SD kartes. Pārbaudiet nosaukumu un savienojumu, tad atveriet to vēlreiz.
+375|Vai aizsargbrilles ir uzliktas un materiāls ir vietā? STOP darbojas tikai tad, kad šī ierīce ir gravētāja Wi-Fi tīklā. Citādi izmantojiet strāvas slēdzi.
+378|Atvērt pilno lapu
+380|Nokopēts
+381|Iezīmējiet tekstu un nokopējiet to
+382|Kopēt tekstu
+383|Teksts šajā kodā
+384|QR kods: {0}
+386|Teksts ir pārāk garš kodam.
+387|1. Pievienoties gravētāja Wi-Fi
+388|2. Atvērt {0}
+391|← Atpakaļ
+392|Pievienoties gravētāja Wi-Fi
+393|Lai izveidotu šo kodu, zemāk ievadiet gravētāja Wi-Fi nosaukumu un paroli.
+394|Atvērt šo darbu
+395|Gravētāja Wi-Fi
+396|Parole
+397|Glabājas tikai šajā pārlūkā. Ikviens, kam ir 1. kods vai tā teksts, var pievienoties gravētāja Wi-Fi.
+398|Drukāt
+399|Saglabāt kā attēlu
+404|Aizsargāto failu sarakstu nevarēja saglabāt SD kartē.
+405|Aizsargāto failu saraksta nebija. Tas izveidots no jauna ar noklusējuma aizsargātajiem failiem.
+406|Aizsargāto failu saraksts bija bojāts. Tas izveidots no jauna ar noklusējuma aizsargātajiem failiem.
+407|Aizsargāto failu sarakstu nevarēja nolasīt. Dzēšana ir bloķēta, līdz to var nolasīt.
+408|SD karte nav pieejama.
+409|Iekārta kustas. Pagaidiet, līdz tā apstājas, tad nospiediet Atsvaidzināt.
+410|SD karti nevarēja nolasīt. Pārbaudiet, vai karte ir ievietota.
+411|Aizsargāto failu saraksts vēl nav gatavs.
+412|Aizsargāts: {0}. Vispirms noņemiet aizsardzību.
+413|Dzēst {0} no SD kartes?
+414|Dzēst no SD kartes failus (skaits: {0})?
+415|... un vēl {0}
+416|Dzēš...
+417|Izdzēsti vienumi: {0}.
+418|Failu nevarēja nolasīt. Šī programmaparatūra, iespējams, nerāda SD failus tīmekļa lapā.
+420|Nav augšupielādēti: {0}.
+421|{0} (aizsargāts, vispirms noņemiet aizsardzību)
+422|Aizstāt {0} SD kartē?
+423|{0} (nav aizstāts)
+424|Augšupielādē {0} ({1} no {2})...
+425|{0} augšupielāde neizdevās.
+426|Faili
+427|← Atpakaļ uz Faili
+428|Nolasa...
+429|Redzamas tikai pirmās 200 000 rakstzīmes. Lai redzētu visu, lejupielādējiet failu.
+430|G-kods
+431|Visi faili
+432|Atsvaidzināt
+435|← Vienu mapi augstāk
+436|Atlasīt {0}
+437|Aizsargāts
+438|Gatavs
+439|Mape
+440|Nolasa karti...
+441|Nav saraksta.
+443|Atlasīt visus
+444|Noņemt atlasi
+445|Dzēst {0}
+446|Dzēšana vienmēr izlaiž aizsargātos failus.
+447|Atvērt ātro startu
+448|Sūtīt uz gravēšanu
+449|Skatīt
+450|Lejupielādēt
+451|Noņemt aizsardzību
+452|Aizsargāt
+453|Augšupielādēt failus
+454|Sasvēršanas aizsardzību nevarēja ieslēgt. Pagaidiet, līdz iekārta ir brīva, un mēģiniet vēlreiz.
+455|Sasvēršanas aizsardzība netika mainīta. {0}
+456|WARNING: Vai izslēgt sasvēršanas aizsardzību?
+457|Lāzers turpina darboties, ja iekārtu sasver vai tā apgāžas.
+458|Stars tad var trāpīt acīs vai ādā vai izraisīt ugunsgrēku.
+459|Manuālais režīms tiek bloķēts un būs jāatver no jauna.
+460|Pēc restarta, pārlādes vai jauna savienojuma lapa aizsardzību atkal ieslēdz. Darbs, ko pirms tam sāk no citas lietotnes, darbojas bez tās.
+461|Esmu izlasījis brīdinājumu. Iekārta stāv stabili, un es palieku tai blakus.
+462|Izslēgt
+463|Sasvēršanas aizsardzība netika izslēgta.
+464|Komanda
+465|Pauze
+466|Notīrīt
+467|Aizvērt
+468|Pilnekrāns
+469|Sūtīt
+470|Šeit nosūtītās komandas apiet laukuma pārbaudi, lāzera bloķēšanu un visus apstiprinājumus.
+471|Iestatījumi
+472|kā rūpnīcas lapā
+473|nav pārbaudīts
+474|Valoda
+475|Visu lapu valoda
+476|Pievienot valodas failu
+477|Konsole un savienojums
+478|Nolasīšanas iespējas
+479|Nolasīt iekārtas stāvokli
+480|Katru sekundi
+481|Ik pēc 3 sekundēm
+482|Izslēgts (testēšanai)
+483|Rādīt stāvokļa nolasījumus konsolē
+484|Savienojoties nolasīt SD karti (pēc pārlādes)
+485|Komandu tabula
+486|Iekārta
+487|Laukuma platums X (mm)
+488|Laukuma dziļums Y (mm)
+489|Lēnākā kustība (mm/min)
+490|Ātrākā kustība (mm/min)
+491|Sasvēršanas aizsardzība
+492|Ieslēgta
+493|Izslēgta, sasvērts lāzers var darboties
+494|Vēl nav nolasīts
+495|Izslēgta tikai uz laiku: pēc restarta vai pārlādes lapa to atkal ieslēdz.
+496|Lāzera drošība
+497|Ierobežot bloka laiku virs (%)
+498|Garākais bloks (s)
+499|Lāzera pārbaudes
+500|1. Kustība
+501|2. STOP
+502|3. Gaisma
+503|Bloķēt lāzeru
+504|Sasvēršanas pārbaude, bez lāzera
+505|Veikt sasvēršanas pārbaudi
+506|Saglabāšana un rezerves kopija
+507|Iestatījumi SD kartē
+508|Atjaunot
+509|Rezerves kopijas fails šajā ierīcē
+510|Iestatījumi, profili un izlase vienā failā.
+511|Saglabāt failu
+512|Ielādēt failu
+513|Tīmekļa lapa un atmiņa
+514|Lapa {0}<br>Programmaparatūra {1}
+515|vēl nav nolasīts
+516|Kopēt lapu rezervei
+517|Atjaunot iepriekšējo
+518|Instalēt jaunu lapu
+519|Faili kontrollera atmiņā
+520|Pieņemti: {0}.
+521|vēl nav
+522|Lāzers ir bloķēts.
+523|Savienots ar {0}
+524|gravētāju
+525|Nav savienots
+526|Tiešsaistē
+527|Bezsaistē
+528|nav atbildes
+529|nepietiek vietas: failam vajag {0}, brīvi ir {1}
+530|augšupielāde neizdevās
+531|pēc augšupielādes faila tur nav
+534|rūpnīcas ESP3D lapa
+535|nezināma lapa
+537|instalēto lapu nevarēja nolasīt
+538|SD kartē vēl nav lapas rezerves kopijas
+539|rezerves kopiju nevarēja nolasīt
+540|rezerves kopija ir bojāta
+541|Nolasa instalēto lapu...
+542|Raksta rezerves kopiju SD kartē...
+543|Pārbauda rezerves kopiju...
+544|rezerves kopija neatbilst instalētajai lapai
+545|Instalē lapu. Neaizveriet šo lapu un neizslēdziet iekārtu...
+546|Pārbauda instalēto lapu...
+547|instalētā lapa neatbilst failam
+548|Instalēts: {0}. Pārlādē...
+549|Lapas atjaunināšana neizdevās: {0}. Neaizveriet un nepārlādējiet šo lapu. Mēģiniet vēlreiz vai nospiediet Atjaunot iepriekšējo.
+550|Rezerves kopija saglabāta SD kartē: {0}.
+551|fails ir bojāts
+552|šis fails nav pilna tīmekļa lapa
+553|Instalēt šo lapu: {0}?
+554|Tagad instalēts: {0}
+556|WARNING: šī nav lāzera lapas versija.
+557|atcelts
+558|Rezerves kopija neizdevās: {0}.
+559|Vai tomēr instalēt, bez iespējas atjaunot iepriekšējo?
+560|atcelts, nekas netika mainīts
+561|Nolasa rezerves kopiju...
+562|Atjaunot šo lapu: {0}?
+563|Faili kontrollerī
+564|← Atpakaļ uz Iestatījumi
+565|Kontrollera paša atmiņa, kurā glabājas šī tīmekļa lapa. Šie faili nav SD kartē.
+566|Augšupielādēt
+567|Aizņemts {0} no {1}
+568|mape
+569|Neizdevās: {0}.
+570|Aizstāt {0} kontrollera atmiņā?
+571|Augšupielādēts {0}.
+573|WARNING: šī ir tīmekļa lapa, ko tagad lietojat. Pēc pārlādes tās vairs nebūs, līdz augšupielādēsiet jaunu.
+574|Izdzēsts {0}.
+576|Šis nav iestatījumu rezerves kopijas fails.
+577|Ielādēt iestatījumu rezerves kopiju no {0}? Tā aizstāj iestatījumus, profilus un izlasi šajā pārlūkā.
+578|nezināms datums
+580|Profili ir tikai šajā pārlūkā, SD kartē nevarēja ierakstīt.
+581|Profilus nevarēja nolasīt no SD kartes. Tiek rādīta kopija no šī pārlūka.
+582|Saglabāts tikai šajā pārlūkā, SD kartē nevarēja ierakstīt.
+583|Profils {0} saglabāts.
+584|Profila nosaukums
+585|Aizstāt profilu {0}?
+586|Dzēst profilu {0}?
+587|Manuālais lāzers
+588|līdz lāzers izslēdzas
+589|Nospiediet vienreiz katra bloka laikā, lai turpinātu vēl {0} s. Galva paliek savā vietā.
+590|Jauda <b>{0}%</b>
+591|Bloks <b>{0} s</b>
+592|← Atpakaļ uz Vadība
+593|Bloķēts
+595|Lāzers 4 sekundes darbojas ar 1% jaudu vietā, kur galva ir tagad. Palieciet zem tā nevajadzīgu materiālu.
+596|Atbildiet, vai tas izslēdzās pats.
+598|Notiek gaismas pārbaude
+599|Atbloķēt manuālo lāzeru
+601|Tas atkal bloķējas pēc STOP, restarta, zuduša savienojuma, pārlādes (arī pēc Izveides vai Palīdzības atvēršanas) vai ja {0} minūtes netiek lietots.
+602|<b>{0}</b> Lāzers turpina darboties, ja iekārtu kustina.
+603|Uzlieciet aizsargbrilles. Nekad neatstājiet lāzeru bez uzraudzības. Pilna jauda visu bloka laiku var izraisīt ugunsgrēku.
+604|Bloka laiks
+605|Virs {0}% bloks nav garāks par {1} s. Šo ierobežojumu var mainīt sadaļā Iestatījumi.
+606|Sākt manuālo lāzeru
+607|Pirms sākuma jautā. Izpilda vienu bloku un apstājas, ja nenospiežat Apstiprināt. Galva paliek savā vietā.
+608|Pārbaude bez lāzera
+609|Izpilda 2 sekunžu bloku ar izslēgtu lāzeru un pārbauda, vai galva nepakustējās.
+610|Pārbaude: galva paliek vietā
+611|Bloķēt manuālo lāzeru
+614|Jūs to bloķējāt.
+616|Konsole
+617|> sūtāt jūs vai lapa, < atbild iekārta, # lapas piezīmes.
+618|Gaismas pārbaude
+619|Manuālais režīms
+620|Gaismas pārbaude, 1%
+621|Kustības pārbaude, bez lāzera
+622|Pozīcijas pārbaude, bez lāzera
+623|Pārbaudes fails
+624|Sasvērts
+625|Lāzers vēl deg? Izslēdziet strāvu
+626|STOP nosūtīts
+627|Vēl deg? Izslēdziet strāvu. Gaidiet 20 s
+628|STOP nestrādā, lietojiet strāvas slēdzi
+629|Meklē gravētāju
+630|Nospiediet Sākums
+631|Pauze
+632|Darbojas
+633|Lāzers ieslēgts
+634|Meklē sākumu
+635|Pagaidiet, līdz pabeidz
+637|Stāvokli nenolasa
+640|Atcelt darbu
+641|TURPINĀT
+642|PAUZE
+643|STOP
+645|Izveide
+647|Palīdzība
+649|Lapas {0} vēl nav gravētājā. Augšupielādējiet {1}.gz: Iestatījumi, Faili kontrollera atmiņā.
+650|Lapa tika atvērta no jauna.
+651|SASV. IZSL.
+652|Sākums
+653|Labi

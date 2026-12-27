@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create</title><link rel="icon" href="data:,">
+<style>
+body{margin:0}
+.p{width:390px;box-sizing:border-box;background:#14161a;color:#e8eaed;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.35;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1c1f25;border-bottom:1px solid #2c3038}
+.st{flex:1;min-width:0}.st b{display:block;font-size:16px;letter-spacing:.04em}.st span{font-size:13px;color:#a3a9b2}
+.stop{min-width:92px;height:48px;border:0;border-radius:10px;background:#cf3238;color:#fff;font-weight:800;font-size:16px;letter-spacing:.06em;line-height:1.1}
+.stop[data-a=pause]::before{content:"";display:block;margin:0 auto 4px;height:10px;width:9px;border:solid;border-width:0 3px}
+.stop[data-a=resume]::before{content:"";display:block;margin:0 auto 4px;height:10px;width:0;border:solid transparent;border-width:5px 0 5px 9px;border-left-color:currentColor;height:0}
+.quiet{background:#262a32;border:1px solid #7a3b40;color:#ff9a9d}
+.body{flex:1;padding:12px 14px 16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#1c1f25;border:1px solid #2c3038;border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
+.h{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c3c8d0;font-weight:700}
+.s{margin:0;font-size:14px;font-weight:700}
+.sep{border-top:1px solid #2c3038}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.btn{height:44px;border-radius:10px;border:1px solid #3a3f49;background:#262a32;color:#e8eaed;font:600 14px Inter,system-ui,sans-serif;padding:0 8px}
+.pri{background:#ffb020;border-color:#ffb020;color:#1a1200;font-weight:800}
+.on{border-color:#ffb020;color:#ffb020;background:#2b2413}
+.del{color:#ff9a9d}
+.in{height:44px;box-sizing:border-box;border-radius:10px;border:1px solid #3a3f49;background:#14161a;color:#e8eaed;padding:0 10px;font:15px Inter,system-ui,sans-serif;width:100%;margin-top:4px}
+.m{margin:0;font-size:13px;color:#a3a9b2}
+.num{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.sl{display:flex;flex-direction:column;gap:4px}.sl .l{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#c3c8d0}.sl .l b{color:#e8eaed;font-size:16px}
+.sl .r{display:flex;gap:8px;align-items:center}.sl .r .btn{flex:0 0 44px;font-size:20px;padding:0}
+input[type=range]{flex:1;min-width:0;accent-color:#ffb020;height:32px;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:#ffb020;flex:none;margin:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}.chk span{flex:1}
+.fr{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid #2c3038;font-size:14px}.fr:last-child{border:0}.fr .n{flex:1;min-width:0;text-align:left;background:none;border:0;color:#e8eaed;font:14px Inter,system-ui,sans-serif;padding:0;height:44px}
+.sel{background:#2b2413;margin:0 -12px;padding:0 12px}
+.tag{font-size:12px;padding:2px 7px;border-radius:6px;background:#2c3038;color:#ffd277}
+.ta{height:64px;padding:10px;resize:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nav{display:flex;background:#1c1f25;border-top:1px solid #2c3038}
+html{background:#14161a}
+body{color:#e8eaed;font-family:Inter,system-ui,sans-serif;line-height:1.35}
+.in{font-size:16px}
+.p{width:100%;max-width:480px;min-height:100vh;margin:0 auto;overflow:visible}
+.top{position:sticky;top:0;z-index:5}.nav{position:sticky;bottom:0;z-index:5;padding:8px 14px}
+.nav .btn{flex:1}
+[hidden]{display:none!important}
+.col{display:flex;flex-direction:column;gap:12px}
+.btn:disabled{opacity:.45}.btn:focus-visible,.in:focus-visible,.stop:focus-visible,.n:focus-visible{outline:2px solid #ffb020;outline-offset:1px}
+.big{height:56px;font-size:18px}
+.paste{min-height:44px;height:auto;line-height:22px;padding:10px;overflow:hidden;max-height:44px;-webkit-user-select:text;user-select:text}
+.paste:empty:before{content:attr(data-ph);color:#8d949e}
+.warn{color:#ff9a9d}.ok{color:#9be39b}
+.bar{height:10px;border-radius:5px;background:#2c3038;overflow:hidden}.bar div{height:10px;background:#ffb020;width:0}
+.chip{flex:none;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:#ffb020;color:#1a1200!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9;background:#2c3038;border:1px solid #4a505b;border-radius:10px;padding:10px 14px;font-size:14px;max-width:340px;width:max-content;box-sizing:border-box}
+svg.pv{background:#14161a;border-radius:8px;display:block;width:100%;user-select:none;-webkit-user-select:none}
+.hit,.hd{touch-action:none;cursor:move}.hd{cursor:nwse-resize}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{gap:8px}.nav .btn{height:48px}.nav #bNext{flex:2;font-size:16px}
+.p.fit{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.p.fit .body{padding:0;gap:0;min-height:0}
+.design{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+.design>*{flex:none}
+.stage{position:relative;padding:8px 14px 4px}
+.stage svg.pv{height:240px;height:min(240px,30dvh)}
+.stage .m{margin-top:4px;text-align:center;font-size:12px}
+.ov{position:absolute;right:20px;top:14px;background:#262a32e6}
+.objs{display:flex;flex-direction:column;gap:8px;padding:4px 14px 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip2{flex:1 0 auto;max-width:150px;height:44px;border-radius:22px;border:1px solid #3a3f49;background:#1c1f25;color:#e8eaed;font:600 13px Inter,system-ui,sans-serif;padding:0 14px}
+.chip2.on{border-color:#ffb020;color:#ffb020;background:#2b2413}
+.tabs{display:flex;background:#1c1f25;border-top:1px solid #2c3038;border-bottom:1px solid #2c3038}
+.tabs button{flex:1;height:44px;border:0;background:none;color:#a3a9b2;font:600 14px Inter,system-ui,sans-serif}
+.tabs button.cur{color:#ffb020;box-shadow:inset 0 -3px 0 #ffb020}
+.design>.panel{flex:1 0 140px;min-height:140px;overflow-y:auto;padding:12px 14px}
+.toast2{position:absolute;left:14px;right:14px;bottom:2px;z-index:2;display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border-radius:10px;background:#2c3038;font-size:14px}
+.toast2 span{flex:1;min-width:0}.toast2 .btn{flex:none;padding:0 16px}
+/* short screens: smaller preview, add buttons and objects share one row */
+@media (max-height:700px){.stage svg.pv{height:150px;height:clamp(120px,calc(100vh - 434px),240px);height:clamp(120px,calc(100dvh - 434px),240px)}
+.objs{flex-direction:row;overflow-x:auto;scrollbar-width:none}.objs .row{flex:none;order:-1}.objs .row .btn{flex:none;padding:0 10px}.chips{flex:none;overflow:visible}.chip2{flex:none}}
+.enl{float:right;min-height:30px;min-width:38px;margin:0 0 2px 10px;padding:0 8px;font-size:12px;font-weight:700;background:none;color:inherit;border:1px solid currentColor;border-radius:7px;opacity:.8}
+</style></head><body>
+<div class="p">
+<header class="top"><div class="st"><div style="display:flex;align-items:center;gap:8px"><b id="hState">CONNECTING</b><span id="hTilt" class="chip" hidden>TILT OFF</span></div><span class="num" id="hPos">&nbsp;</span></div>
+<button class="btn" id="bLeft" style="height:48px;flex:none;padding:0 14px">Home</button><button class="stop quiet" id="bStop">STOP</button></header>
+<main class="body" id="main"></main>
+<nav class="nav"><button class="btn" id="bMain">&#8592; Main page</button><button class="btn pri" id="bNext" type="button"></button></nav>
+</div><div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+/*COMMON-START (from common.js, the same block is in all three pages; change it there and run build.py) */
+/* Terms of use. Raise v when the text changes, then everybody is asked again. English is the binding text. */
+var TERMS={v:1,date:"2026-12-27",items:[
+ "This software is free, open source and provided \"as is\", without any warranty. It may contain errors.",
+ "It is unofficial. It is not made, checked or approved by Hanboost.",
+ "It controls a laser that can cause fire, eye injury, burns and other damage. Its safety functions can fail. They do not replace laser goggles, constant supervision and the power switch.",
+ "You decide if and how you use it. You are fully responsible for your actions and for any injury, damage or loss, to yourself, other people and property.",
+ "As far as the law allows, the developers, contributors and translators are not liable for any injury, damage or loss caused by this software or its use.",
+ "If you do not agree, do not use this software.",
+ "The software is licensed under the GNU General Public License, version 3 or later. Anyone who distributes a changed version must publish its source code under the same license.",
+ "If a translation differs from the English text, the English text applies."]};
+function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>'+(Lang.code==="en"?"":'<p class="mu m"><b>English text (binding)</b></p><ol class="terms en" lang="en" translate="no">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>')}
+
+/* Languages. English is written in the pages. A language file (lang-xx.json in the controller storage) lists English texts with their
+   translation. It is data only: it cannot add code, links or HTML. A text that is missing, or whose {0} places or tags do not match, stays
+   English. So a changed warning is never shown with an old translation.
+   {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
+var Lang=(function(){
+ var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xnvnooy2luy6wmopaq2yxeqa9yieishm7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtt69stqxrjfjjli96hqz66j2tagt84s680jaq71h34oq4rmmmqlvt7kqz813tf7z20z305q52m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2e2zzfboup3ao3blkt9qw3gof8b88880173omwtlkrfook7ruucrn0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr4kd19oefzyr46su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaigsa1lmhbxalatc8wfbgriammdl9va7y1nhip3ffc01axz2q9b8",TOTAL=1213;
+ function norm(s){return s.replace(/\s+/g," ").trim()}
+ function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
+ function clean(o){var r={};for(var k in o||{}){var v=o[k];if(typeof v==="string"&&v.trim()&&marks(k)===marks(v)&&!/<(?!\/?(?:b|code|a|br)>)(?=[A-Za-z\/!?])/.test(v))r[k]=v}return r}
+ /* Returns the checked file or throws. */
+ L.parse=function(text){var j=JSON.parse(text);
+  if(!j||j.t1lang!==1||!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(j.code)||typeof j.texts!=="object")throw new Error("this is not a language file");return j};
+ L.install=function(text){var j=L.parse(text);localStorage.setItem("t1.langfile",text);localStorage.setItem("t1.lang",j.code)};
+ L.english=function(){try{localStorage.setItem("t1.lang","en");localStorage.removeItem("t1.langfile")}catch(e){}};
+ function dict(j,page){exact=new Map();pats=[];var sets=[j.texts,j[page]],all=0;
+  sets.forEach(function(o){o=clean(o);for(var k in o){all++;exact.set(norm(k),o[k])}});
+  exact.forEach(function(v,k){if(!/\{\d\}/.test(k))return;var ids=[];
+   var re=k.split(/(\{\d\})/).map(function(p){if(/^\{\d\}$/.test(p)){ids.push(p);return"([\\s\\S]+?)"}return p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("");
+   pats.push({re:new RegExp("^"+re+"$"),ids:ids,v:v,n:k.replace(/\{\d\}/g,"").length})});
+  pats.sort(function(a,b){return b.n-a.n});
+  var have={};["texts","main","create","help"].forEach(function(n){var o=clean(j[n]);for(var k in o)have[hash(k)]=1});
+  L.info={version:j.version||"",translator:j.translator||"",count:Object.keys(have).length,total:TOTAL,warn:(WARN.match(/.{5}/g)||[]).filter(function(h){return!have[h]}).length}}
+ /* "strict" keeps a value from taking a whole following sentence with it. */
+ function one(s,strict){
+  if(exact.has(s))return exact.get(s);
+  for(var i=0;i<pats.length;i++){var m=pats[i].re.exec(s);if(!m||strict&&m.slice(1).some(function(x){return/[.?!] /.test(x)}))continue;
+   return pats[i].v.replace(/\{\d\}/g,function(p){var x=m[pats[i].ids.indexOf(p)+1];return tr(x)})}
+  return null}
+ /* Whole text first, then the longest known groups of sentences, so joined messages work too. */
+ function core(s){
+  var r=one(s,true);if(r!==null)return r;
+  var p=s.replace(/([.?!:]) /g,"$1\n").split("\n");if(p.length<2)return one(s);
+  var out=[],hit=false,i=0,left=0;
+  while(i<p.length){var j=p.length,x=null;for(;j>i;j--){if(i===0&&j===p.length)continue;x=one(p.slice(i,j).join(" "),true);if(x!==null)break}
+   if(x!==null){out.push(x);hit=true;i=j}else{if(/[A-Za-z]{3}/.test(p[i]))left++;out.push(p[i++])}}
+  if(left&&(r=one(s))!==null)return r;
+  return hit?out.join(" "):null}
+ function tr(t){
+  if(L.code==="en"||typeof t!=="string"||!/[A-Za-z]{2}/.test(t)||outs.has(t))return t;
+  if(memo.has(t))return memo.get(t);
+  var r,s=norm(t),x=core(s);
+  if(x!==null)r=/^\s*/.exec(t)[0]+x+/\s*$/.exec(t)[0];
+  else if(/\n/.test(t.trim()))r=t.split("\n").map(tr).join("\n");
+  else{r=t;if(window.T1miss)window.T1miss.add(s)}
+  if(memo.size>4000){memo.clear();outs.clear()}
+  memo.set(t,r);if(r!==t)outs.add(r);return r}
+ L.tr=tr;
+ var INL={B:1,CODE:1,A:1,BR:1},SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CANVAS:1,PRE:1,svg:1};
+ function skip(e){return SKIP[e.tagName]||e.getAttribute("translate")==="no"}
+ function isUnit(e){var c=e.children,t=false,i;if(!c.length)return false;for(i=0;i<c.length;i++)if(!INL[c[i].tagName]||c[i].children.length||(c[i].id&&c[i].tagName!=="A")||c[i].getAttribute("translate")==="no")return false;
+  for(i=e.firstChild;i;i=i.nextSibling)if(i.nodeType===3&&/[A-Za-z]/.test(i.data))t=true;return t}
+ function keyOf(e){var s="";for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3)s+=n.data;else if(n.nodeType===1){var g=n.tagName.toLowerCase();s+=g==="br"?"<br>":"<"+g+">"+n.textContent+"</"+g+">"}}return norm(s)}
+ L.keyOf=keyOf;L.isUnit=isUnit;
+ function remember(e,r){var w=e.closest(".box.warn,.box.blocked,div.warn,#ask .box");if(!w)return;var a=rec.get(w);if(!a||!w.querySelector(":scope>.enl")){a=[];rec.set(w,a);
+   var b=document.createElement("button");b.type="button";b.className="enl";b.textContent="EN";b.setAttribute("translate","no");b.setAttribute("aria-label","Show English");
+   b.onclick=function(ev){ev.stopPropagation();ev.preventDefault();var en=b.textContent==="EN";a.forEach(function(q){q(en)});b.textContent=en?L.code.toUpperCase():"EN";if(ob)ob.takeRecords()};
+   w.insertBefore(b,w.matches("#ask .box")?w.firstChild:w.querySelector(":scope>button"))}a.push(r)}
+ function unit(e){
+  var k=keyOf(e),v=one(k);if(v===null)return false;
+  var old=[].slice.call(e.childNodes),used={},now=[],re=/<(b|code|a)>([\s\S]*?)<\/\1>|<br>/g,m,p=0,n=0;
+  function text(s){if(s){s=s.replace(/&amp;/g,"&");now.push(document.createTextNode(s));outs.add(s)}}
+  while(m=re.exec(v)){text(v.slice(p,m.index));p=re.lastIndex;var c;if(!m[1])c=document.createElement("br");else{used[m[1]]=(used[m[1]]||0)+1;n=0;c=old.filter(function(q){return q.tagName===m[1].toUpperCase()&&++n===used[m[1]]})[0];c=c?c.cloneNode(false):document.createElement(m[1])}if(m[1]){c.textContent=m[2];outs.add(m[2])}now.push(c)}
+  text(v.slice(p));e.replaceChildren.apply(e,now);
+  remember(e,function(en){e.replaceChildren.apply(e,en?old:now)});return true}
+ function walk(n){
+  if(n.nodeType===3){var a=n.data,b=tr(a);if(b!==a){n.data=b;if(n.parentElement)remember(n.parentElement,function(en){n.data=en?a:b})}return}
+  if(n.nodeType!==1||n.getAttribute("translate")==="no")return;
+  ["aria-label","title","placeholder","alt"].forEach(function(k){var v=n.getAttribute(k);if(v){var x=tr(v);if(x!==v)n.setAttribute(k,x)}});
+  if(skip(n))return;
+  if(isUnit(n)&&unit(n))return;
+  var c=[].slice.call(n.childNodes);for(var i=0;i<c.length;i++)walk(c[i])}
+ function live(n){var e=n.nodeType===1?n:n.parentElement;return e&&e.isConnected&&!e.closest('[translate="no"],pre,textarea,svg,script,style')}
+ L.init=function(page){
+  var j=null;try{var c=localStorage.getItem("t1.lang");if(c&&c!=="en")j=L.parse(localStorage.getItem("t1.langfile"))}catch(e){}
+  if(!j)return;L.code=j.code;L.name=j.name||j.code;dict(j,page);document.documentElement.lang=j.code;
+  /* The browser's own questions */
+  ["confirm","alert","prompt"].forEach(function(k){var f=window[k];if(f)window[k]=function(t,d){return f.call(window,tr(t),d)}});window.T1tr=tr;
+  walk(document.body);
+  ob=new MutationObserver(function(q){q.forEach(function(r){
+    if(r.type==="attributes"){if(live(r.target)){var v=r.target.getAttribute(r.attributeName),x=v&&tr(v);if(x!==v)r.target.setAttribute(r.attributeName,x)}return}
+    if(r.type==="characterData"){if(live(r.target))walk(r.target);return}
+    if(!r.addedNodes.length||!live(r.target))return;
+    if(isUnit(r.target)){walk(r.target);return}
+    for(var i=0;i<r.addedNodes.length;i++)if(r.addedNodes[i].isConnected)walk(r.addedNodes[i])});ob.takeRecords()});
+  ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]})};
+ return L})();
+/*COMMON-END*/
+Lang.init('create');
+/* T1 Create. Separate drawing page for the Hanboost T1. Talks to the stock firmware only.
+   Modules: Cfg, Net, Machine, Files, Store, Doc, Render, Trace, Gcode, View, UI, Screens. */
+const VERSION='0.3.0';
+
+/* ---------- Cfg: every command and address in one place ---------- */
+const CMD={status:'?',settings:'$$',info:'[ESP800]',home:'$H',off:'M5',pause:'!',resume:'~',reset:'\x18'};
+const URLS={cmd:'/command?plain=',sd:'/upload',read:['/SD/','/sd/'],main:'/',engrave:'/?engrave='};
+const GC={on:'M3',overscan:1,levels:50,gap:5};         // laser-on word, run-in mm, grey steps, blank gap that is jumped
+const TRY=location.protocol==='file:';                 // opened from disk: no engraver, saving is download only
+
+/* Font list. Uploaded fonts can be added here later: {name,css,src:'upload'} */
+const FONTS=[{name:'Serif',css:'Georgia,"Times New Roman",serif',src:'generic'},{name:'Sans',css:'Arial,Helvetica,sans-serif',src:'generic'},
+ {name:'Monospace',css:'"Courier New",Menlo,Consolas,monospace',src:'generic'},{name:'Script',css:'"Snell Roundhand","Segoe Script","Brush Script MT","Dancing Script",cursive',src:'generic'}];
+const FONT_NAMES=['American Typewriter','Arial','Arial Black','Arial Rounded MT Bold','Avenir Next','Baskerville','Book Antiqua','Bookman Old Style','Bradley Hand','Brush Script MT','Calibri','Cambria','Candara','Century Gothic','Chalkboard SE','Chalkduster','Comic Sans MS','Consolas','Constantia','Cooper Black','Copperplate','Courier New','Didot','Franklin Gothic Medium','Futura','Garamond','Georgia','Gill Sans','Helvetica Neue','Impact','Ink Free','Marker Felt','Noteworthy','Optima','Palatino','Palatino Linotype','Papyrus','Party LET','Roboto','Savoye LET','Segoe Print','Segoe Script','Segoe UI','Snell Roundhand','Tahoma','Times New Roman','Trebuchet MS','Verdana','Zapfino'];
+(function(){const c=document.createElement('canvas').getContext('2d'),t='mmmWWilQ@#gjy 0123';
+ const w=f=>{c.font='60px '+f;return c.measureText(t).width},a=w('monospace'),b=w('serif');
+ for(const n of FONT_NAMES)if(w(`"${n}",monospace`)!==a&&w(`"${n}",serif`)!==b||w(`"${n}",monospace`)===w(`"${n}",serif`))FONTS.push({name:n,css:`"${n}",sans-serif`,src:'device'});
+})();
+const fontCss=n=>(FONTS.find(f=>f.name===n)||{css:`"${String(n).replace(/["\\;]/g,'')}",sans-serif`}).css;
+
+const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), r1=v=>Math.round(v*10)/10, sleep=t=>new Promise(r=>setTimeout(r,t));
+const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const kb=n=>n<1e6?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+
+/* ---------- Net: one request at a time, like the main page ---------- */
+const Net={q:[],cur:null,
+ add(tag,start,timeout){
+  if(tag==='status'&&(this.q.some(j=>j.tag===tag)||this.cur&&this.cur.tag===tag))return Promise.resolve('');
+  if(this.q.length>=20)return Promise.reject(new Error('The engraver is not answering.'));
+  return new Promise((res,rej)=>{this.q.push({tag,start,timeout,res,rej});this.next()})},
+ next(){if(this.cur||!this.q.length)return;const j=this.cur=this.q.shift(),x=new XMLHttpRequest();j.x=x;
+  const end=(f,v)=>{if(this.cur!==j)return;this.cur=null;f(v);this.next()};
+  x.onload=()=>x.status>=200&&x.status<300?end(j.res,x.responseText):end(j.rej,new Error('The engraver answered with error '+x.status+'.'));
+  x.onerror=()=>end(j.rej,new Error('No connection to the engraver.'));x.ontimeout=()=>end(j.rej,new Error('The engraver did not answer in time.'));x.onabort=()=>end(j.rej,new Error('Stopped.'));
+  x.timeout=j.timeout;try{j.start(x)}catch(e){end(j.rej,e)}},
+ get(url,tag,timeout){return this.add(tag||'get',x=>{x.open('GET',url);x.send()},timeout||8000)},
+ cmd(c,tag,timeout){return this.get(URLS.cmd+encodeURIComponent(c),tag||'cmd',timeout)},
+ now(c){const x=new XMLHttpRequest();x.open('GET',URLS.cmd+encodeURIComponent(c));x.timeout=4000;x.send()},   // realtime, skips the queue
+ post(form,progress,timeout){return this.add('upload',x=>{x.open('POST',URLS.sd);x.upload.onprogress=e=>progress&&e.lengthComputable&&progress(e.loaded/e.total);x.send(form)},timeout)},
+ drop(){const w=this.q.splice(0);w.forEach(j=>j.rej(new Error('Stopped.')));if(this.cur)this.cur.x.abort()},
+ get working(){return !!this.cur&&this.cur.tag!=='status'}
+};
+
+/* ---------- Machine: status, settings, lock ---------- */
+const Machine={conn:false,state:'',pos:null,wco:[0,0],sd:null,laser:false,seen:0,tilt:true,laserMode:true,smax:1000,rate:1000,accel:200,area:[55,55],read:false,stopAt:0,homed:false,ws:null,buf:'',dec:new TextDecoder(),
+ async connect(){
+  if(TRY||this.ws)return;const token=this.ws={};
+  try{const t=await Net.get(URLS.cmd+encodeURIComponent(CMD.info),'info',6000),m=/webcommunication:\s*Sync:\s*(\d+)/i.exec(t);
+   if(this.ws!==token)return;
+   const s=this.ws=new WebSocket('ws://'+location.hostname+':'+(m?m[1]:'81'),['arduino']);s.binaryType='arraybuffer';
+   s.onopen=()=>{if(this.ws!==s)return;this.conn=true;this.seen=0;this.state='';this.buf='';this.read=false;this.poll();changed()};
+   s.onmessage=e=>{if(this.ws===s)this.data(typeof e.data==='string'?e.data:this.dec.decode(e.data))};
+   s.onclose=()=>{if(this.ws===s)this.down()};s.onerror=()=>{try{s.close()}catch(e){}};
+   setTimeout(()=>{if(this.ws===s&&s.readyState===0)s.close()},6000);
+  }catch(e){if(this.ws===token)this.down()}},
+ down(){this.ws=null;this.conn=false;this.state='';this.sd=null;this.homed=false;changed();if(!this.closed)setTimeout(()=>this.connect(),2000)},
+ close(){this.closed=true;const s=this.ws;this.ws=null;this.conn=false;if(s&&s.close)s.close()},
+ poll(){if(this.conn&&!Net.working)Net.cmd(CMD.status,'status').catch(()=>{})},
+ data(t){if(!/[\r\n]/.test(t)&&/^(PING|CURRENT_ID|ACTIVE_ID|activeID|currentID)/i.test(t))return;
+  this.buf+=t;const l=this.buf.split(/\r?\n/);this.buf=l.pop();if(this.buf.length>4000)this.buf='';l.forEach(x=>this.line(x.trim()))},
+ line(l){let m;
+  if(l[0]==='<'&&l.endsWith('>'))return this.status(l.slice(1,-1));
+  if(m=/^\$(\d+)=([-\d.]+)/.exec(l)){const n=+m[1],v=parseFloat(m[2]);if(!isFinite(v))return;
+   if(n===130&&v>0)this.area=[Math.min(v,1000),this.area[1]];if(n===131&&v>0)this.area=[this.area[0],Math.min(v,1000)];
+   if(n===30&&v>0)this.smax=v;if(n===32)this.laserMode=v===1;if(n===42)this.tilt=v!==0;if(n===110&&v>0)this.rate=v;if(n===120&&v>0)this.accel=v;
+   if(n===130||n===131)areaChanged();changed();return}
+  if(/^ALARM/i.test(l)){this.state='Alarm';this.homed=false;changed()}
+  if(/^Grbl /.test(l)){this.homed=false}},
+ status(s){const f=s.split('|');this.state=f[0].split(':')[0];this.seen=Date.now();let sd=null,ov=false,a='';
+  for(const p of f.slice(1)){const i=p.indexOf(':'),k=p.slice(0,i),v=p.slice(i+1),n=v.split(',').map(Number);
+   if(k==='WCO')this.wco=n;else if(k==='WPos')this.pos=[n[0],n[1]];else if(k==='MPos')this.mp=n;else if(k==='Ov')ov=true;else if(k==='A')a=v;
+   else if(k==='SD')sd={pct:clamp(parseFloat(v)||0,0,100),file:v.slice(v.indexOf(',')+1).replace(/^\//,'')}}
+  if(/\|MPos:/.test(s)&&this.mp)this.pos=[this.mp[0]-(this.wco[0]||0),this.mp[1]-(this.wco[1]||0)];
+  if(ov)this.laser=/[SC]/.test(a);this.sd=sd;
+  if(this.state==='Home')this.homing=true;else if(this.homing){this.homing=false;this.homed=this.state==='Idle'}
+  if(this.state==='Idle'&&!this.read){this.read=true;Net.cmd(CMD.settings).catch(()=>{this.read=false})}
+  changed()},
+ /* '' = Create may work. Anything else is the reason it is locked. */
+ lock(){if(TRY)return '';
+  if(!this.conn)return Date.now()-this.stopAt<40000?'stopped':this.ever?'offline':'connecting';
+  if(!this.seen)return this.ever?'offline':'connecting';
+  if(Date.now()-this.seen>7000&&!Net.working)return 'silent';
+  if(this.sd)return 'job';if(this.state!=='Idle')return 'busy';if(this.laser)return 'laser';this.ever=true;return ''},
+ stop(){this.stopAt=Date.now();Net.drop();Net.now(CMD.reset);setTimeout(()=>Net.now(CMD.off),150);setTimeout(()=>Net.now(CMD.off),1000);this.homed=false;
+  toast('STOP sent. The engraver restarts, this takes about 20 seconds.')}
+};
+const idle=()=>!TRY&&Machine.lock()==='';
+
+/* ---------- Files: SD card, always checked before writing ---------- */
+const Files={
+ async list(){const t=await Net.get(URLS.sd+'?path=/','list',15000);let j;try{j=JSON.parse(t)}catch(e){throw new Error('The SD card list could not be read.')}
+  if(!Array.isArray(j.files))throw new Error(/no sd/i.test(j.status||'')?'No SD card found.':'The SD card is busy. Try again in a moment.');
+  return j.files.filter(f=>f&&typeof f.name==='string'&&String(f.size)!=='-1').map(f=>({name:f.name,size:String(f.size||'')}))},
+ base(n){n=String(n).replace(/\.(nc|t1p|gcode)$/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').replace(/^t1-/i,'').replace(/(_ready)+$/i,'').slice(0,40);return n||'design'},
+ free(base,ext,list){const s=new Set(list.map(f=>f.name.toLowerCase()));let n=base+ext;for(let i=2;s.has(n.toLowerCase());i++)n=base+'_'+i+ext;return n},
+ /* overwrite=true only for a draft opened with Edit original */
+ async save(name,ext,blob,overwrite,progress){
+  if(!idle())throw new Error('The machine is not idle, so nothing was saved.');
+  const list=await this.list(),n=overwrite?name:this.free(this.base(name),ext,list);
+  if(!idle())throw new Error('The machine is not idle, so nothing was saved.');
+  const f=new FormData();f.append('path','/');f.append('/'+n+'S',blob.size);f.append('myfile[]',blob,'/'+n);
+  const t=await Net.post(f,progress,Math.max(60000,blob.size/5));let j={};try{j=JSON.parse(t)}catch(e){}
+  if(!/^ok$/i.test(String(j.status||'').trim())||!Array.isArray(j.files)||!j.files.some(x=>String(x.name).toLowerCase()===n.toLowerCase()))throw new Error('The SD card did not confirm the file. Check the free space and try again.');
+  return n},
+ async read(name){let err;for(const p of URLS.read){try{return await Net.get(p+encodeURIComponent(name),'read',60000)}catch(e){err=e}}throw err}
+};
+
+/* ---------- Store: browser side copy of drafts that wait for the SD card ---------- */
+const Store={mem:new Map(),db:null,
+ open(){return this.db||(this.db=new Promise(res=>{try{const r=indexedDB.open('t1-create',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}}))},
+ async op(mode,fn){const d=await this.open();if(!d)return null;return new Promise((res,rej)=>{const t=d.transaction('drafts',mode),r=fn(t.objectStore('drafts'));t.oncomplete=()=>res(r.result);t.onerror=t.onabort=()=>rej(t.error||new Error('The browser could not store the draft.'))})},
+ async put(e){if(await this.open())await this.op('readwrite',s=>s.put(e));else{this.mem.set(e.id,e);throw new Error('This browser cannot keep drafts. Use Download to this device.')}},
+ async del(id){this.mem.delete(id);await this.op('readwrite',s=>s.delete(id))},
+ async all(){return (await this.op('readonly',s=>s.getAll()))||[]}
+};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('t1create.'+k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem('t1create.'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Doc: the design ---------- */
+const last=LS.get('laser',{});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num=(v,d,a,b)=>{v=typeof v==='number'?v:parseFloat(v);return isFinite(v)?clamp(v,a,b):d};
+const Doc={objs:[],sel:null,gone:[],rev:0,saved:0,file:null,id:uid(),n:0,
+ set:{laser:last.laser==='0.5'?'0.5':'1.6',speed:600,power:40,spacing:num(last.spacing,0.1,0.05,0.5)},
+ get cur(){return this.objs.find(o=>o.id===this.sel)||null},
+ get dirty(){return this.rev!==this.saved&&(this.objs.length>0||!!this.file)},
+ touch(){this.rev++;Screens.savedNc=null},
+ laserLoad(){const s=(last.mod||{})[this.set.laser]||{};this.set.speed=num(s.speed,600,10,1e5);this.set.power=num(s.power,40,1,100)},
+ laserKeep(){last.laser=this.set.laser;last.spacing=this.set.spacing;last.mod=last.mod||{};last.mod[this.set.laser]={speed:this.set.speed,power:this.set.power};LS.set('laser',last)},
+ json(){return JSON.stringify({format:'t1p',version:1,app:VERSION,settings:this.set,objects:this.objs})},
+ clear(){this.objs=[];this.sel=null;this.gone=[];this.file=null;this.copyOf=null;this.id=uid();this.rev=this.saved=0;Render.cache.clear()},
+ async load(text,file){let j;try{j=JSON.parse(text)}catch(e){throw new Error('This is not a readable draft file.')}
+  if(!j||j.format!=='t1p'||!Array.isArray(j.objects))throw new Error('This is not a draft made with Create.');
+  if(j.version>1)throw new Error('This draft was made with a newer version of Create.');
+  const out=[];for(const s of j.objects.slice(0,200)){const o=cleanObj(s);if(!o)continue;if(o.type==='image')await Render.loadImg(o);if(o.type==='text')textSize(o);out.push(o)}
+  this.clear();this.objs=out;const s=j.settings||{};this.set={laser:s.laser==='0.5'?'0.5':'1.6',speed:num(s.speed,600,10,1e5),power:num(s.power,40,1,100),spacing:num(s.spacing,0.1,0.05,0.5)};
+  this.sel=out.length?out[0].id:null;this.file=file||null}
+};
+Doc.laserLoad();
+const OBJ={image:{out:'raster',tone:'gray',bright:0,contrast:0,thr:50,invert:false,tthr:50,smooth:2,speck:0.5,own:true},text:{out:'raster',text:'Text',font:'Serif',cap:7,align:'center',bold:false,italic:false},shape:{out:'vector',kind:'rect',radius:3,sides:6}};
+function cleanObj(s){if(!s||!OBJ[s.type])return null;const d=OBJ[s.type],o={id:uid(),type:s.type,name:String(s.name||s.type).slice(0,60),x:num(s.x,0,-1000,1000),y:num(s.y,0,-1000,1000),w:num(s.w,20,0,1000),h:num(s.h,20,0,1000),rot:[0,90,180,270].includes(s.rot)?s.rot:0,keep:s.keep!==false};
+ for(const k in d){const v=s[k];o[k]=typeof v===typeof d[k]?v:d[k]}
+ o.out=o.out==='vector'?'vector':'raster';
+ if(o.type==='image'){o.tone=o.tone==='bw'?'bw':'gray';o.bright=num(o.bright,0,-100,100);o.contrast=num(o.contrast,0,-100,100);o.thr=num(o.thr,50,0,100);o.tthr=num(o.tthr,50,0,100);o.smooth=num(o.smooth,2,0,5);o.speck=num(o.speck,0.5,0,3);
+  if(typeof s.svg==='string')o.svg=s.svg;else if(typeof s.src==='string'&&/^data:image\/(png|jpeg);base64,/.test(s.src))o.src=s.src;else return null}
+ if(o.type==='text'){o.text=o.text.slice(0,2000);o.cap=num(o.cap,7,0.5,200);if(!['left','center','right'].includes(o.align))o.align='center'}
+ if(o.type==='shape'){if(!KINDS[o.kind])o.kind='rect';o.radius=num(o.radius,3,0,500);o.sides=Math.round(num(o.sides,6,3,12))}
+ return o}
+const KINDS={rect:'Rectangle',ellipse:'Ellipse',line:'Line',poly:'Polygon',star:'Star'};
+const bounds=()=>{if(!Doc.objs.length)return null;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const o of Doc.objs){a=Math.min(a,o.x);b=Math.min(b,o.y);c=Math.max(c,o.x+o.w);d=Math.max(d,o.y+o.h)}return [a,b,c,d]};
+function outside(o){const A=Machine.area,e=1e-6,r=[];if(o.x<-e)r.push(`left by ${(-o.x).toFixed(1)} mm`);if(o.x+o.w>A[0]+e)r.push(`right by ${(o.x+o.w-A[0]).toFixed(1)} mm`);if(o.y<-e)r.push(`front by ${(-o.y).toFixed(1)} mm`);if(o.y+o.h>A[1]+e)r.push(`back by ${(o.y+o.h-A[1]).toFixed(1)} mm`);return r}
+
+/* ---------- Render: objects to pixels ---------- */
+const mctx=document.createElement('canvas').getContext('2d');
+function textInfo(o){const px=200,font=`${o.italic?'italic ':''}${o.bold?'bold ':''}${px}px ${fontCss(o.font)}`;mctx.font=font;mctx.textAlign=o.align;mctx.textBaseline='alphabetic';
+ const cap=mctx.measureText('H').actualBoundingBoxAscent||px*.7,k=o.cap/cap,L=o.text.split('\n'),lh=px*1.2;let a=1e9,b=1e9,c=-1e9,d=-1e9;
+ L.forEach((t,i)=>{if(!t.trim())return;const m=mctx.measureText(t);a=Math.min(a,-m.actualBoundingBoxLeft);c=Math.max(c,m.actualBoundingBoxRight);b=Math.min(b,i*lh-m.actualBoundingBoxAscent);d=Math.max(d,i*lh+m.actualBoundingBoxDescent)});
+ if(c<a)return {font,k,L,lh,a:0,b:0,w:0,h:0};a-=2;b-=2;c+=2;d+=2;return {font,k,L,lh,a,b,w:c-a,h:d-b}}
+/* recompute the size of a text; keeps the aligned edge and the top in place */
+function textSize(o,anchor){const t=textInfo(o),q=o.rot%180!==0,w=(q?t.h:t.w)*t.k,h=(q?t.w:t.h)*t.k;
+ if(anchor){const top=o.y+o.h;if(o.align==='center')o.x+=(o.w-w)/2;else if(o.align==='right')o.x+=o.w-w;o.y=top-h}o.w=w;o.h=h}
+function shapePts(o,bw,bh){const P=[],x=bw/2,y=bh/2,arc=(cx,cy,rx,ry,a0,a1)=>{const n=Math.max(4,Math.ceil(Math.abs(a1-a0)*Math.sqrt(Math.max(rx,ry,0.01)/0.08)));for(let i=0;i<=n;i++){const t=a0+(a1-a0)*i/n;P.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}},H=Math.PI/2;
+ if(o.kind==='line')return [[-x,y],[x,-y]];
+ if(o.kind==='ellipse')arc(0,0,x,y,0,4*H);
+ else if(o.kind==='rect'){const r=Math.min(o.radius,x,y);if(r<0.01)P.push([-x,-y],[x,-y],[x,y],[-x,y]);else{arc(x-r,y-r,r,r,0,H);arc(-x+r,y-r,r,r,H,2*H);arc(-x+r,-y+r,r,r,2*H,3*H);arc(x-r,-y+r,r,r,3*H,4*H)}}
+ else{const n=o.kind==='star'?o.sides*2:o.sides,Q=[];for(let i=0;i<n;i++){const a=-H+i*4*H/n,r=o.kind==='star'&&i%2?0.45:1;Q.push([r*Math.cos(a),r*Math.sin(a)])}
+  const X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);for(const p of Q)P.push([(p[0]-a)/(b-a)*bw-x,(p[1]-c)/(d-c)*bh-y])}
+ P.push(P[0].slice());return P}
+const Render={cache:new Map(),img:new Map(),
+ async loadImg(o){let src=o.src;if(o.svg)src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(o.svg);
+  const i=new Image();await new Promise((res,rej)=>{i.onload=res;i.onerror=()=>rej(new Error('This picture could not be opened.'));i.src=src});this.img.set(o.id,i);return i},
+ paint(c,o,s){ // origin = centre of the box, y down, s = pixels per mm
+  const q=o.rot%180!==0,bw=q?o.h:o.w,bh=q?o.w:o.h;c.rotate(o.rot*Math.PI/180);c.fillStyle='#000';
+  if(o.type==='image'){c.imageSmoothingQuality='high';c.drawImage(this.img.get(o.id),-bw*s/2,-bh*s/2,bw*s,bh*s)}
+  else if(o.type==='text'){const t=textInfo(o),k=t.k*s;c.scale(k,k);c.translate(-t.a-t.w/2,-t.b-t.h/2);c.font=t.font;c.textAlign=o.align;c.textBaseline='alphabetic';t.L.forEach((l,i)=>c.fillText(l,0,i*t.lh))}
+  else{c.beginPath();shapePts(o,bw,bh).forEach((p,i)=>i?c.lineTo(p[0]*s,p[1]*s):c.moveTo(p[0]*s,p[1]*s));c.fill()}},
+ /* brightness value 0..1 of every pixel in a window. cx,cy = centre of the object inside the window, in pixels */
+ light(o,W,H,cx,cy,s){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d',{willReadFrequently:true});c.fillStyle='#fff';c.fillRect(0,0,W,H);c.translate(cx,cy);this.paint(c,o,s);
+  const d=c.getImageData(0,0,W,H).data,v=new Float32Array(W*H),im=o.type==='image',f=im?(o.contrast>=0?1+o.contrast/100*3:1+o.contrast/100):1,b=im?o.bright/100:0,x0=cx-o.w*s/2,x1=cx+o.w*s/2,y0=cy-o.h*s/2,y1=cy+o.h*s/2;
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){let q=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;
+   if(im){if(x+.5<x0||x+.5>x1||y+.5<y0||y+.5>y1)q=1;else{q=clamp((q-.5)*f+.5+b,0,1);if(o.invert)q=1-q}}v[i]=q}
+  return v},
+ burn(o,v){return o.type==='image'?(o.tone==='bw'?(v<o.thr/100?1:0):1-v):1-v},
+ key(o){const k={...o};delete k.x;delete k.y;delete k.name;delete k.src;delete k.svg;return JSON.stringify(k)},
+ cached(o,part,fn){let e=this.cache.get(o.id);const k=this.key(o);if(!e||e.k!==k)this.cache.set(o.id,e={k});return part in e?e[part]:(e[part]=fn())},
+ preview(o){return this.cached(o,'pv',()=>{if(o.w<=0||o.h<=0)return '';const s=Math.min(14,1000/Math.max(o.w,o.h)),W=Math.max(1,Math.round(o.w*s)),H=Math.max(1,Math.round(o.h*s)),v=this.light(o,W,H,W/2,H/2,s),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),d=c.createImageData(W,H),im=o.type==='image';
+  for(let i=0;i<v.length;i++){const b=this.burn(o,v[i]);if(im){d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=255*(1-b);d.data[i*4+3]=255}else{d.data[i*4]=232;d.data[i*4+1]=234;d.data[i*4+2]=237;d.data[i*4+3]=255*b}}
+  c.putImageData(d,0,0);return cv.toDataURL()})},
+ /* vector paths in mm from the left front corner of the object */
+ paths(o){return this.cached(o,'pa',()=>{if(o.type==='shape'){const q=o.rot%180!==0,a=o.rot*Math.PI/180,c=Math.round(Math.cos(a)),n=Math.round(Math.sin(a));return [shapePts(o,q?o.h:o.w,q?o.w:o.h).map(p=>[o.w/2+p[0]*c-p[1]*n,o.h/2-(p[0]*n+p[1]*c)])]}
+  if(o.w<=0||o.h<=0)return [];
+  if(o.type==='image'&&o.svg&&o.own){const p=svgPaths(o);if(p&&p.length)return p}
+  return Trace.run(o)})}
+};
+
+/* ---------- Trace: outlines from pixels (marching squares) ---------- */
+const Trace={
+ run(o){const im=o.type==='image',s=Math.min(im?20:40,(im?1600:2400)/Math.max(o.w,o.h)),pad=3,W=Math.ceil(o.w*s)+2*pad,H=Math.ceil(o.h*s)+2*pad;
+  let v=Render.light(o,W,H,pad+o.w*s/2,pad+o.h*s/2,s);const iso=im?clamp(o.tthr/100,.004,.996):.5;
+  if(im)for(let i=0;i<Math.round(o.smooth);i++)v=this.blur(v,W,H);
+  const tol=im?.015+.01*o.smooth:.008,out=[];
+  for(const l of this.loops(v,W,H,iso)){const p=l.map(q=>[(q[0]+.5-pad)/s,o.h-(q[1]+.5-pad)/s]);let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p){a=Math.min(a,q[0]);c=Math.max(c,q[0]);b=Math.min(b,q[1]);d=Math.max(d,q[1])}
+   if(Math.max(c-a,d-b)<(im?o.speck:.05))continue;for(const q of p){q[0]=clamp(q[0],0,o.w);q[1]=clamp(q[1],0,o.h)}out.push(this.simplify(p,tol))}
+  return out},
+ blur(v,W,H){const t=new Float32Array(v.length),r=new Float32Array(v.length);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;t[i]=(v[x?i-1:i]+2*v[i]+v[x<W-1?i+1:i])/4}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;r[i]=(t[y?i-W:i]+2*t[i]+t[y<H-1?i+W:i])/4}return r},
+ loops(v,W,H,iso){const N=W*H,nx=new Int32Array(2*N).fill(-1);for(let x=0;x<W;x++)v[x]=v[N-1-x]=1;for(let y=0;y<H;y++)v[y*W]=v[y*W+W-1]=1;
+  for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const i=y*W+x,k=(v[i]<iso?8:0)|(v[i+1]<iso?4:0)|(v[i+W+1]<iso?2:0)|(v[i+W]<iso?1:0);if(!k||k===15)continue;
+   const T=i,B=i+W,L=N+i,R=N+i+1;
+   switch(k){case 8:nx[L]=T;break;case 4:nx[T]=R;break;case 2:nx[R]=B;break;case 1:nx[B]=L;break;case 12:nx[L]=R;break;case 6:nx[T]=B;break;case 3:nx[R]=L;break;case 9:nx[B]=T;break;
+    case 7:nx[T]=L;break;case 11:nx[R]=T;break;case 13:nx[B]=R;break;case 14:nx[L]=B;break;case 10:nx[L]=T;nx[R]=B;break;case 5:nx[T]=R;nx[B]=L}}
+  const pt=e=>{const h=e<N,i=h?e:e-N,x=i%W,y=(i-x)/W,a=v[i],b=v[h?i+1:i+W],t=a===b?.5:clamp((iso-a)/(b-a),0,1);return h?[x+t,y]:[x,y+t]},out=[];
+  for(let e=0;e<2*N;e++){if(nx[e]<0)continue;const l=[];let c=e;while(nx[c]>=0){l.push(pt(c));const n=nx[c];nx[c]=-1;c=n}if(l.length>2){l.push(l[0].slice());out.push(l)}}
+  return out},
+ simplify(p,tol){const n=p.length;if(n<4)return p;const keep=new Uint8Array(n);keep[0]=keep[n-1]=1;const st=[];
+  if(p[0][0]===p[n-1][0]&&p[0][1]===p[n-1][1]){let m=0,f=1;for(let i=1;i<n-1;i++){const d=(p[i][0]-p[0][0])**2+(p[i][1]-p[0][1])**2;if(d>m){m=d;f=i}}keep[f]=1;st.push([0,f],[f,n-1])}else st.push([0,n-1]);
+  while(st.length){const [a,b]=st.pop();if(b-a<2)continue;const A=p[a],B=p[b],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy;let m=-1,f=a;
+   for(let i=a+1;i<b;i++){const t=L?clamp(((p[i][0]-A[0])*dx+(p[i][1]-A[1])*dy)/L,0,1):0,d=(p[i][0]-A[0]-t*dx)**2+(p[i][1]-A[1]-t*dy)**2;if(d>m){m=d;f=i}}
+   if(m>tol*tol){keep[f]=1;st.push([a,f],[f,b])}}
+  return p.filter((_,i)=>keep[i])}
+};
+/* the drawing's own lines from an SVG. Only geometry is copied, never scripts or links. */
+const NS='http://www.w3.org/2000/svg',GEO={path:['d'],rect:['x','y','width','height','rx','ry'],circle:['cx','cy','r'],ellipse:['cx','cy','rx','ry'],line:['x1','y1','x2','y2'],polyline:['points'],polygon:['points']};
+function svgPaths(o){let host;try{const root=new DOMParser().parseFromString(o.svg,'image/svg+xml').documentElement,vb=(root.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);if(vb.length!==4)return null;
+  const q=o.rot%180!==0,bw=q?o.h:o.w,bh=q?o.w:o.h,sx=bw/vb[2],sy=bh/vb[3],a=o.rot*Math.PI/180,cs=Math.round(Math.cos(a)),sn=Math.round(Math.sin(a)),out=[];let count=0;
+  host=document.createElementNS(NS,'svg');host.setAttribute('style','position:absolute;width:0;height:0;visibility:hidden');document.body.appendChild(host);
+  const walk=(e,m)=>{const t=e.localName;if(['defs','clipPath','mask','symbol','pattern','marker','style','script','foreignObject'].includes(t)||e.getAttribute('display')==='none'||/display\s*:\s*none/.test(e.getAttribute('style')||''))return;
+   if(t==='use'||t==='text'||t==='image')throw 0;                       // not plain lines: trace the picture instead
+   if(e!==root&&e.getAttribute('transform')){const g=document.createElementNS(NS,'g');g.setAttribute('transform',e.getAttribute('transform'));const c=g.transform.baseVal.consolidate();if(c)m=m.multiply(c.matrix)}
+   if(GEO[t]){const g=document.createElementNS(NS,t);for(const k of GEO[t])if(e.hasAttribute(k))g.setAttribute(k,e.getAttribute(k));host.appendChild(g);
+    const L=g.getTotalLength();if(L>0){const scale=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c)*sx*sy)||1,n=Math.max(2,Math.ceil(L*scale/.08)),st=L/n;count+=n;if(count>60000)throw 0;let cur=[],pv=null;
+     const end=()=>{if(cur.length>1)out.push(Trace.simplify(cur,.008));cur=[]};
+     for(let i=0;i<=n;i++){const p=g.getPointAtLength(st*i);if(pv&&Math.hypot(p.x-pv.x,p.y-pv.y)>st*1.02+1e-6)end();pv=p;
+      const X=((m.a*p.x+m.c*p.y+m.e)-vb[0])*sx-bw/2,Y=((m.b*p.x+m.d*p.y+m.f)-vb[1])*sy-bh/2;cur.push([clamp(o.w/2+X*cs-Y*sn,0,o.w),clamp(o.h/2-(X*sn+Y*cs),0,o.h)])}end()}
+    g.remove()}
+   for(const c of e.children)walk(c,m)};
+  walk(root,host.createSVGMatrix());return out}catch(e){return null}finally{if(host)host.remove()}}
+
+/* ---------- Gcode ---------- */
+const Gcode={
+ async make(name,progress,alive){const S=Doc.set,A=Machine.area,sp=S.spacing,smax=Machine.smax,F=Math.round(Math.min(S.speed,Machine.rate)),P=S.power/100*smax,out=[],n=v=>String(+v.toFixed(3));
+  const ras=Doc.objs.filter(o=>o.out==='raster'),vec=Doc.objs.filter(o=>o.out==='vector'),acc=Machine.accel;let x=0,y=0,time=0,buf=[],size=0,lines=0,burns=0;
+  const put=l=>{buf.push(l);lines++;if(buf.length>4000)flush()},flush=()=>{if(!buf.length)return;const t=buf.join('\n')+'\n';size+=t.length;out.push(t);buf=[]};
+  const go=(X,Y,f)=>{if(X<-1e-6||Y<-1e-6||X>A[0]+1e-6||Y>A[1]+1e-6)throw new Error('A path leaves the work area. Nothing was made.');time+=Math.hypot(X-x,Y-y)/f*60;x=X;y=Y};
+  put('; T1 Create '+VERSION);put('; '+name);put(`; ${ras.length} raster, ${vec.length} vector, F${F}, power ${S.power}%, laser ${S.laser} W`);
+  put('G21');put('G90');put('G94');put('M5');put(GC.on+' S0');
+  if(ras.length){const W=Math.floor(A[0]/sp+1e-6),H=Math.floor(A[1]/sp+1e-6),d=new Uint8Array(W*H);
+   for(const o of ras){const c0=clamp(Math.floor(o.x/sp),0,W),c1=clamp(Math.ceil((o.x+o.w)/sp),0,W),r0=clamp(Math.floor(o.y/sp),0,H),r1=clamp(Math.ceil((o.y+o.h)/sp),0,H),w=c1-c0,h=r1-r0;if(w<1||h<1)continue;
+    const k=sp>=.1?3:2,v=Render.light(o,w*k,h*k,((o.x+o.w/2)/sp-c0)*k,(r1-(o.y+o.h/2)/sp)*k,k/sp);     // finer drawing, averaged to one dot
+    for(let r=0;r<h;r++)for(let c=0;c<w;c++){let q=0;for(let j=0;j<k;j++)for(let i=0;i<k;i++)q+=v[(r*k+j)*w*k+c*k+i];q/=k*k;let b=Render.burn(o,q);if(o.type!=='image')b=b>=.5?1:0;const t=(r1-1-r)*W+c0+c,z=Math.round(b*GC.levels);if(z>d[t])d[t]=z}
+    await sleep(0);if(!alive())return null}
+   let dir=1;for(let r=0;r<H;r++){const o=r*W;let a=0,b=W-1;while(a<W&&!d[o+a])a++;if(a===W)continue;while(!d[o+b])b--;
+    const Y=(r+.5)*sp,runs=[];if(dir>0)for(let c=a;c<=b;){let e=c;while(e<=b&&d[o+e]===d[o+c])e++;runs.push([c*sp,e*sp,d[o+c]]);c=e}else for(let c=b;c>=a;){let e=c;while(e>=a&&d[o+e]===d[o+c])e--;runs.push([(c+1)*sp,(e+1)*sp,d[o+c]]);c=e}
+    const lead=v=>clamp(v,0,A[0]),s0=lead(runs[0][0]-dir*GC.overscan);go(s0,Y,Machine.rate);put(`G0X${n(s0)}Y${n(Y)}S0`);
+    let first=true;const g=(X,s)=>{go(X,Y,F);put(`${first?'G1':''}X${n(X)}S${s}${first?'F'+F:''}`);first=false};
+    if(Math.abs(s0-runs[0][0])>1e-6)g(runs[0][0],0);
+    for(const q of runs){if(!q[2]&&Math.abs(q[1]-q[0])>GC.gap){const m1=q[0]+dir*GC.overscan,m2=q[1]-dir*GC.overscan;g(m1,0);go(m2,Y,Machine.rate);put(`G0X${n(m2)}S0`);first=true;g(q[1],0)}else{g(q[1],Math.round(q[2]/GC.levels*P));if(q[2])burns++}}
+    const e0=lead(runs[runs.length-1][1]+dir*GC.overscan);if(Math.abs(e0-x)>1e-6)g(e0,0);
+    time+=2*F/60/acc;dir=-dir;if(r%40===0){progress(r/H*(vec.length?.8:1));await sleep(0);if(!alive())return null}}}
+  if(vec.length){const all=[];for(const o of vec){for(const p of Render.paths(o))if(p.length>1)all.push(p.map(q=>[clamp(o.x+q[0],o.x,o.x+o.w),clamp(o.y+q[1],o.y,o.y+o.h)]));await sleep(0);if(!alive())return null}
+   const s=Math.round(P);while(all.length){let bi=0,bd=1e18,rev=false;for(let i=0;i<all.length;i++){const p=all[i],q=p[p.length-1],d1=(p[0][0]-x)**2+(p[0][1]-y)**2,d2=(q[0]-x)**2+(q[1]-y)**2;if(d1<bd){bd=d1;bi=i;rev=false}if(d2<bd){bd=d2;bi=i;rev=true}}
+    const p=all[bi];all[bi]=all[all.length-1];all.pop();if(rev)p.reverse();
+    go(p[0][0],p[0][1],Machine.rate);put(`G0X${n(x)}Y${n(y)}S0`);for(let i=1;i<p.length;i++){go(p[i][0],p[i][1],F);put(`${i===1?'G1':''}X${n(x)}Y${n(y)}${i===1?`S${s}F${F}`:''}`);burns++}
+    time+=2*F/60/acc;if(lines%2000<20){await sleep(0);if(!alive())return null}}}
+  put('M5');go(0,0,Machine.rate);put('G0X0Y0');flush();
+  if(!burns)throw new Error('There is nothing to engrave. Check brightness, threshold or the text.');
+  return {blob:new Blob(out,{type:'text/plain'}),size,time,lines,raster:ras.length,vector:vec.length}}
+};
+/* ---------- UI helpers ---------- */
+function el(t,p,...k){const e=document.createElement(t);for(const a in p||{}){if(a==='class')e.className=p[a];else if(a==='style')e.style.cssText=p[a];else if(a.startsWith('on'))e.addEventListener(a.slice(2),p[a]);else if(a in e&&a!=='list')e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e}
+function sv(t,p,...k){const e=document.createElementNS(NS,t);for(const a in p)e.setAttribute(a,p[a]);e.append(...k);return e}
+const shows=[],binds=[];
+const showIf=(e,f)=>{shows.push([e,f]);return e};
+const bind=(e,f)=>{binds.push([e,f]);return e};
+function refresh(){for(const [e,f] of shows)e.hidden=!f();for(const [e,f] of binds)if(e.isConnected&&!e.closest('[hidden]'))f(e)}
+let raf=0;const later=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;refresh();View.draw()})};
+const btn=(t,f,c,p)=>el('button',{class:'btn '+(c||''),type:'button',onclick:f,textContent:t,...p});
+const row=(...k)=>el('div',{class:'row'},...k),col=(...k)=>el('div',{class:'col'},...k),note=(t,c)=>el('p',{class:'m '+(c||''),textContent:t});
+const card=(h,...k)=>el('section',{class:'card'},el('h2',{class:'h',textContent:h}),...k);
+let tt=0;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,5000)}
+const edit=f=>(...a)=>{const o=Doc.cur;if(!o)return;f(o,...a);Doc.touch();later()};
+function slider(label,fmt,rng,get,set){const b=el('b'),i=el('input',{type:'range','aria-label':label,oninput:()=>{set(+i.value);later()}});
+ const step=d=>()=>{const [a,z,s]=rng();set(clamp(+(get()+d*s).toFixed(4),a,z));later()};
+ return bind(el('div',{class:'sl'},el('div',{class:'l'},el('span',{textContent:label}),b),el('div',{class:'r'},btn('\u2212',step(-1),'',{'aria-label':'Less: '+label}),i,btn('+',step(1),'',{'aria-label':'More: '+label}))),()=>{const [a,z,s]=rng();i.min=a;i.max=z;i.step=s;i.value=get();b.textContent=fmt(get())})}
+const oslider=(label,fmt,a,z,s,k,after)=>slider(label,fmt,()=>[a,z,s],()=>Doc.cur[k],v=>edit(o=>{o[k]=v;if(after)after(o)})());
+function field(label,get,set,a,z){const i=el('input',{class:'in',inputMode:'decimal',onchange:()=>{const v=parseFloat(i.value.replace(',','.'));if(isFinite(v))edit(o=>set(o,clamp(v,a,z)))();i.blur();later()},onkeydown:e=>{if(e.key==='Enter')i.blur()}});
+ return bind(el('label',{class:'m'},label,i),()=>{if(document.activeElement!==i)i.value=get(Doc.cur).toFixed(1)})}
+function choice(opts,get,set,per){const k=Object.entries(opts).map(([v,t])=>{const b=btn(t,()=>edit(o=>set(o,v))());bind(b,()=>{const on=String(get(Doc.cur))===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return b}),r=[];per=per||k.length;while(k.length)r.push(row(...k.splice(0,per)));return r.length>1?col(...r):r[0]}
+function check(label,k){const i=el('input',{type:'checkbox',onchange:()=>edit(o=>{o[k]=i.checked})()});return bind(el('label',{class:'chk'},i,el('span',{textContent:label})),()=>{i.checked=Doc.cur[k]})}
+const isT=(...t)=>()=>!!Doc.cur&&t.includes(Doc.cur.type);
+
+/* ---------- object actions ---------- */
+const Act={
+ add(o){const A=Machine.area;o.x=(A[0]-o.w)/2;o.y=(A[1]-o.h)/2;Doc.objs.push(o);Doc.sel=o.id;Screens.tab='edit';Doc.touch();later()},
+ text(){const o=cleanObj({type:'text',name:'Text'});textSize(o);this.add(o);setTimeout(()=>{const t=$('txt');t.focus();t.select()},60)},
+ shape(){this.add(cleanObj({type:'shape',name:'Rectangle',w:30,h:20}))},
+ async file(f){if(!f)return;try{if(f.size>4e7)throw new Error('This file is too large (over 40 MB).');
+   if(/svg/i.test(f.type)||/\.svg$/i.test(f.name||''))return await this.svg(await f.text(),f.name);
+   const u=URL.createObjectURL(f);try{await this.bitmap(u,f.name)}finally{URL.revokeObjectURL(u)}}catch(e){toast(e.message||'This picture could not be opened.')}},
+ async bitmap(url,name){const i=new Image();await new Promise((r,j)=>{i.onload=r;i.onerror=()=>j(new Error('This picture could not be opened. Use SVG, JPG or PNG.'));i.src=url});
+  const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),W=Math.max(1,Math.round(i.naturalWidth*k)),H=Math.max(1,Math.round(i.naturalHeight*k)),c=el('canvas',{width:W,height:H}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(i,0,0,W,H);
+  let s=c.toDataURL('image/png');if(s.length>7e5)s=c.toDataURL('image/jpeg',.88);await this.image({src:s,name:name||'Picture'},W,H)},
+ async svg(text,name){if(text.length>3e6)throw new Error('This SVG is too large (over 3 MB).');const d=new DOMParser().parseFromString(text,'image/svg+xml'),r=d.documentElement;if(r.localName!=='svg'||d.querySelector('parsererror'))throw new Error('This SVG file is not readable.');
+  let v=(r.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);if(v.length!==4||!(v[2]>0&&v[3]>0)){const w=parseFloat(r.getAttribute('width')),h=parseFloat(r.getAttribute('height'));if(!(w>0&&h>0))throw new Error('This SVG has no size.');v=[0,0,w,h];r.setAttribute('viewBox',v.join(' '))}
+  const k=1400/Math.max(v[2],v[3]);r.setAttribute('width',v[2]*k);r.setAttribute('height',v[3]*k);r.setAttribute('preserveAspectRatio','none');
+  await this.image({svg:new XMLSerializer().serializeToString(r),name:name||'Drawing.svg'},v[2],v[3])},
+ async image(p,W,H){const m=Math.min(...Machine.area)*.6,k=m/Math.max(W,H),o=cleanObj({...p,type:'image',w:W*k,h:H*k});await Render.loadImg(o);if(Machine.lock())toast('The machine started working. The picture was added.');this.add(o)},
+ del(id){const i=Doc.objs.findIndex(o=>o.id===id);if(i<0)return;const o=Doc.objs[i];Doc.gone.push({o,i,img:Render.img.get(id)});if(Doc.gone.length>10)Doc.gone.shift();Doc.objs.splice(i,1);if(Doc.sel===id)Doc.sel=Doc.objs.length?Doc.objs[Math.min(i,Doc.objs.length-1)].id:null;Render.cache.delete(id);Render.img.delete(id);Screens.justDeleted=Date.now();Doc.touch();later()},
+ undo(){const g=Doc.gone.pop();if(!g)return;if(g.img)Render.img.set(g.o.id,g.img);Doc.objs.splice(Math.min(g.i,Doc.objs.length),0,g.o);Doc.sel=g.o.id;Screens.justDeleted=0;Doc.touch();later()},
+ size(o,w,h){if(o.type==='text'){o.cap=clamp(o.cap*w/(o.w||1),.5,200);const x=o.x,y=o.y;textSize(o);o.x=x;o.y=y;return}o.w=clamp(w,o.kind==='line'?0:.5,1000);o.h=clamp(h,o.kind==='line'?0:.5,1000)},
+ fit:edit(o=>{const A=Machine.area,k=Math.min((A[0]-2)/(o.w||.01),(A[1]-2)/(o.h||.01));Act.size(o,o.w*k,o.h*k);Act.mid(o)}),
+ mid(o){o.x=(Machine.area[0]-o.w)/2;o.y=(Machine.area[1]-o.h)/2},
+ center:edit(o=>Act.mid(o)),
+ turn:edit(o=>{const cx=o.x+o.w/2,cy=o.y+o.h/2;[o.w,o.h]=[o.h,o.w];o.rot=(o.rot+90)%360;o.x=cx-o.w/2;o.y=cy-o.h/2}),
+ dup:edit(o=>{const c={...o,id:uid(),x:o.x+2,y:Math.max(0,o.y-2)};Doc.objs.push(c);Doc.sel=c.id})
+};
+
+/* ---------- View: preview with 10 mm grid, move and resize by hand ---------- */
+function gridSvg(){const [W,H]=Machine.area,u=Math.max(W,H)/55,g=[sv('rect',{x:0,y:0,width:W,height:H,fill:'#1c1f25',stroke:'#6b7280','stroke-width':.5*u})],st=Math.max(W,H)>150?50:10;
+ for(let i=0;i<=W+.01;i+=st){if(i&&i<W)g.push(sv('line',{x1:i,y1:0,x2:i,y2:H,stroke:'#3a3f49','stroke-width':.3*u}));g.push(sv('text',{x:i,y:H+4*u,'text-anchor':'middle',fill:'#a3a9b2','font-size':2.6*u,'font-family':'Inter,system-ui,sans-serif'},String(i)))}
+ for(let i=st;i<=H+.01;i+=st){if(i<H)g.push(sv('line',{x1:0,y1:H-i,x2:W,y2:H-i,stroke:'#3a3f49','stroke-width':.3*u}));g.push(sv('text',{x:-1.2*u,y:H-i+u,'text-anchor':'end',fill:'#a3a9b2','font-size':2.6*u,'font-family':'Inter,system-ui,sans-serif'},String(i)))}
+ return g}
+function drawInto(s,full){const [W,H]=Machine.area,u=Math.max(W,H)/55;s.setAttribute('viewBox',`${-6*u} ${-2*u} ${W+8*u} ${H+8*u}`);s.replaceChildren(...gridSvg());
+ for(const o of Doc.objs){const g=sv('g',{'data-id':o.id}),bad=outside(o).length,in1=sv('g',{transform:`translate(${o.x} ${H-o.y-o.h})`});
+  if(o.out==='raster'){const p=Render.preview(o);if(p)in1.append(sv('image',{href:p,width:o.w,height:o.h,preserveAspectRatio:'none'}))}
+  else in1.append(sv('path',{d:Render.paths(o).map(p=>'M'+p.map(q=>q[0].toFixed(2)+' '+(o.h-q[1]).toFixed(2)).join('L')).join(''),fill:'none',stroke:'#ffb020','stroke-width':.4*u,'stroke-linejoin':'round'}));
+  const sel=full&&o.id===Doc.sel;if(bad||sel)in1.append(sv('rect',{width:o.w,height:o.h,fill:'none',stroke:bad?'#e5484d':'#ffb020','stroke-width':.4*u,'stroke-dasharray':`${1.5*u} ${u}`}));
+  if(full){const m=o.h<4||o.w<4?1.5:0;in1.append(sv('rect',{class:'hit',x:-m,y:-m,width:o.w+2*m,height:o.h+2*m,fill:'transparent'}))}
+  g.append(in1);s.append(g)}
+ const o=full&&Doc.cur;if(o){const g=s.querySelector(`[data-id="${o.id}"]`);s.append(g);for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]]){const x=o.x+i*o.w,y=H-o.y-(1-j)*o.h;const q=2.6*u,k=Math.max(o.w,o.h)<14*u?1.4*u:0;g.append(sv('rect',{x:x-1.1*u,y:y-1.1*u,width:2.2*u,height:2.2*u,fill:'#ffb020'}),sv('rect',{class:'hd','data-c':i+','+j,x:x-q+(i?k:-k),y:y-q+(j?k:-k),width:2*q,height:2*q,fill:'transparent'}))}}}
+const View={svg:null,drag:null,
+ make(){const s=this.svg=sv('svg',{class:'pv',role:'img','aria-label':'Work area with your design'});
+  const at=e=>{const m=s.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return [p.x,Machine.area[1]-p.y]};
+  s.addEventListener('pointerdown',e=>{const t=e.target,g=t.closest('[data-id]');if(!g||!(t.classList.contains('hit')||t.classList.contains('hd')))return;const o=Doc.objs.find(x=>x.id===g.dataset.id);if(!o)return;e.preventDefault();s.setPointerCapture(e.pointerId);
+   this.drag={o,g,p:at(e),s:{x:o.x,y:o.y,w:o.w,h:o.h},c:t.dataset.c?t.dataset.c.split(',').map(Number):null,id:e.pointerId,moved:false};Doc.sel=o.id;refresh()});
+  s.addEventListener('pointermove',e=>{const d=this.drag;if(!d||e.pointerId!==d.id)return;const p=at(e),dx=p[0]-d.p[0],dy=p[1]-d.p[1],o=d.o,q=d.s,H=Machine.area[1];if(!d.moved&&Math.hypot(dx,dy)<.4)return;d.moved=true;
+   if(!d.c){o.x=r1(q.x+dx);o.y=r1(q.y+dy);d.g.setAttribute('transform',`translate(${o.x-q.x} ${q.y-o.y})`)}
+   else{let w=Math.max(1,q.w+(d.c[0]?dx:-dx)),h=Math.max(1,q.h+(d.c[1]?-dy:dy));if(o.type==='text'||o.keep){const k=Math.max(w/(q.w||1),h/(q.h||1));w=q.w*k;h=q.h*k}
+    d.n=[w,h];const ax=d.c[0]?q.x:q.x+q.w,ay=H-(d.c[1]?q.y+q.h:q.y),kx=w/(q.w||1),ky=h/(q.h||1);d.g.setAttribute('transform',`translate(${ax} ${ay}) scale(${kx} ${ky}) translate(${-ax} ${-ay})`)}
+   refresh()});
+  const up=e=>{const d=this.drag;if(!d||e.pointerId!==d.id)return;this.drag=null;const o=d.o,q=d.s;if(d.n&&e.type==='pointerup'){Act.size(o,r1(d.n[0]),o.keep||o.type==='text'?d.n[1]*(r1(d.n[0])/d.n[0]):r1(d.n[1]));o.x=d.c[0]?q.x:q.x+q.w-o.w;o.y=d.c[1]?q.y+q.h-o.h:q.y}if(d.moved)Doc.touch();later()};
+  s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);return s},
+ draw(){if(this.drag||!this.svg||this.svg.closest('[hidden]'))return;drawInto(this.svg,true)}
+};
+
+/* ---------- Screens ---------- */
+const Screens={now:'design',tab:'edit',justDeleted:0,job:null,savedNc:null,go(n){this.now=n;window.scrollTo(0,0);later()},
+ leave(next){if(!Doc.dirty)return next();this.next=next;this.go('leave')},
+ async guard(b,f){if(this.busy)return;this.busy=true;if(b)b.disabled=true;try{await f()}catch(e){this.err=e.message;toast(e.message)}finally{this.busy=false;if(b)b.disabled=false;later()}}
+};
+const inName=el('input',{class:'in',maxLength:46,autocapitalize:'none',spellcheck:false,oninput:()=>later()}),inNc=el('input',{class:'in',maxLength:46,autocapitalize:'none',spellcheck:false,oninput:()=>{Screens.savedNc=null;later()}});
+const inLock=el('input',{class:'in',maxLength:46,autocapitalize:'none',spellcheck:false}),inLeave=el('input',{class:'in',maxLength:46,autocapitalize:'none',spellcheck:false});
+const draftName=()=>Doc.file?Doc.file.name:Doc.copyOf?Doc.copyOf:Files.base((Doc.objs.find(o=>o.type==='text')||Doc.objs[0]||{name:'design'}).name)+'.t1p';
+
+/* Drafts always go to the browser first and are removed there only after the SD card confirmed them. */
+const Drafts={wait:[],busy:false,retry:0,
+ async save(name){const rev=Doc.rev,own=!!Doc.file,n=own?Doc.file.name:Files.base(name)+'.t1p',e={id:Doc.id,name:n,over:own&&!Doc.file.local,data:Doc.json(),t:Date.now()};
+  if(TRY)throw new Error('Not connected to an engraver. Use Download to this device.');
+  await Store.put(e);Doc.file=Doc.file||{name:n,local:true};Doc.saved=rev;await this.load();
+  if(!idle()){toast('Draft kept in this browser. It goes to the SD card when the machine is idle.');return false}
+  this.retry=0;await this.flush(true);toast('Draft saved as '+Doc.file.name+'.');return true},
+ async load(){try{this.wait=await Store.all()}catch(e){this.wait=[]}later()},
+ async flush(loud){if(this.busy||!this.wait.length||!idle()||Date.now()<this.retry){if(loud&&this.busy)throw new Error('Another draft is being copied. It will follow by itself.');return}this.busy=true;
+  try{for(const e of [...this.wait]){const n=await Files.save(e.name,'.t1p',new Blob([e.data],{type:'application/json'}),e.over);
+    const cur=(await Store.all()).find(x=>x.id===e.id);if(cur&&cur.t===e.t)await Store.del(e.id);else if(cur){cur.name=n;cur.over=true;await Store.put(cur)}
+    if(Doc.id===e.id)Doc.file={name:n}}}
+  catch(e){this.retry=Date.now()+30000;if(loud)throw new Error(e.message+' The draft is kept in this browser.')}
+  finally{this.busy=false;await this.load()}}
+};
+function download(blob,name){const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+const dlDraft=n=>{download(new Blob([Doc.json()],{type:'application/octet-stream'}),Files.base(n)+'.t1p');toast('Download started. Check that the file arrived before you leave.')};
+
+const picker=el('input',{type:'file',accept:'image/*,.svg',style:'display:none',onchange:async()=>{const f=[...picker.files];picker.value='';for(const x of f)await Act.file(x)}});
+const dpicker=el('input',{type:'file',style:'display:none',onchange:()=>{const f=dpicker.files[0];dpicker.value='';if(f)Screens.guard(null,async()=>{if(f.size>6e7)throw new Error('This file is too large to be a draft.');await Doc.load(await f.text(),null);Screens.go('design')})}});
+const paste=el('div',{class:'in paste',contentEditable:'true',role:'textbox','aria-label':'Paste a picture here','data-ph':'Long-press and Paste, or Ctrl+V',onkeydown:e=>{if(!(e.ctrlKey||e.metaKey)&&e.key!=='Tab')e.preventDefault()},
+ oninput:()=>{const i=paste.querySelector('img'),t=paste.textContent.trim();const s=i&&i.src;paste.replaceChildren();if(s)Act.bitmap(s,'Pasted picture').catch(e=>toast(e.message));else if(/^<(\?xml|svg)/i.test(t))Act.svg(t,'Pasted.svg').catch(e=>toast(e.message));else if(t)toast('That was text, not a picture. Use + Text for text.')}});
+document.addEventListener('paste',e=>{if(Screens.now!=='design'||Machine.lock())return;const f=[...(e.clipboardData||{}).files||[]].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();Act.file(f.name?f:new File([f],'Pasted picture',{type:f.type}));return}
+ const t=e.clipboardData?e.clipboardData.getData('text/plain'):'';if(/^\s*<(\?xml|svg)/i.test(t)&&!/^(TEXTAREA|INPUT)$/.test(e.target.tagName)){e.preventDefault();Act.svg(t,'Pasted.svg').catch(x=>toast(x.message))}});
+
+const pct=v=>Math.round(v)+' %',mm=v=>v.toFixed(1)+' mm';
+const spacing=()=>col(slider('Line spacing (filled parts)',v=>v.toFixed(2)+' mm',()=>[.05,.5,.01],()=>Doc.set.spacing,v=>{Doc.set.spacing=v;Doc.touch();Doc.laserKeep()}),note('The same for the whole file.'));
+const ras=()=>Doc.cur&&Doc.cur.out==='raster',vecOut=()=>Doc.cur&&Doc.cur.out==='vector';
+const del=()=>btn('Delete',()=>{if(Doc.cur)Act.del(Doc.cur.id)},'del');
+const dup=()=>btn('Duplicate',Act.dup);
+const pos=()=>col(el('div',{class:'g2'},
+  field('Width (mm)',o=>o.w,(o,v)=>{const k=o.keep&&o.w?v/o.w:0;Act.size(o,v,k?o.h*k:o.h)},0,1000),field('Height (mm)',o=>o.h,(o,v)=>{const k=o.keep&&o.h?v/o.h:0;Act.size(o,k?o.w*k:o.w,v)},0,1000),
+  field('From left X (mm)',o=>o.x,(o,v)=>{o.x=v},-1000,1000),field('From front Y (mm)',o=>o.y,(o,v)=>{o.y=v},-1000,1000)),
+  check('Keep proportions','keep'),row(btn('Fit to area',Act.fit),btn('Center',Act.center),btn('Rotate 90\u00b0',Act.turn)),row(dup(),del()));
+const chips=bind(el('div',{class:'chips'}),e=>{const k=Doc.objs.map(o=>o.id+o.name).join()+Doc.sel;if(e.dataset.k===k)return;e.dataset.k=k;
+ e.replaceChildren(...Doc.objs.map(o=>el('button',{class:'chip2 nm'+(o.id===Doc.sel?' on':''),type:'button',textContent:o.name||'Text','aria-pressed':String(o.id===Doc.sel),onclick:()=>{Doc.sel=o.id;later()}})));
+ requestAnimationFrame(()=>{const on=e.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})})});
+const fontSel=el('select',{class:'in',style:'flex:2;margin:0','aria-label':'Font',onchange:()=>edit(o=>{o.font=fontSel.value;textSize(o,1)})()});
+const txt=el('textarea',{class:'in ta',id:'txt',maxLength:2000,style:'height:52px',oninput:()=>edit(o=>{o.text=txt.value;o.name=txt.value.trim().split('\n')[0].slice(0,40)||'Text';textSize(o,1)})()});
+const flag=(t,k)=>{const b=btn(t,()=>edit(o=>{o[k]=!o[k];textSize(o,1)})());return bind(b,()=>{b.classList.toggle('on',Doc.cur[k]);b.setAttribute('aria-pressed',Doc.cur[k])})};
+const laserSel=el('select',{class:'in',onchange:()=>{Doc.set.laser=laserSel.value;Doc.laserLoad();Doc.laserKeep();Doc.touch();later()}},el('option',{value:'1.6',textContent:'1.6 W'}),el('option',{value:'0.5',textContent:'0.5 W'}));
+const isImg=isT('image'),onlySvg=()=>isImg()&&!!Doc.cur.svg&&vecOut();
+
+const waiting=()=>showIf(el('div',{class:'col'},bind(note('','ok'),e=>{const n=Drafts.wait.length;e.textContent=Drafts.busy?'Copying the draft to the SD card\u2026':`${n} draft${n>1?'s are':' is'} kept in this browser and wait${n>1?'':'s'} for the SD card.`}),btn('Copy now',()=>Screens.guard(null,async()=>{Drafts.retry=0;await Drafts.flush(true)}))),()=>Drafts.wait.length>0);
+const addPaste=()=>col(el('label',{class:'m'},'Or paste a picture here',paste),note('SVG, JPG or PNG.'));
+
+/* tabs */
+const tabEdit=col(
+ showIf(note('Add a picture, text or a shape with the buttons above.'),()=>!Doc.cur),
+ showIf(col(el('label',{class:'m'},'Text',bind(txt,()=>{if(document.activeElement!==txt||txt.dataset.id!==Doc.sel)txt.value=Doc.cur.text;txt.dataset.id=Doc.sel})),
+  row(bind(fontSel,()=>{const f=Doc.cur.font;if(!fontSel.options.length)fontSel.append(...FONTS.map(x=>el('option',{value:x.name,textContent:x.name})));if(![...fontSel.options].some(x=>x.value===f))fontSel.append(el('option',{value:f,textContent:f+' (not on this device)'}));fontSel.value=f}),flag('Bold','bold'),flag('Italic','italic')),
+  oslider('Letter height',mm,1,40,.5,'cap',o=>textSize(o,1)),
+  row(...Object.entries({left:'Left',center:'Center',right:'Right'}).map(([v,t])=>bind(btn(t,()=>edit(o=>{o.align=v;const x=o.x;textSize(o);o.x=x})()),e=>{const on=Doc.cur.align===v;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)})),del()),
+  el('div',{class:'g2'},field('From left X (mm)',o=>o.x,(o,v)=>{o.x=v},-1000,1000),field('From front Y (mm)',o=>o.y,(o,v)=>{o.y=v},-1000,1000)),row(btn('Center in area',Act.center),dup())),isT('text')),
+ showIf(col(choice(KINDS,o=>o.kind,(o,v)=>{o.kind=v;o.name=KINDS[v];if(v==='line')o.out='vector'},3),
+  showIf(oslider('Corner radius',mm,0,15,.5,'radius'),()=>Doc.cur&&Doc.cur.kind==='rect'),showIf(oslider('Corners',v=>String(v),3,12,1,'sides'),()=>Doc.cur&&/poly|star/.test(Doc.cur.kind)),pos()),isT('shape')),
+ showIf(pos(),isImg),
+ showIf(addPaste(),()=>!Doc.cur||isImg()));
+const outputs=choice({raster:'Filled',vector:'Outline'},o=>o.out,(o,v)=>{if(o.kind==='line'&&v==='raster')return toast('A line can only be an outline.');o.out=v});
+const tabOut=col(
+ showIf(note('Add or pick an object first.'),()=>!Doc.cur),
+ showIf(col(outputs,note('Filled: engraved line by line. Outline: the laser follows the edges.')),()=>!!Doc.cur),
+ showIf(col(
+  showIf(choice({gray:'Grayscale',bw:'Black and white'},o=>o.tone,(o,v)=>{o.tone=v}),ras),
+  showIf(oslider('Threshold',pct,0,100,1,'thr'),()=>ras()&&Doc.cur.tone==='bw'),
+  showIf(check("Use the drawing's own lines",'own'),onlySvg),
+  showIf(col(oslider('Brightness',v=>String(v),-100,100,1,'bright'),oslider('Contrast',v=>String(v),-100,100,1,'contrast')),()=>ras()||vecOut()&&!(onlySvg()&&Doc.cur.own)),
+  showIf(col(oslider('Trace threshold',pct,0,100,1,'tthr'),oslider('Smoothing',v=>String(v),0,5,1,'smooth'),oslider('Ignore specks under',mm,0,3,.1,'speck')),()=>vecOut()&&!(onlySvg()&&Doc.cur.own)),
+  showIf(check('Invert','invert'),()=>ras()||vecOut()&&!(onlySvg()&&Doc.cur.own))),isImg));
+const tabLaser=col(el('p',{class:'s',textContent:'For the whole file'}),el('label',{class:'m'},'Laser module',bind(laserSel,()=>{laserSel.value=Doc.set.laser})),
+ slider('Speed',v=>v+' mm/min',()=>[50,Math.max(100,Machine.rate),50],()=>Math.min(Doc.set.speed,Machine.rate),v=>{Doc.set.speed=v;Doc.touch();Doc.laserKeep()}),slider('Power',pct,()=>[1,100,1],()=>Doc.set.power,v=>{Doc.set.power=v;Doc.touch();Doc.laserKeep()}),spacing(),note('Create remembers the values you used last. Test on scrap first.'));
+const tabDraft=col(waiting(),
+ row(btn('Open draft',()=>Screens.leave(()=>{Screens.go('open');Open.load()})),btn('Save draft',e=>{if(!Doc.objs.length)return toast('There is nothing to save yet.');if(Doc.file)Screens.guard(e.currentTarget,()=>Drafts.save());else{inName.value=draftName();Screens.go('name')}},'pri')),
+ btn('Open from this device',()=>Screens.leave(()=>dpicker.click())),
+ btn('Download to this device',()=>{if(!Doc.objs.length)return toast('There is nothing to save yet.');dlDraft(draftName())}),
+ note('A draft keeps the objects and settings, so you can edit them later.'));
+
+const TABS={edit:['Edit',tabEdit],out:['Output',tabOut],laser:['Laser',tabLaser],draft:['Draft',tabDraft]};
+const panel=el('div',{class:'panel'},...Object.values(TABS).map(t=>t[1]));
+for(const k in TABS)showIf(TABS[k][1],()=>Screens.tab===k);
+const tabs=el('div',{class:'tabs',role:'tablist'},...Object.entries(TABS).map(([k,t])=>bind(el('button',{type:'button',role:'tab',textContent:t[0],onclick:()=>{Screens.tab=k;panel.scrollTop=0;later()}}),e=>{const on=Screens.tab===k;e.classList.toggle('cur',on);e.setAttribute('aria-selected',on)})));
+const info=bind(note(''),e=>{const o=Doc.cur,A=Machine.area,b=bounds(),bad=Doc.objs.map(x=>[x,outside(x)]).filter(x=>x[1].length);e.className='m'+(bad.length?' warn':'');
+  e.textContent=bad.length?`${bad[0][0].name} crosses the ${bad[0][1].join(' and ')}.`:!b?`Work area ${A[0]} x ${A[1]} mm. Add a picture, text or a shape.`:`${o?o.name+' '+o.w.toFixed(1)+' x '+o.h.toFixed(1)+' mm':'Design'}. Area ${A[0]} x ${A[1]} mm.`+(o&&o.type==='image'&&o.out==='raster'?' Dark parts are burned.':'')});
+const design=el('div',{class:'design'},
+ el('div',{class:'stage'},View.make(),bind(btn('Undo',()=>Act.undo(),'ov',{'aria-label':'Undo delete'}),e=>{e.disabled=!Doc.gone.length}),info,
+  showIf(el('div',{class:'toast2',role:'status'},el('span',{textContent:'Object deleted'}),btn('Undo',()=>Act.undo(),'pri')),()=>Doc.gone.length>0&&Date.now()-Screens.justDeleted<8000)),
+ el('div',{class:'objs'},showIf(chips,()=>Doc.objs.length>0),row(btn('+ Image',()=>picker.click()),btn('+ Text',()=>Act.text()),btn('+ Shape',()=>Act.shape()))),
+ tabs,panel);
+
+/* Review and save */
+const line=(t,f)=>el('div',{class:'fr'},el('span',{class:'n',style:'height:auto',textContent:t}),bind(el('span',{class:'m'}),e=>{e.textContent=f()}));
+const rv=sv('svg',{class:'pv',role:'img','aria-label':'Work area with the finished design'}),barI=el('div'),bar=el('div',{class:'bar'},barI);
+const Review={g:null,run:0,p:0,list:null,up:false,
+ async open(){inNc.value=Files.base(draftName())+'.nc';this.g=null;this.error='';this.p=0;this.list=null;Screens.savedNc=null;Screens.go('save');const id=++this.run;
+  try{const g=await Gcode.make(Files.base(inNc.value)+'.nc',p=>{if(id===this.run){this.p=p;later()}},()=>id===this.run);if(id===this.run&&g)this.g=g}catch(e){if(id===this.run)this.error=e.message}later();
+  if(idle())try{this.list=await Files.list()}catch(e){if(id===this.run&&!this.error)toast(e.message)}later()},
+ async save(){this.up=true;this.p=0;try{const g=this.g,n=await Files.save(inNc.value,'.nc',g.blob,false,p=>{this.p=p;later()});Screens.savedNc=n;this.list=null;toast('Saved as '+n+'.')}finally{this.up=false}}
+};
+const has=()=>!!Review.g;
+const backDesign=()=>{Review.run++;Screens.go('design')};
+const save=col(
+ card('Check and save',bind(rv,()=>{if(rv.dataset.r!==String(Doc.rev)+Machine.area){rv.dataset.r=String(Doc.rev)+Machine.area;drawInto(rv,false)}}),el('label',{class:'m'},'File name',inNc),
+  showIf(bind(el('p',{class:'m'}),e=>{const b=Files.base(inNc.value),n=Files.free(b,'.nc',Review.list);e.replaceChildren(...(n===b+'.nc'?['Will be saved as ',el('b',{style:'color:#ffd277',textContent:n}),'.']:[`The SD card already has ${b}.nc, so this one will be saved as `,el('b',{style:'color:#ffd277',textContent:n}),'. Nothing is overwritten.']))}),()=>!!Review.list&&!Screens.savedNc),
+  showIf(col(bind(note(''),e=>{e.textContent=Review.up?`Saving to the SD card, ${Math.round(Review.p*100)} %. Keep this page open.`:'Preparing the file\u2026'}),bind(bar,()=>{barI.style.width=Review.p*100+'%'})),()=>Review.up||!has()&&!Review.error),
+  showIf(bind(note('','warn'),e=>{e.textContent=Review.error}),()=>!!Review.error),
+  showIf(el('div',{},line('Size',()=>{const b=bounds();return b?`${(b[2]-b[0]).toFixed(1)} x ${(b[3]-b[1]).toFixed(1)} mm`:''}),line('Content',()=>[Review.g.raster&&Review.g.raster+' filled',Review.g.vector&&Review.g.vector+' outline'].filter(Boolean).join(', ')),line('Speed',()=>Math.min(Doc.set.speed,Machine.rate)+' mm/min'),line('Power',()=>Doc.set.power+' %'),line('Laser',()=>Doc.set.laser+' W'),line('Estimated time',()=>'about '+mmss(Review.g.time)),line('File size',()=>kb(Review.g.size))),has),
+  showIf(note('Laser mode ($32) is off on this machine. Raster lines may burn between the dots. Check the setting first.','warn'),()=>!Machine.laserMode),
+  showIf(note('This is a large file and the upload can take minutes. A wider line spacing makes it smaller.'),()=>has()&&Review.g.size>3e6),
+  bind(btn('Download to this device',()=>download(Review.g.blob,Files.base(inNc.value)+'.nc')),e=>{e.disabled=!has()}),
+  showIf(note('Opened without an engraver: only the download works.'),()=>TRY),
+  note("The card is checked again just before saving. If it can't be read, nothing is saved and you get a message. Saving does not start the laser.")),
+ showIf(card('After saving',bind(note('','ok'),e=>{e.textContent=Screens.savedNc+' is on the SD card.'}),
+  bind(btn('Save project file to SD card',e=>Screens.guard(e.currentTarget,()=>Drafts.save(Doc.file?null:Screens.savedNc))),e=>{e.disabled=!Doc.dirty&&!!Doc.file||Screens.busy;e.textContent=!Doc.dirty&&Doc.file?'Project saved as '+Doc.file.name:'Save project file to SD card'}),note('The project file (.t1p) keeps the objects and settings, so you can edit them later. A new project file gets a number too if the name is taken.'),
+  btn('Send to engrave',()=>Screens.leave(()=>away(URLS.engrave+encodeURIComponent(Screens.savedNc||''))))),()=>!!Screens.savedNc));
+
+/* Open draft */
+const Open={files:null,sel:null,error:'',async load(){this.files=null;this.sel=null;this.error='';later();try{if(TRY)throw new Error('No engraver connected. You can open a draft from this device.');this.files=(await Files.list()).filter(f=>/\.t1p$/i.test(f.name));this.sel=this.files.length?this.files[0].name:null}catch(e){this.error=e.message}later()},
+ async open(copy){const n=this.sel,t=await Files.read(n);await Doc.load(t,copy?null:{name:n});if(copy)Doc.copyOf=n;Screens.go('design');toast(copy?'Opened a copy of '+n+'.':'Opened '+n+'.')}};
+const openS=col(btn('\u2190 Back to design',()=>Screens.go('design')),card('Open draft',
+ bind(el('div'),e=>{e.replaceChildren(...(Open.files||[]).map(f=>el('div',{class:'fr'+(f.name===Open.sel?' sel':'')},el('button',{class:'n nm',type:'button',textContent:f.name,'aria-pressed':String(f.name===Open.sel),onclick:()=>{Open.sel=f.name;later()}}),el('span',{class:'m num',textContent:f.size}))))}),
+ showIf(bind(note(''),e=>{e.textContent=Open.error||(!Open.files?'Reading the SD card\u2026':'There are no drafts on the SD card yet.')}),()=>!!Open.error||!Open.files||!Open.files.length),
+ showIf(col(btn('Edit original',e=>Screens.guard(e.currentTarget,()=>Open.open(false)),'pri'),btn('Open a copy',e=>Screens.guard(e.currentTarget,()=>Open.open(true))),bind(note(''),e=>{e.textContent=`Edit original: Save overwrites ${Open.sel}. Open a copy: Save makes a new file with a number.`})),()=>!!Open.sel),
+ btn('Open from this device',()=>dpicker.click()),note('Opening replaces what is on the page now.')));
+const nameS=col(btn('\u2190 Back to design',()=>Screens.go('design')),card('Save draft',el('label',{class:'m'},'Draft name',inName),btn('Save draft',e=>Screens.guard(e.currentTarget,async()=>{await Drafts.save(inName.value);Screens.go('design')}),'pri'),btn('Download to this device',()=>dlDraft(inName.value)),note('If the name is taken, a number is added. After this, Save draft updates the same file.')));
+const leaveS=col(card('Leave Create?',el('p',{style:'margin:0',textContent:'Your design has changes that are not saved. Create starts empty next time.'}),showIf(el('label',{class:'m'},'Draft name',inLeave),()=>!Doc.file),
+ btn('Save draft and leave',e=>Screens.guard(e.currentTarget,async()=>{await Drafts.save(inLeave.value);const n=Screens.next;n()}),'pri'),btn('Leave without saving',()=>{Doc.saved=Doc.rev;Screens.next()},'del'),btn('Stay in Create',()=>Screens.go('design')),btn('Download to this device',()=>dlDraft(Doc.file?Doc.file.name:inLeave.value)),
+ showIf(note('While the machine works, the draft is kept in this browser and copied to the SD card when Create is open and the machine is idle.'),()=>!!Machine.lock())));
+/* Locked */
+const why={connecting:['Connecting','Create opens when the engraver answers and is idle.'],offline:['Not connected','No connection to the engraver, so STOP on this page does not work. Use the power switch if needed. Create opens again by itself.'],stopped:['Stopped','The engraver restarts after STOP. It is back in about 20 seconds.'],silent:['No answer','The engraver does not answer right now. Create opens again by itself.'],
+ job:['Create is locked','The machine is working. Create opens again by itself when the machine is idle, with your design as you left it.'],busy:['Create is locked','The machine is not idle. Create opens again by itself, with your design as you left it.'],laser:['Create is locked','The laser is switched on. Create opens again when it is off, with your design as you left it.']};
+const lk=()=>why[Machine.lock()]||['',''],lockBar=el('div');
+const lockS=col(el('section',{class:'card'},bind(el('h2',{class:'h'}),e=>{e.textContent=lk()[0]}),bind(el('p',{style:'margin:0'}),e=>{e.textContent=lk()[1]+(Machine.state==='Alarm'?' The machine reports an alarm. Home it or check it on the main page.':'')})),
+ showIf(card('Running job',bind(el('b',{class:'num',style:'font-size:36px'}),e=>{e.textContent=Math.floor(Machine.sd.pct)+'%'}),bind(el('div',{class:'bar'},lockBar),()=>{lockBar.style.width=Machine.sd.pct+'%'}),bind(el('p',{class:'m num'}),e=>{e.textContent=Machine.sd.file}),note('Pause and cancel with the buttons at the top.')),()=>!!Machine.sd),
+ showIf(card('Save your design',showIf(el('label',{class:'m'},'Draft name',inLock),()=>!Doc.file),bind(btn('Save draft',e=>Screens.guard(e.currentTarget,()=>Drafts.save(inLock.value)),'pri'),e=>{e.disabled=!Doc.dirty||Screens.busy;e.textContent=Doc.dirty?'Save draft':'Draft saved'}),btn('Download to this device',()=>dlDraft(Doc.file?Doc.file.name:inLock.value)),note('While the machine works, the draft is kept in this browser. Create copies it to the SD card when the machine is idle.')),()=>Doc.objs.length>0));
+
+const scr={design,save,open:openS,name:nameS,leave:leaveS};
+for(const k in scr)showIf(scr[k],()=>Screens.now===k&&(k==='leave'||!Machine.lock()));showIf(lockS,()=>Screens.now!=='leave'&&!!Machine.lock());
+/* bottom bar: the next step is always in reach */
+const onDesign=()=>Screens.now==='design'&&!Machine.lock(),onSave=()=>Screens.now==='save'&&!Machine.lock();
+bind($('bMain'),e=>{e.textContent=onSave()?'\u2190 Design':'\u2190 Main page'});
+bind($('bNext'),e=>{if(onSave()){e.textContent=Screens.savedNc?'Saved':'Save to SD card';e.disabled=!has()||Review.up||!idle()||!!Screens.savedNc||Screens.busy}else{e.textContent='Review and save';e.disabled=!Doc.objs.length||Doc.objs.some(o=>outside(o).length)}});
+showIf($('bNext'),()=>onDesign()||onSave());
+binds.push([document.querySelector('.p'),e=>e.classList.toggle('fit',onDesign())]);
+$('bNext').onclick=e=>{if(Screens.now==='save')Screens.guard(e.currentTarget,()=>Review.save());else Review.open()};
+$('main').append(lockS,...Object.values(scr),picker,dpicker);
+
+/* ---------- top block ---------- */
+function header(){const m=Machine,l=m.lock(),run=m.sd||['Run','Hold','Jog','Home'].includes(m.state)||l==='laser',L=$('bLeft'),S=$('bStop');
+ $('hState').textContent=TRY?'TRY-OUT':{connecting:'CONNECTING',offline:'OFFLINE',stopped:'RESTARTING',silent:'NO ANSWER'}[l]||(m.state==='Run'?'RUNNING':m.state==='Hold'?'PAUSED':m.state==='Home'?'HOMING':m.state.toUpperCase()||'IDLE');
+ $('hPos').textContent=TRY?'No engraver connected':!m.conn?'':m.sd?m.sd.file:m.pos?`X ${m.pos[0].toFixed(1)} Y ${m.pos[1].toFixed(1)}${m.homed?', homed':''}`:'\u00a0';$('hTilt').hidden=TRY||!m.conn||m.tilt;
+ const job=!!m.sd;L.textContent=job?'Cancel job':'Home';L.classList.toggle('del',job);L.disabled=TRY||!m.conn||!job&&!(m.state==='Idle'||m.state==='Alarm');
+ S.textContent=job?(m.state==='Hold'?'RESUME':'PAUSE'):'STOP';S.dataset.a=job?(m.state==='Hold'?'resume':'pause'):'stop';S.classList.toggle('quiet',!run);S.disabled=TRY}
+$('bLeft').onclick=()=>{if(Machine.sd)Machine.stop();else Net.cmd(CMD.home,'home',60000).catch(e=>toast(e.message))};
+$('bStop').onclick=()=>{if(Machine.sd)Net.now(Machine.state==='Hold'?CMD.resume:CMD.pause);else Machine.stop()};
+let gone=false;function away(u){gone=true;Machine.close();location.href=TRY?'#':u;if(TRY){gone=false;toast('There is no main page here. This works on the engraver.');Screens.go('design')}}
+$('bMain').onclick=()=>{if(Screens.now==='save'&&!Machine.lock())backDesign();else Screens.leave(()=>away(URLS.main))};
+let wasLock=null;
+function changed(){header();const l=Machine.lock();if(l!==wasLock){if(l&&!wasLock){inLock.value=draftName();View.drag=null}wasLock=l}later()}
+const goOld=Screens.go;Screens.go=function(n){if(n==='leave')inLeave.value=draftName();goOld.call(this,n)};
+function areaChanged(){later()}
+
+/* ---------- start ---------- */
+addEventListener('beforeunload',e=>{if(!gone&&Doc.dirty){e.preventDefault();e.returnValue=''}});
+addEventListener('pagehide',()=>Machine.close());
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+let tick=0;setInterval(()=>{if(Machine.closed)return;Machine.poll();changed();if(++tick%3===0)Drafts.flush(false)},1000);
+Drafts.load();changed();Machine.connect();
+</script></body></html>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+i18n/found.json
+i18n/lv-fix.json

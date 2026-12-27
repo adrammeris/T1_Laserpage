@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>T1 Laser</title>
+<style>
+:root{--bg:#14161a;--pn:#1c1f25;--ln:#2c3038;--b2:#3a3f49;--bt:#262a32;--tx:#e8eaed;--mu:#a3a9b2;--am:#ffb020;--rd:#cf3238}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.35 Inter,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+[hidden]{display:none!important}
+button,a.btn,label.btn{font:600 14px Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bt);border:1px solid var(--b2);border-radius:10px;padding:0 10px;min-height:44px;cursor:pointer}
+a.btn,label.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+#hdr{position:sticky;top:0;z-index:9;height:69px;height:calc(69px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto;background:var(--pn);border-bottom:1px solid var(--ln)}
+.st{flex:1;min-width:0}.s1{display:flex;align-items:center;gap:8px}
+#state{font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+#pos{display:block;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pos.w{color:#ffd277}#pos.bad{color:#ff9a9d}
+#tilt{font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:#ffb020;color:#1a1200;white-space:nowrap}
+#hdr button{height:48px;flex:none}#stopbar{display:flex;gap:8px}
+#stopbar .main{min-width:92px;border:0;background:var(--rd);color:#fff;font-weight:800;font-size:16px;letter-spacing:.06em;line-height:1.1}
+#stopbar [data-a=pause]::before{content:"";display:block;margin:0 auto 4px;height:10px;width:9px;border:solid;border-width:0 3px}
+#stopbar [data-a=resume]::before{content:"";display:block;margin:0 auto 4px;height:10px;width:0;border:solid transparent;border-width:5px 0 5px 9px;border-left-color:currentColor;height:0}
+#stopbar .quiet{background:var(--bt);border:1px solid #7a3b40;color:#ff9a9d}
+main{max-width:560px;margin:0 auto;padding:12px 14px}#screen{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
+.box.warn{background:#3a2c0b;border-color:#8a6a1c;color:#ffd277;padding:9px 10px;font-size:13px;display:block}
+.box.blocked{background:#3a1416;border-color:#8a3035;color:#ffb3b5;padding:9px 10px;font-size:13px;display:block}
+.box.live{border-color:var(--am)}
+h2{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c3c8d0;font-weight:700;overflow-wrap:anywhere}
+h3{margin:0;font-size:14px;font-weight:700}hr{border:0;border-top:1px solid var(--ln);margin:0;width:100%}
+.mu{color:var(--mu);font-size:13px;margin:0}.num{font-variant-numeric:tabular-nums}.mono{font-family:ui-monospace,Consolas,monospace}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.nm{overflow-wrap:anywhere}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.end{align-items:flex-end}
+.act,label.btn.act{background:var(--am);border-color:var(--am);color:#1a1200;font-weight:800}
+.danger{background:#FF0007;border-color:#FF0007;color:#fff;font-weight:700}
+.on{border-color:var(--am);color:var(--am);background:#2b2413}.del{color:#ff9a9d}
+.big{min-height:56px;font-size:18px}.huge{min-height:88px;font-size:24px}
+label{font-size:13px;color:var(--mu);display:block}
+input[type=number],input[type=text],select,textarea{font:15px Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);border:1px solid var(--b2);border-radius:10px;height:44px;padding:0 10px;width:100%}
+.fd input,.fd select,.fd textarea{margin-top:4px}textarea{height:auto;padding:10px;font:14px/1.45 ui-monospace,Consolas,monospace;resize:none;overflow-wrap:anywhere}
+input.chg{border-color:var(--am)}
+.fw{display:flex;gap:6px;margin-top:4px}.fw input{flex:1;min-width:0}
+.rst{min-height:0;min-width:44px;padding:0;font-size:19px;border-color:var(--am);color:var(--am);flex:none}
+.sl{display:flex;flex-direction:column;gap:2px}.sl .l{display:flex;align-items:center;gap:8px;min-height:32px}.sl .l label{flex:1;font-size:14px;color:#c3c8d0}
+.sl .l .v{display:flex;align-items:center;gap:4px;font-weight:700;font-size:16px}.box>div:empty,.box>p:empty{display:none}.sl .l .v input{width:58px;height:32px;padding:0 3px;text-align:right;font-weight:700;font-size:16px;border-color:transparent;background:none}
+.sl .l .v input:hover,.sl .l .v input:focus{border-color:var(--b2);background:var(--bg)}.sl .l .v input.chg{color:var(--am)}
+.sl .l .rst{height:32px;min-width:36px}.sl .r{display:flex;gap:8px;align-items:center}.sl .r button{flex:0 0 44px;font-size:20px;padding:0}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=range]{flex:1;min-width:0;width:100%;accent-color:var(--am);height:32px;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--am);flex:none;margin:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--tx);cursor:pointer}.chk span{flex:1}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:228px;margin:0 auto}.pad button{height:56px;font-size:18px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--pn);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:8}
+nav button:disabled{opacity:1;color:#737a85}nav svg{vertical-align:-1px;margin-right:4px}
+@media(max-width:340px){button{padding:0 5px;font-size:13px}}
+@media(max-width:360px){nav button{font-size:12.5px}nav svg{margin-right:2px}}
+nav button{flex:1 1 auto;padding:0 2px;white-space:nowrap;border:0;border-radius:0;background:none;color:var(--mu);height:50px}nav button.on{color:var(--am);background:none;box-shadow:inset 0 3px var(--am)}
+.list{padding:4px 12px;gap:0}.fr{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--ln);font-size:14px}.fr:last-child{border:0}
+.fr .n,.fname{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font-weight:400;overflow-wrap:anywhere;color:var(--tx)}
+.sel{background:#2b2413;margin:0 -12px;padding:0 12px}.ry{min-height:58px}.fr.ry button{flex:none}.fr.ry .n{flex:1}
+.tag{font-size:12px;padding:2px 7px;border-radius:6px;background:var(--ln);color:#ffd277;flex:none}.tag.ok{color:#9be39b}
+progress{width:100%;height:10px;border:0;border-radius:5px;overflow:hidden;background:var(--ln);accent-color:var(--am)}progress::-webkit-progress-bar{background:var(--ln)}progress::-webkit-progress-value{background:var(--am)}
+canvas#prev{display:block;width:100%;background:var(--bg);border-radius:8px}
+#clog,#vtxt{margin:0;height:180px;overflow:auto;background:#0f1114;border:1px solid var(--ln);border-radius:8px;padding:10px;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:#c3c8d0;white-space:pre-wrap;word-break:break-all}
+#clog.full{height:calc(100vh - 380px);min-height:220px}#clog.paused{border-color:var(--am)}#vtxt{height:auto;max-height:70vh;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:5px 6px;border-top:1px solid var(--ln);word-break:break-word}
+.qr{width:210px;margin:0 auto}.qr svg{display:block;width:100%;background:#fff;border-radius:8px}
+.fbtn{display:flex;gap:8px}.fbtn>*{flex:1}
+#prn{display:none}
+/* Safety question: lies under the top block, so STOP stays in reach. */
+#ask{position:fixed;inset:0;z-index:8;background:#0b0c0eee;overflow:auto;padding:calc(81px + env(safe-area-inset-top,0px)) 14px 24px}
+#ask .box{max-width:532px;margin:0 auto;border-color:#8a3035}#ask .box.calm{border-color:var(--am)}
+#ask p{margin:0;font-size:14.5px}#ask ul,.steps{margin:0;padding-left:20px;font-size:14.5px}#ask li,.steps li{margin:4px 0}
+#ask .chk{align-items:flex-start;padding:10px 0}#ask input[type=text]{font-size:16px;margin-top:4px}#ask h2:focus{outline:0}
+#note{position:sticky;top:calc(81px + env(safe-area-inset-top,0px));z-index:7;display:flex;flex-direction:row;align-items:center;gap:10px;margin-bottom:12px}#note span{flex:1}#note button{flex:none;min-width:64px}
+@media print{body{background:#fff;padding:0}body>*{display:none!important}#prn{display:block!important;color:#000;text-align:center;font:16px sans-serif}#prn .qr{width:70mm;margin:4mm auto}#prn section{margin-bottom:10mm;break-inside:avoid}}
+.enl{float:right;min-height:30px;min-width:38px;margin:0 0 2px 10px;padding:0 8px;font-size:12px;font-weight:700;background:none;color:inherit;border:1px solid currentColor;border-radius:7px;opacity:.8}
+#ask .enl{align-self:flex-end;float:none;margin:0 0 -30px}#ask h2{padding-right:46px}.terms{margin:0;padding-left:20px;font-size:14px}.terms li{margin:6px 0}.terms.en{color:var(--mu);font-size:13px}
+.legal{font-size:13.5px;margin:0;border-top:1px solid var(--ln);padding-top:10px}.lk{min-height:36px;padding:0;border:0;background:none;color:var(--am);text-decoration:underline;font-weight:600}
+</style></head><body>
+<header id="hdr"><div class="st"><div class="s1"><span id="state"></span><span id="tilt" hidden>TILT OFF</span></div><span id="pos" role="status"></span></div><button id="homebtn">Home</button><div id="stopbar"></div></header>
+<main><div id="note" class="box warn" role="status" hidden><span></span><button>OK</button></div><div id="screen"></div></main>
+<nav id="nav"></nav><div id="ask" hidden></div><div id="prn"></div>
+<script>
+"use strict";
+/*COMMON-START (from common.js, the same block is in all three pages; change it there and run build.py) */
+/* Terms of use. Raise v when the text changes, then everybody is asked again. English is the binding text. */
+var TERMS={v:1,date:"2026-12-27",items:[
+ "This software is free, open source and provided \"as is\", without any warranty. It may contain errors.",
+ "It is unofficial. It is not made, checked or approved by Hanboost.",
+ "It controls a laser that can cause fire, eye injury, burns and other damage. Its safety functions can fail. They do not replace laser goggles, constant supervision and the power switch.",
+ "You decide if and how you use it. You are fully responsible for your actions and for any injury, damage or loss, to yourself, other people and property.",
+ "As far as the law allows, the developers, contributors and translators are not liable for any injury, damage or loss caused by this software or its use.",
+ "If you do not agree, do not use this software.",
+ "The software is licensed under the GNU General Public License, version 3 or later. Anyone who distributes a changed version must publish its source code under the same license.",
+ "If a translation differs from the English text, the English text applies."]};
+function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>'+(Lang.code==="en"?"":'<p class="mu m"><b>English text (binding)</b></p><ol class="terms en" lang="en" translate="no">'+TERMS.items.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ol>')}
+
+/* Languages. English is written in the pages. A language file (lang-xx.json in the controller storage) lists English texts with their
+   translation. It is data only: it cannot add code, links or HTML. A text that is missing, or whose {0} places or tags do not match, stays
+   English. So a changed warning is never shown with an old translation.
+   {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
+var Lang=(function(){
+ var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xnvnooy2luy6wmopaq2yxeqa9yieishm7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtt69stqxrjfjjli96hqz66j2tagt84s680jaq71h34oq4rmmmqlvt7kqz813tf7z20z305q52m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2e2zzfboup3ao3blkt9qw3gof8b88880173omwtlkrfook7ruucrn0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr4kd19oefzyr46su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaigsa1lmhbxalatc8wfbgriammdl9va7y1nhip3ffc01axz2q9b8",TOTAL=1213;
+ function norm(s){return s.replace(/\s+/g," ").trim()}
+ function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
+ function clean(o){var r={};for(var k in o||{}){var v=o[k];if(typeof v==="string"&&v.trim()&&marks(k)===marks(v)&&!/<(?!\/?(?:b|code|a|br)>)(?=[A-Za-z\/!?])/.test(v))r[k]=v}return r}
+ /* Returns the checked file or throws. */
+ L.parse=function(text){var j=JSON.parse(text);
+  if(!j||j.t1lang!==1||!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(j.code)||typeof j.texts!=="object")throw new Error("this is not a language file");return j};
+ L.install=function(text){var j=L.parse(text);localStorage.setItem("t1.langfile",text);localStorage.setItem("t1.lang",j.code)};
+ L.english=function(){try{localStorage.setItem("t1.lang","en");localStorage.removeItem("t1.langfile")}catch(e){}};
+ function dict(j,page){exact=new Map();pats=[];var sets=[j.texts,j[page]],all=0;
+  sets.forEach(function(o){o=clean(o);for(var k in o){all++;exact.set(norm(k),o[k])}});
+  exact.forEach(function(v,k){if(!/\{\d\}/.test(k))return;var ids=[];
+   var re=k.split(/(\{\d\})/).map(function(p){if(/^\{\d\}$/.test(p)){ids.push(p);return"([\\s\\S]+?)"}return p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("");
+   pats.push({re:new RegExp("^"+re+"$"),ids:ids,v:v,n:k.replace(/\{\d\}/g,"").length})});
+  pats.sort(function(a,b){return b.n-a.n});
+  var have={};["texts","main","create","help"].forEach(function(n){var o=clean(j[n]);for(var k in o)have[hash(k)]=1});
+  L.info={version:j.version||"",translator:j.translator||"",count:Object.keys(have).length,total:TOTAL,warn:(WARN.match(/.{5}/g)||[]).filter(function(h){return!have[h]}).length}}
+ /* "strict" keeps a value from taking a whole following sentence with it. */
+ function one(s,strict){
+  if(exact.has(s))return exact.get(s);
+  for(var i=0;i<pats.length;i++){var m=pats[i].re.exec(s);if(!m||strict&&m.slice(1).some(function(x){return/[.?!] /.test(x)}))continue;
+   return pats[i].v.replace(/\{\d\}/g,function(p){var x=m[pats[i].ids.indexOf(p)+1];return tr(x)})}
+  return null}
+ /* Whole text first, then the longest known groups of sentences, so joined messages work too. */
+ function core(s){
+  var r=one(s,true);if(r!==null)return r;
+  var p=s.replace(/([.?!:]) /g,"$1\n").split("\n");if(p.length<2)return one(s);
+  var out=[],hit=false,i=0,left=0;
+  while(i<p.length){var j=p.length,x=null;for(;j>i;j--){if(i===0&&j===p.length)continue;x=one(p.slice(i,j).join(" "),true);if(x!==null)break}
+   if(x!==null){out.push(x);hit=true;i=j}else{if(/[A-Za-z]{3}/.test(p[i]))left++;out.push(p[i++])}}
+  if(left&&(r=one(s))!==null)return r;
+  return hit?out.join(" "):null}
+ function tr(t){
+  if(L.code==="en"||typeof t!=="string"||!/[A-Za-z]{2}/.test(t)||outs.has(t))return t;
+  if(memo.has(t))return memo.get(t);
+  var r,s=norm(t),x=core(s);
+  if(x!==null)r=/^\s*/.exec(t)[0]+x+/\s*$/.exec(t)[0];
+  else if(/\n/.test(t.trim()))r=t.split("\n").map(tr).join("\n");
+  else{r=t;if(window.T1miss)window.T1miss.add(s)}
+  if(memo.size>4000){memo.clear();outs.clear()}
+  memo.set(t,r);if(r!==t)outs.add(r);return r}
+ L.tr=tr;
+ var INL={B:1,CODE:1,A:1,BR:1},SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CANVAS:1,PRE:1,svg:1};
+ function skip(e){return SKIP[e.tagName]||e.getAttribute("translate")==="no"}
+ function isUnit(e){var c=e.children,t=false,i;if(!c.length)return false;for(i=0;i<c.length;i++)if(!INL[c[i].tagName]||c[i].children.length||(c[i].id&&c[i].tagName!=="A")||c[i].getAttribute("translate")==="no")return false;
+  for(i=e.firstChild;i;i=i.nextSibling)if(i.nodeType===3&&/[A-Za-z]/.test(i.data))t=true;return t}
+ function keyOf(e){var s="";for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3)s+=n.data;else if(n.nodeType===1){var g=n.tagName.toLowerCase();s+=g==="br"?"<br>":"<"+g+">"+n.textContent+"</"+g+">"}}return norm(s)}
+ L.keyOf=keyOf;L.isUnit=isUnit;
+ function remember(e,r){var w=e.closest(".box.warn,.box.blocked,div.warn,#ask .box");if(!w)return;var a=rec.get(w);if(!a||!w.querySelector(":scope>.enl")){a=[];rec.set(w,a);
+   var b=document.createElement("button");b.type="button";b.className="enl";b.textContent="EN";b.setAttribute("translate","no");b.setAttribute("aria-label","Show English");
+   b.onclick=function(ev){ev.stopPropagation();ev.preventDefault();var en=b.textContent==="EN";a.forEach(function(q){q(en)});b.textContent=en?L.code.toUpperCase():"EN";if(ob)ob.takeRecords()};
+   w.insertBefore(b,w.matches("#ask .box")?w.firstChild:w.querySelector(":scope>button"))}a.push(r)}
+ function unit(e){
+  var k=keyOf(e),v=one(k);if(v===null)return false;
+  var old=[].slice.call(e.childNodes),used={},now=[],re=/<(b|code|a)>([\s\S]*?)<\/\1>|<br>/g,m,p=0,n=0;
+  function text(s){if(s){s=s.replace(/&amp;/g,"&");now.push(document.createTextNode(s));outs.add(s)}}
+  while(m=re.exec(v)){text(v.slice(p,m.index));p=re.lastIndex;var c;if(!m[1])c=document.createElement("br");else{used[m[1]]=(used[m[1]]||0)+1;n=0;c=old.filter(function(q){return q.tagName===m[1].toUpperCase()&&++n===used[m[1]]})[0];c=c?c.cloneNode(false):document.createElement(m[1])}if(m[1]){c.textContent=m[2];outs.add(m[2])}now.push(c)}
+  text(v.slice(p));e.replaceChildren.apply(e,now);
+  remember(e,function(en){e.replaceChildren.apply(e,en?old:now)});return true}
+ function walk(n){
+  if(n.nodeType===3){var a=n.data,b=tr(a);if(b!==a){n.data=b;if(n.parentElement)remember(n.parentElement,function(en){n.data=en?a:b})}return}
+  if(n.nodeType!==1||n.getAttribute("translate")==="no")return;
+  ["aria-label","title","placeholder","alt"].forEach(function(k){var v=n.getAttribute(k);if(v){var x=tr(v);if(x!==v)n.setAttribute(k,x)}});
+  if(skip(n))return;
+  if(isUnit(n)&&unit(n))return;
+  var c=[].slice.call(n.childNodes);for(var i=0;i<c.length;i++)walk(c[i])}
+ function live(n){var e=n.nodeType===1?n:n.parentElement;return e&&e.isConnected&&!e.closest('[translate="no"],pre,textarea,svg,script,style')}
+ L.init=function(page){
+  var j=null;try{var c=localStorage.getItem("t1.lang");if(c&&c!=="en")j=L.parse(localStorage.getItem("t1.langfile"))}catch(e){}
+  if(!j)return;L.code=j.code;L.name=j.name||j.code;dict(j,page);document.documentElement.lang=j.code;
+  /* The browser's own questions */
+  ["confirm","alert","prompt"].forEach(function(k){var f=window[k];if(f)window[k]=function(t,d){return f.call(window,tr(t),d)}});window.T1tr=tr;
+  walk(document.body);
+  ob=new MutationObserver(function(q){q.forEach(function(r){
+    if(r.type==="attributes"){if(live(r.target)){var v=r.target.getAttribute(r.attributeName),x=v&&tr(v);if(x!==v)r.target.setAttribute(r.attributeName,x)}return}
+    if(r.type==="characterData"){if(live(r.target))walk(r.target);return}
+    if(!r.addedNodes.length||!live(r.target))return;
+    if(isUnit(r.target)){walk(r.target);return}
+    for(var i=0;i<r.addedNodes.length;i++)if(r.addedNodes[i].isConnected)walk(r.addedNodes[i])});ob.takeRecords()});
+  ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]})};
+ return L})();
+/*COMMON-END*/
+var PAGE_VERSION="0.8.0 (languages, terms of use)";
+
+/* Command reference table. Every firmware command lives here. If testing shows a command is wrong, change it here only.
+   tested:false means not yet confirmed on the machine. {x} {y} {f} {s} {d} are filled in when the command is sent. */
+var CMD={
+ status:{c:"?",tested:true,stock:true},
+ settings:{c:"$$",tested:true,stock:true},
+ info:{c:"$I",tested:true},
+ home:{c:"$H",tested:true,stock:true},
+ jog:{c:"$J=G91G21X{x}Y{y}F{f}",tested:true,stock:true},   /* move by a distance */
+ goto:{c:"$J=G90G21X{x}Y{y}F{f}",tested:true,stock:true}, /* move to a position */
+ jogCancel:{c:"\x85",tested:false},                         /* realtime jog cancel, not in the stock page */
+ laserOff:{c:"M5",tested:true,stock:true},
+ pause:{c:["!"],tested:true,stock:true},                    /* feed hold, as the stock page */
+ resume:{c:["~"],tested:true,stock:true},                   /* resume, as the stock page */
+ stop:{c:["\x18","M5","M5"],tested:true,stock:true},            /* reset, as the stock page, then laser off */
+ offsetClear:{c:"G92.1",tested:false},                    /* removes the temporary zero used to keep the head in place */
+ tiltOn:{c:"$42=1",tested:true},
+ tiltOff:{c:"$42=0",tested:true}
+};
+/* Laser-on commands are not in this table on purpose: on the test machine they dropped the Wi-Fi. */
+var ALARMS={1:"hard limit",2:"soft limit",3:"reset while moving",4:"probe fail",5:"probe fail",6:"homing failed",7:"homing failed",8:"homing failed",9:"homing switch not found"};
+
+/* Settings storage. Keys starting with "man" (manual mode) live in memory only and reset on reload.
+   All other keys live in the browser and can be saved to a file on the SD card. */
+var Store={
+ d:{areaX:55,areaY:55,stepX:1,stepY:1,jogSpeed:300,jogMin:10,jogMax:1000,relX:0,relY:0,
+    posPct:1,lightSec:4,limitPct:30,limitSec:10,alignFeed:1000,alignRepeats:3,manPct:1,manSec:10,pf:100,ps:100,laserOk2:0},
+ mem:{},
+ isMem:function(k){return k.indexOf("man")===0||k==="pf"||k==="ps"},
+ has:function(k){if(this.isMem(k))return k in this.mem;try{return localStorage.getItem("t1."+k)!==null}catch(e){return false}},
+ get:function(k){
+  if(this.isMem(k))return k in this.mem?this.mem[k]:this.d[k];
+  try{var v=localStorage.getItem("t1."+k);if(v!==null&&!isNaN(parseFloat(v)))return parseFloat(v)}catch(e){}return this.d[k]},
+ set:function(k,v){if(this.isMem(k)){this.mem[k]=v;return}try{localStorage.setItem("t1."+k,String(v))}catch(e){}},
+ del:function(k){if(this.isMem(k)){delete this.mem[k];return}try{localStorage.removeItem("t1."+k)}catch(e){}}
+};
+var KEYS=["areaX","areaY","stepX","stepY","jogSpeed","jogMin","jogMax","posPct","lightSec","limitPct","limitSec","alignFeed","alignRepeats"];
+var LABELS={areaX:"area width",areaY:"area depth",stepX:"step X",stepY:"step Y",jogSpeed:"jog speed",jogMin:"lowest jog speed",jogMax:"highest jog speed",posPct:"positioning light power",lightSec:"light time",limitPct:"time-limit level",limitSec:"time limit",alignFeed:"align speed",alignRepeats:"align passes"};
+
+/* Safety rules. Position is measured from home (front-left corner). Returns a message when a move is not allowed. */
+var Safety={
+ checkPoint:function(x,y){
+  var ax=Store.get("areaX"),ay=Store.get("areaY"),e=0.001;
+  if(x<-e)return"Move would exceed the left edge by "+(-x).toFixed(1)+" mm.";
+  if(y<-e)return"Move would exceed the front edge by "+(-y).toFixed(1)+" mm.";
+  if(x>ax+e)return"Move would exceed the right edge by "+(x-ax).toFixed(1)+" mm.";
+  if(y>ay+e)return"Move would exceed the back edge by "+(y-ay).toFixed(1)+" mm.";
+  return""}
+};
+
+/* State */
+var S={state:"Connecting",pos:null,fs:null,alarm:"",homed:false,homing:false,tilt:null,fw:"",ws:null,tab:"control",smax:1000,
+ log:[],cpaused:false,cfroze:0,cstatus:false,hist:[],hi:0,cdirty:false,
+ tiltChk:true,tiltHit:0,accel:200,tiltBusy:false,tiltAt:0,sd:"idle",sdmsg:"",saved:null,sdbusy:false,sdTried:false,shown:"",upl:false,engraveFile:"",sdAct:false,sdPct:0,sdName:"",rapid:1000,lastLog:"",moveOk:false,stopOk:false,stopAt:0,leftover:false,homeT:0,homeSeen:false,tgt:null,stops:0,sdUsed:false};
+
+/* Console log: the last 500 lines, kept even while the console screen is closed. */
+function printable(x){return x.replace(/[\x00-\x1f\x7f-\x9f]/g,function(ch){return"<0x"+ch.charCodeAt(0).toString(16)+">"})}
+function logLine(dir,t){
+ var d=new Date();S.log.push(two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())+" "+dir+" "+t);
+ if(S.log.length>500){S.log.shift();if(S.cfroze>0)S.cfroze--}
+ if((S.tab==="console"||S.tab==="settings")&&!S.cdirty){S.cdirty=true;requestAnimationFrame(logRender)}
+}
+
+/* Sending: all commands go through /command?plain=, replies arrive on the websocket. */
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* Network queue: one request at a time, in order, like the stock page. A status request is never queued twice. */
+function enc(s){return encodeURIComponent(s)}
+var Net={q:[],busy:false,ac:null,
+ get:function(url,id,ms){
+  return Net.run(function(sig){return fetch(url,{signal:sig})},id,ms||8000,url)},
+ run:function(fn,id,ms,name,o){
+  if(id!==undefined&&(Net.q.some(function(x){return x.id===id}))){return Promise.resolve({ok:false,text:"",skip:true})}
+  if(Net.q.length>20)return Promise.resolve({ok:false,text:"queue full"});
+  return new Promise(function(res){Net.q.push({fn:fn,id:id,ms:ms,name:name,res:res,bin:o&&o.bin,hold:o&&o.hold});Net.pump()})},
+ pump:function(){
+  if(Net.busy||!Net.q.length)return;
+  var j=Net.q.shift(),ac=new AbortController(),tm=setTimeout(function(){ac.abort()},j.ms),t0=Date.now();
+  Net.busy=true;Net.ac=ac;Net.hold=j.hold;
+  if(j.name==="/command?plain=%24H"){S.homing=true;S.homed=false;S.homeSeen=false;S.homeT=t0;S.tgt=null;draw()}
+  if(j.name.indexOf("/command")!==0)logLine("#",(/^\/(files|\?| )/.test(j.name)?"flash: ":"SD card: ")+decodeURIComponent(j.name));
+  j.fn(ac.signal).then(function(r){if(j.bin)return r.arrayBuffer().then(function(b){return{ok:r.ok,text:"",buf:b}});return r.text().then(function(t){return{ok:r.ok,text:t}})})
+   .catch(function(){if(j.id===undefined)logLine("#","no answer after "+((Date.now()-t0)/1000).toFixed(1)+" s: "+decodeURIComponent(j.name));return{ok:false,text:""}})
+   .then(function(o){clearTimeout(tm);Net.busy=false;j.res(o);Net.pump()})},
+ /* Drop everything that is waiting and abort the request in progress. */
+ clear:function(){var q=Net.q;Net.q=[];q.forEach(function(j){j.res({ok:false,text:"",skip:true})});if(Net.busy&&Net.ac&&!Net.hold)Net.ac.abort()}
+};
+/* Realtime characters skip the queue so Stop never waits behind other requests. */
+function isRt(c){return c.length===1&&c!=="?"&&("!~".indexOf(c)>=0||c.charCodeAt(0)===24||c.charCodeAt(0)>=0x80)}
+function raw(c){
+ var u="/command?plain="+enc(c);
+ if(isRt(c))return fetch(u).catch(function(){});
+ return Net.get(u,c==="?"?"st":undefined)}
+function fillStr(x,v){return x.replace(/\{(\w)\}/g,function(m,k){return v&&v[k]!==undefined?v[k]:m})}
+function fill(name,v){return fillStr(CMD[name].c,v)}
+function send(name,v){
+ var c=CMD[name].c;if(!Array.isArray(c))c=[c];
+ return c.reduce(function(p,x){
+  x=fillStr(x,v);
+  logLine(">",printable(x));
+  return p.then(function(){return raw(x)}).then(function(){return new Promise(function(r){setTimeout(r,60)})})},Promise.resolve())
+}
+function qsa(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function el(i){return document.getElementById(i)}
+function num(v){return String(+v.toFixed(3))}
+
+/* ---- Running files from the SD card ----
+   Laser actions are small G-code files written to the SD card and run by the machine itself (the way the Hanboost app does it),
+   so the laser-off line at the end of the file is executed by the machine even if the page or the Wi-Fi drops. */
+var RUNFILE="t1-run.nc";
+function sval(p){return Math.round(p*S.smax/100)}
+function fmtDur(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(r<10?"0":"")+r}
+function two(n){return(n<10?"0":"")+n}
+function stamp(d){return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())}
+var LS={get:function(k,d){try{var v=localStorage.getItem("t1."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("t1."+k,JSON.stringify(v))}catch(e){}}};
+
+var Exec={min:0,busy:false,writing:false,kind:"",laser:false,keep:false,sawAct:false,idle:0,t0:0,expect:0,res:null,userStop:false,file:"",adopted:false};
+Exec.refuse=function(){
+ if(Exec.busy||Exec.writing)return"A file is already running.";
+ if(Hold.busy)return"Checking the head position. Try again in a few seconds.";
+ if(S.tiltBusy)return"Setting the tilt protection. Try again in a few seconds.";
+ if(!S.ws||S.ws.readyState!==1)return"Not connected to the machine.";
+ if(S.state==="Alarm")return"The machine is in alarm. Home it first.";
+ if(S.state==="Connected")return"Status is not known yet. Check that status requests are on in Settings, Connection.";
+ if(S.state!=="Idle")return"The machine is busy ("+S.state+").";
+ return""};
+Exec.active=function(){return S.state==="Run"||S.state==="Hold"||S.state==="Jog"||S.sdAct};
+Exec.go=function(path,kind,o){
+ o=o||{};
+ return new Promise(function(res){
+  var m=(o.laser&&!o.ok&&kind!=="lighttest"?laserGate():"")||(kind==="manual"&&!Man.open?"manual laser is locked":"")||Exec.refuse();if(m){res({ok:false,reason:m});return}
+  Exec.busy=true;Exec.kind=kind;Exec.laser=!!o.laser;Exec.keep=!!o.keep;Exec.sawAct=false;Exec.idle=0;Exec.t0=Date.now();
+  Exec.expect=o.expect||0;Exec.min=o.min||0;Exec.res=res;Exec.userStop=false;Exec.file=path;Exec.adopted=false;
+  logLine("#","run "+path+" ("+kind+")");raw("[ESP220]"+path);draw()})};
+Exec.runText=function(text,kind,o){
+ var m=Exec.refuse();if(m)return Promise.resolve({ok:false,reason:m});
+ var stops=S.stops;Exec.writing=true;draw();logLine("#","writing "+RUNFILE+" to the SD card");
+ return SD.write(RUNFILE,text).then(function(){Exec.writing=false;if(S.stops!==stops){SD.del("/",RUNFILE,false);draw();return{ok:false,reason:"stopped"}}return Exec.go("/"+RUNFILE,kind,o)},
+  function(){Exec.writing=false;return{ok:false,reason:"could not write the file to the SD card"}})};
+Exec.fin=function(ok,reason){
+ if(!Exec.busy)return;
+ if(!ok&&Exec.userStop)reason="stopped";
+ var r=Exec.res,res={ok:ok,reason:reason||"",kind:Exec.kind,file:Exec.file,t0:Exec.t0,t1:Date.now(),adopted:Exec.adopted};
+ var keep=Exec.keep,kind=Exec.kind;
+ Exec.busy=false;Exec.res=null;
+ logLine("#","file run ended: "+(ok?"done":reason));
+ if(kind!=="job"&&!keep){if(S.ws&&S.ws.readyState===1&&S.state!=="Disconnected")SD.del("/",RUNFILE,false);else S.leftover=true}
+ draw();if(r)r(res);else if(res.kind==="job")eJobDone(res)};
+Exec.tick=function(){
+ var st=S.state;
+ if(!Exec.busy){
+  if(S.sdAct&&st!=="Alarm"&&st!=="Disconnected"&&!Exec.writing){
+   var nm=S.sdName||"";
+   Exec.busy=true;Exec.kind=nm.slice(-RUNFILE.length)===RUNFILE?"other":"job";Exec.laser=true;Exec.keep=false;Exec.sawAct=true;Exec.idle=0;
+   Exec.t0=Date.now();Exec.expect=0;Exec.min=0;Exec.res=null;Exec.userStop=false;Exec.file=nm;Exec.adopted=true;
+   if(Exec.kind==="job"){E.sel=nm[0]==="/"?nm:"/"+nm;E.stage="running";if(!E.G)E.gErr="Preview is not loaded while a job is running."}
+   draw()}
+  return}
+ if(st==="Disconnected")return Exec.fin(false,runTilted()?"the machine was tilted":"connection lost, the machine keeps running the file by itself");
+ if(st==="Alarm")return Exec.fin(false,runTilted()?"the machine was tilted":"alarm"+(S.alarm?": "+S.alarm:""));
+ var age=(Date.now()-Exec.t0)/1000;
+ if(Exec.active()){Exec.sawAct=true;Exec.idle=0;return}
+ if(Exec.sawAct){Exec.idle++;if(Exec.idle>=2&&(age>=Exec.min||Exec.userStop))Exec.fin(!Exec.userStop,Exec.userStop?"stopped":"")}
+ else if(Exec.expect&&age>Exec.expect+4)Exec.fin(true,"")
+ else if(age>12)Exec.fin(false,"the machine did not start the file")
+};
+/* Emergency stop: the reset goes out at once, waiting requests are dropped, and M5 is sent twice outside the queue.
+   The position is not trusted after a reset, so the machine must be homed again. */
+function justStopped(){return Date.now()-S.stopAt<45000}
+function justTilted(){return S.tiltHit>S.stopAt&&Date.now()-S.tiltHit<45000}
+/* Only a tilt during this run counts, not an earlier one. */
+function runTilted(){return S.tiltHit>=Exec.t0}
+function stopAll(){
+ Man.lock("STOP was used.");askEnd(false);
+ Exec.userStop=true;S.stops++;S.stopAt=Date.now();S.tgt=null;S.homing=false;S.homed=false;
+ function now(c){logLine(">",printable(c));fetch("/command?plain="+enc(c)).catch(function(){logLine("#","STOP command got no answer: "+printable(c))})}
+ now("\x18");Net.clear();
+ setTimeout(function(){now("M5")},150);setTimeout(function(){now("M5")},1000);
+ setTimeout(function(){if(Exec.busy&&Exec.userStop)Exec.fin(false,"stopped")},2500)}
+
+function laserGate(){return Store.get("laserOk2")===1?"":"The laser is locked. Run the three tests in Settings first: move, STOP, light."}
+/* Keeps the head in place. The firmware sends the head back to zero when a file ends, so the file first makes
+   the current position the temporary zero (G92 X0 Y0). Afterwards G92.1 restores the real position, and the page compares it. */
+var Hold={on:false,busy:false,from:null,
+ begin:function(){Hold.from=S.pos?S.pos.slice(0,2):null;Hold.on=true},
+ end:async function(){
+  if(!Hold.on)return"";
+  Hold.busy=true;var msg="",t0=Date.now();
+  try{
+   await sleep(700);
+   while(S.state!=="Idle"&&S.state!=="Disconnected"&&S.state!=="Alarm"&&pollSec()&&Date.now()-t0<25000)await sleep(300);
+   if(S.state!=="Disconnected"){await raw(CMD.offsetClear.c);await sleep(700)}
+   Hold.on=false;
+   if(S.state!=="Disconnected"&&S.state!=="Alarm"&&pollSec()&&Hold.from){
+    S.pos=null;t0=Date.now();while(!S.pos&&Date.now()-t0<6000)await sleep(200);
+    if(S.pos){var d=Math.hypot(S.pos[0]-Hold.from[0],S.pos[1]-Hold.from[1]);Hold.moved=d;if(d>0.3)msg=" The head moved "+d.toFixed(1)+" mm away from its place."}
+    else msg=" The position could not be read."}
+  }catch(e){}
+  Hold.on=false;Hold.busy=false;draw();return msg}};
+function limitSecFor(p,sec){return p>Store.get("limitPct")?Math.min(sec,Store.get("limitSec")):sec}
+/* The firmware's tilt sensor stops the laser only while the machine reports a movement. During a wait (G4) it does nothing, on or off.
+   So the head trembles by 0.05 mm (4 motor steps) instead of waiting, and ends exactly where it began. No G4 while the laser fires. */
+function tremble(x,sec,d){
+ d=d||0.05;var F=40,n=Math.max(2,Math.floor(sec/(Math.abs(d)/F*60+F/60/S.accel)/2)*2),L=["G1 X"+num(x+d)+" F"+F];
+ for(var i=1;i<n;i++)L.push("G1 X"+num(i%2?x:x+d));return L}
+/* Always toward the middle, so it never leaves the working area. */
+function inward(){return S.pos&&S.pos[0]>Store.get("areaX")/2?-0.05:0.05}
+function lightText(p,sec,tag,keepZero){return["; "+(tag||"positioning light"),"M5","G21","G90","G94"].concat(keepZero?[]:["G92 X0 Y0"],p?["M3 S"+sval(p)]:[],tremble(0,sec,inward()),["M5"]).join("\n")+"\n"}
+function lmsg(t){var e=el("lmsg");if(e){e.textContent=t||"";e.className=t?"box warn":""}}
+async function lightOn(){
+ var g=laserGate();if(g)return lmsg(g);
+ var m=Exec.refuse();if(m)return lmsg(m);
+ var p=Math.min(5,Store.get("posPct")),sec=Store.get("lightSec");
+ lmsg("Starting the light for "+sec+" s...");Hold.begin();
+ var r=await Exec.runText(lightText(p,sec),"light",{laser:true,expect:sec+2,min:sec}),t=r.ok?"Light finished. It turned off by itself.":"Light stopped: "+r.reason+".";
+ lmsg(t);var x=await Hold.end();lmsg(t+x)}
+
+/* Tests in Settings: a move without the laser, then the app's own light test. */
+function tmsg(t){var e=el("tmsg");if(e){e.textContent=t||"";e.className=t?"box warn":""}}
+function testUi(){var a=el("tmove"),s=el("tstop"),b=el("tlight"),t=el("tstate");if(!a)return;
+ var busy=Exec.busy||Exec.writing,ok=Store.get("laserOk2")===1;
+ a.disabled=busy;s.disabled=busy||!(S.moveOk||ok);b.disabled=busy||!(S.stopOk||ok);
+ if(t)t.textContent=ok?"The laser is unlocked.":"The laser is locked. Move test "+(S.moveOk?"passed":"not done")+", STOP test "+(S.stopOk?"passed":"not done")+", light test not done."}
+/* The head moves slowly without the laser and you press STOP. */
+async function stopTest(){
+ var x=Math.min(50,Store.get("areaX")-2);
+ if(!S.moveOk&&Store.get("laserOk2")!==1)return tmsg("Run the move test first.");
+ if(!S.homed)return tmsg("Press Home first, then run the STOP test.");
+ if(!await askSafe({title:"STOP test, no laser",html:"<p>The head moves slowly to the right for about "+Math.round(x/100*60)+" seconds. Press the red STOP at the top while it moves.</p>"+mu("The connection then drops for about 20 seconds, which is normal."),yes:"Start test",calm:true,legal:true}))return;
+ if(!S.homed)return tmsg("Press Home first, then run the STOP test.");
+ tmsg("Press STOP now, while the head is moving.");
+ Exec.runText("; stop test, no laser\nM5\nG21\nG90\nG94\nG1 X"+num(x)+" F100\nM5\n","stoptest",{expect:Math.ceil(x/100*60)+3}).then(async function(r){
+  if(r.reason!=="stopped")tmsg(r.ok?"The move ended without STOP. Press Home and run the test again.":"STOP test failed: "+r.reason);
+  else if(await askSafe({title:"STOP test",html:"<p>Did the head stop within about a second?</p>",yes:"Yes, it stopped",no:"No",calm:true,keep:true})){S.stopOk=true;LS.set("tStop",true);tmsg("STOP test passed. Wait until the page is connected again, press Home, then run the light test.")}
+  else{S.stopOk=false;LS.set("tStop",false);Store.set("laserOk2",0);tmsg("STOP did not work. The laser stays locked. Do not run the light test.")}
+  testUi()})}
+/* Tilt test: the same small movement as the light, but with the laser off. The machine must stop when it is tilted. */
+var TT={msg:""};
+function tiltUi(){
+ var a=el("ttilt"),s=el("tilst"),m=el("tiltmsg");if(!a)return;var d=LS.get("tTilt","");
+ a.disabled=Exec.busy||Exec.writing||Hold.busy;
+ s.textContent=(S.tilt===1?"Protection is on. ":S.tilt===0?"Protection is off. ":"")+(d?"Last passed: "+d+".":"Not tested yet.");
+ m.textContent=TT.msg;m.className=TT.msg?"box warn":""}
+async function tiltTest(){
+ function say(t){TT.msg=t;tiltUi()}
+ if(!tiltSafe())return say("Switch tilt protection on first.");
+ var m=Exec.refuse()||(!pollSec()?"Status requests must be on.":"");if(m)return say(m);
+ if(!await askSafe({title:"Tilt test",html:'<p>The laser stays <b>off</b>. The head trembles very slightly for 30 seconds.</p><p>During that time, tilt the machine clearly to one side, more than 15 degrees, and hold it. Lifting it straight up does not count.</p>'+mu("It must stop. The connection then drops for about 20 seconds, which is normal."),yes:"Start test",calm:true}))return;
+ m=Exec.refuse();if(m)return say(m);
+ say("Tilt the machine now.");Hold.begin();
+ var r=await Exec.runText(lightText(0,30,"tilt test, no laser"),"tilttest",{expect:32,min:30}),ok=r.reason==="the machine was tilted";
+ Hold.end();
+ if(r.reason==="stopped")return say("Stopped with STOP. The tilt sensor was not tested.");
+ if(!ok&&/^(connection lost|alarm)/.test(r.reason))ok=await askSafe({title:"Tilt test",html:"<p>The machine stopped or the connection dropped. Did it happen just when you tilted the machine?</p>",yes:"Yes",no:"No",calm:true});
+ if(ok){LS.set("tTilt",stamp(new Date()).slice(0,16));return say("Tilt test passed. Set the machine down, wait until the page is connected and press Home.")}
+ LS.set("tTilt","");
+ say(r.ok?"The sensor did not react. Do not rely on tilt protection.":"Tilt test failed: "+r.reason+". Do not rely on tilt protection.")}
+function moveTest(){
+ var m=Safety.checkPoint(25,25);if(m)return tmsg(m);
+ if(!S.homed&&!confirm("The machine is not homed, so positions may be wrong. Run the move test anyway?"))return;
+ tmsg("Running the move test...");
+ Exec.runText("; move test, no laser\nM5\nG21\nG90\nG94\nG1 X25 Y25 F300\nG1 X0 Y0 F300\nM5\n","movetest",{expect:Math.ceil(2*Math.hypot(25,25)/300*60)+3}).then(function(r){
+  if(r.ok){S.moveOk=true;LS.set("tMove",true);tmsg("Move test finished. If the head moved 25 mm diagonally and back and the connection stayed up, the test passed. Run the STOP test next.")}
+  else tmsg("Move test failed: "+r.reason);testUi()})}
+async function lightTest(){
+ if(!S.stopOk&&Store.get("laserOk2")!==1)return tmsg("Run the move test and the STOP test first.");
+ if(!await askSafe({title:"WARNING: Light test",html:"<ul><li>The laser turns on at 1% for 4 seconds, then off by itself.</li><li>Wear laser goggles and point the laser at a safe surface.</li><li>Keep your hand near the power switch.</li></ul>",yes:"Start light test",legal:true}))return;
+ tmsg("Light test running...");
+ Hold.begin();Exec.runText(lightText(1,4,"positioning light test"),"lighttest",{laser:true,expect:6,min:4}).then(async function(r){Hold.end();
+  if(!r.ok){tmsg("Light test failed: "+r.reason);testUi();return}
+  if(await askSafe({title:"Light test finished",html:"<p>Did the laser turn on for about 4 seconds, turn off by itself, and did the connection stay up?</p>",yes:"Yes",no:"No",calm:true})){Store.set("laserOk2",1);tmsg("The laser is unlocked.")}
+  else tmsg("The laser stays locked.");
+  testUi()})}
+
+/* ---- Safety questions inside the page ----
+   o: title, html, check (text of a checkbox that must be ticked), word (must be typed), yes, no (false = no such button), calm,
+   legal (adds the responsibility line), keep (stays open when the connection drops). Resolves to true or false.
+   STOP, a lost connection and Cancel answer false. */
+var askRes=null,askKeep=false;
+var LEGAL='<div class="legal"><p style="margin:0">By continuing, I take full responsibility for this action and for any injury or damage it causes.</p><button type="button" class="lk" data-terms>Full terms</button><div hidden>'+'</div></div>';
+/* The terms open in place: going to Help would reload the page and lock the manual laser. */
+function legalBind(root){Array.prototype.forEach.call(root.querySelectorAll("[data-terms]"),function(b){b.onclick=function(){var d=b.nextElementSibling;if(!d.firstChild)d.innerHTML=termsHtml();d.hidden=!d.hidden}})}
+function askEnd(v){if(!askRes)return;var f=askRes;askRes=null;el("ask").hidden=true;el("ask").innerHTML="";el("screen").inert=false;el("nav").inert=false;f(v)}
+function askSafe(o){
+ askEnd(false);
+ return new Promise(function(res){
+  askRes=res;askKeep=!!o.keep;var word=o.word?Lang.tr(o.word):"";var a=el("ask");
+  a.innerHTML='<section class="box'+(o.calm?" calm":"")+'" role="dialog" aria-modal="true" aria-labelledby="askt"><h2 id="askt" tabindex="-1">'+o.title+'</h2>'+o.html+
+   (o.check?'<label class="chk"><input id="askc" type="checkbox"><span>'+o.check+'</span></label>':"")+
+   (o.word?'<div><label for="askw">Type &quot;'+esc(word)+'&quot; to continue</label><input id="askw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>':"")+
+   (o.legal?LEGAL:"")+row(o.no===false?"":btn("askn",o.no||"Cancel"),btn("asky",o.yes,o.calm?"act":"danger"))+'</section>';
+  a.hidden=false;a.scrollTop=0;el("screen").inert=true;el("nav").inert=true;el("askt").focus();
+  function good(){return(!o.check||el("askc").checked)&&(!o.word||[o.word,word.toLowerCase()].indexOf(el("askw").value.trim().toLowerCase())>=0)}
+  function ui(){el("asky").disabled=!good()}
+  if(o.check)el("askc").onchange=ui;
+  if(o.word){el("askw").oninput=ui;el("askw").onkeydown=function(e){if(e.key==="Enter")this.blur()}}
+  legalBind(a);if(o.no!==false)el("askn").onclick=function(){askEnd(false)};el("asky").onclick=function(){if(good())askEnd(true)};ui()})}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")askEnd(false)});
+
+/* Terms of use: asked once in each browser, and again when their text changes. Until then nothing else can be used, except STOP. */
+function termsOk(){var t=LS.get("terms",null);return!!(t&&t.v===TERMS.v)}
+async function termsGate(){
+ while(!termsOk()){
+  Lng.want=true;
+  var q=askSafe({title:"Terms of use",html:'<div class="fbtn" id="tlang" translate="no"></div>'+termsHtml(),check:"I have read the terms, I agree, and I am responsible for how I use this machine.",yes:"Agree and continue",no:false,calm:true,keep:true});lngUi();
+  if(await q)LS.set("terms",{v:TERMS.v,date:stamp(new Date())});
+  else await sleep(50)}
+ Lng.want=false}
+
+/* Language files in the controller storage: lang-xx.json or lang-xx.json.gz */
+var LFILE=/^lang-([a-z]{2,3}(?:-[A-Za-z]{2,4})?)\.json(\.gz)?$/,Lng={want:false,list:null,busy:false,msg:""};
+function lngName(c){try{var n=new Intl.DisplayNames([c],{type:"language"}).of(c);return n[0].toUpperCase()+n.slice(1)}catch(e){return c}}
+function lngUi(){
+ var s=el("lsel"),c=[["en","English"]];(Lng.list||(Lang.code==="en"?[]:[Lang.code])).forEach(function(x){c.push([x,lngName(x)])});
+ if(s){s.innerHTML=c.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===Lang.code?" selected":"")+'>'+esc(x[1])+'</option>'}).join("");s.disabled=Lng.busy;
+  var i=Lang.info,m=el("lmsg2");el("linf").textContent=i?"Translated "+i.count+" of "+i.total+" texts."+(i.warn?" "+i.warn+" warnings are only in English.":" All warnings are translated.")+(i.translator?" Translation: "+i.translator+", version "+i.version+".":""):Lng.list&&!Lng.list.length?"No language file is stored yet. Add one below.":"";
+  m.textContent=Lng.msg;m.className=Lng.msg?"box warn":""}
+ var t=el("tlang");if(t&&c.length>1&&!t.firstChild){t.innerHTML=c.map(function(x){return'<button type="button" data-l="'+x[0]+'"'+(x[0]===Lang.code?' class="on"':"")+'>'+esc(x[1])+'</button>'}).join("");
+  qsa("#tlang button").forEach(function(b){b.onclick=function(){lngUse(b.dataset.l)}})}}
+async function lngList(){
+ if(Lng.busy)return;Lng.busy=true;lngUi();
+ try{await Flash.load();var o={};Flash.list.forEach(function(f){var m=LFILE.exec(f.name);if(m)o[m[1]]=1});Lng.list=Object.keys(o).sort()}catch(e){}
+ Lng.busy=false;lngUi()}
+/* The file is read once and kept in the browser. After that no page asks the controller for it. */
+async function lngAdd(f){
+ function say(t){Lng.msg=t;lngUi()}
+ try{var j=Lang.parse(await unzip(await f.arrayBuffer())),n="lang-"+j.code+".json.gz",m=Exec.refuse();if(m)return say("The file was not added. "+m);
+  if(!await askSafe({title:"Add this language?",html:"<p><b translate=no>"+esc(j.name||lngName(j.code))+"</b></p><p>Translations made by others can contain mistakes, also in warnings. EN next to a warning shows the English original.</p>",yes:"Add",calm:true}))return;
+  say("Saving...");await Flash.put(n,await zip(JSON.stringify(j)));Lng.list=null;Lng.msg="";await lngUse(j.code)
+ }catch(e){say("The file was not added: "+(e&&e.message||"error")+".")}}
+async function lngUse(c){
+ if(c===Lang.code&&c==="en")return;
+ function bad(t){Lng.msg=t;Lng.busy=false;lngUi()}
+ var m=Exec.refuse();if(m&&S.state!=="Alarm")return bad("The language was not changed. "+m);
+ Lng.msg="";
+ if(c==="en")Lang.english();
+ else{Lng.busy=true;lngUi();
+  try{var r=await Net.run(function(s){return fetch("/lang-"+c+".json",{signal:s,cache:"no-store"})},undefined,30000,"/lang-"+c+".json",{bin:true});if(!r.ok||!r.buf)throw new Error("the language file could not be read");
+   Lang.install(await unzip(r.buf))}catch(e){return bad("The language was not changed: "+(e&&e.message||"error")+".")}}
+ S.left=true;hangUp();location.reload()}
+function note(t){var n=el("note");n.hidden=!t;n.firstElementChild.textContent=t||""}
+
+/* ---- Tilt protection ($42) ----
+   The controller keeps "off" even after power-off. The page therefore switches it on again after every new connection, once the
+   machine is idle. Not read yet counts as off. */
+function tiltSafe(){return S.tilt===1}
+function tiltWarn(){return S.tilt===0?"Tilt protection is OFF.":"The tilt protection setting has not been read, so it is treated as OFF."}
+async function tiltSet(on){
+ if(S.tiltBusy)return false;S.tiltBusy=true;var t0=Date.now();S.tilt=null;
+ try{await send(on?"tiltOn":"tiltOff");S.tilt=null;await send("settings");while(S.tilt===null&&Date.now()-t0<6000&&S.ws&&S.ws.readyState===1)await sleep(100)}catch(e){}
+ S.tiltBusy=false;S.tiltAt=Date.now();draw();if(S.tab==="settings")show("settings");
+ return S.tilt===(on?1:0)}
+/* Called with every status reading. */
+function tiltWatch(){
+ if(S.tiltBusy||S.homing||Exec.busy||Exec.writing||Hold.on||Hold.busy||S.sdAct||!/^(Idle|Alarm)$/.test(S.state))return;
+ if(S.tilt===null){if(Date.now()-S.tiltAt>5000){S.tiltAt=Date.now();send("settings")}return}
+ if(!S.tiltChk)return;S.tiltChk=false;
+ if(S.tilt===0)tiltSet(true).then(function(ok){note(ok?"Tilt protection was off. The page has switched it on again.":"Tilt protection is off and could not be switched on. Try again in Settings.")})}
+/* One warning with a checkbox before a job while the protection is off. */
+function tiltAsk(what){
+ if(tiltSafe())return Promise.resolve(true);
+ return askSafe({title:"WARNING: Tilt protection is off",legal:true,html:(S.tilt===0?'':'<p><b>'+tiltWarn()+'</b></p>')+'<p>The laser keeps firing if the machine is tilted or falls over. The beam can then hit eyes, skin or start a fire.</p>'+mu("You can switch it on in Settings, Machine."),
+  check:"The machine stands firmly and nobody will move it. I stay next to it.",yes:what||"Continue"})}
+
+/* Manual high-power mode: a short block file is run again for as long as you keep pressing Acknowledge.
+   Locked at every page start. It opens only after a safety question and a light test, and locks again after STOP, a restart,
+   a lost connection, a change of the tilt protection to off, or 10 minutes without use. Nothing of this is stored. */
+var MANIDLE=600;
+var Man={on:false,acked:false,len:0,pct:0,msg:"",tm:null,open:false,tiltOk:false,testing:false,used:0,n:0,why:"It is locked after every start."};
+function manShow(){if(S.tab==="manual")show("manual")}
+function manUi(){
+ var b=el("mack");if(!b||!Man.on)return;
+ var left=Math.max(0,Math.ceil(Man.len-(Date.now()-Exec.t0)/1000));if(!Exec.busy)left=Man.len;
+ el("mcount").textContent=left+" s";el("mbar").value=left/Man.len*100;
+ b.textContent=Man.acked?"Acknowledged":"Acknowledge";b.disabled=Man.acked}
+Man.lock=function(why){Man.n++;if(!Man.open)return;Man.open=false;Man.tiltOk=false;Man.why=why;logLine("#","manual laser locked: "+why);if(!Man.on)manShow();manState()};
+/* A controller that was switched off and on may leave a dead connection open, so fresh status readings are required too. */
+Man.live=function(){return!!(pollSec()&&Date.now()-(S.stAt||0)<pollSec()*1000+5000)};
+Man.gate=function(){return laserGate()||(!pollSec()?"Status requests must be on (Settings, Console and connection).":"")||Exec.refuse()||(!Man.live()?"The engraver does not answer. Wait or reload the page.":"")};
+Man.watch=function(){
+ if(!Man.open||Man.on||Exec.busy||Exec.writing)return;
+ if(Date.now()-Man.used>MANIDLE*1000)Man.lock("It was not used for "+MANIDLE/60+" minutes.");
+ else if(!Man.live()&&!Net.busy)Man.lock("The engraver stopped answering.")};
+setInterval(Man.watch,2000);
+function manState(){var e=el("manst");if(e)e.textContent=Man.open?"Unlocked. It locks after "+MANIDLE/60+" minutes without use.":"Locked. Opening it needs a safety check and a light test."}
+var MANRISK='<ul><li>Full set power for the whole block, even if the head does not move. It can start a fire.</li><li>Wear goggles made for this laser. Everyone in the room needs them.</li><li>Nothing that burns or reflects near the beam. No hands in the beam.</li><li>Stay next to the machine with a hand near the power switch. STOP works only on the engraver Wi-Fi.</li></ul>';
+Man.unlock=async function(){
+ function say(t){Man.msg=t;manShow()}
+ if(Man.testing||Man.open)return;
+ var g=Man.gate();if(g)return say(g);
+ var safe=tiltSafe();
+ if(!await askSafe({title:"DANGER: Manual laser",legal:true,html:(safe?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>')+MANRISK+'<p>Next: a light test. The laser fires at 1% for 4 seconds where the head is now.</p>',
+  check:safe?"I have read the warning. Goggles are on and the area is clear.":"I have read the warning. Goggles are on, the area is clear and I accept working without tilt protection.",word:safe?"":"confirm",yes:"Start light test"}))return;
+ g=Man.gate()||(safe&&!tiltSafe()?"Tilt protection was switched off. Start again.":"");if(g)return say(g);
+ var n=Man.n;Man.testing=true;Hold.begin();say("Light test running: 1% for 4 seconds.");
+ var r=await Exec.runText(lightText(1,4,"manual mode light test"),"mantest",{laser:true,expect:6,min:4}),x=await Hold.end();
+ Man.testing=false;
+ if(!r.ok||n!==Man.n)return say("Light test failed: "+(r.reason||"interrupted")+". Manual mode stays locked."+x);
+ say("");
+ var yes=await askSafe({title:"Light test finished",html:'<p>Did the laser come on for about 4 seconds and go off <b>by itself</b>?</p>'+mu("If the laser is still on, switch the power off now. The answer &quot;No&quot; locks the laser completely until the three tests in Settings pass again."),yes:"Yes, it went off",no:"No",calm:true});
+ if(n!==Man.n)return say("Interrupted. Manual mode stays locked.");
+ if(!yes){laserLock();return say("The laser is locked. Check the machine, then run the three tests in Settings.")}
+ if(safe&&!tiltSafe())return say("Tilt protection was switched off. Manual mode stays locked.");
+ Man.open=true;Man.tiltOk=!safe;Man.used=Date.now();logLine("#","manual laser unlocked"+(safe?"":", tilt protection off"));say(x.trim());manState()};
+function laserLock(){Store.set("laserOk2",0);S.moveOk=S.stopOk=false;LS.set("tMove",false);LS.set("tStop",false);Man.lock("The laser was locked.")}
+Man.start=async function(){
+ function no(){Man.watch();var g=Man.open?Man.gate():"Manual mode is locked.";if(g){Man.msg=g;manShow()}return g}
+ if(no())return;
+ var p=Store.get("manPct"),len=limitSecFor(p,Store.get("manSec"));
+ if(!await askSafe({title:"DANGER: Start the manual laser?",html:(tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+"</b></div>")+"<p>The laser fires at <b>"+p+"%</b> power in blocks of "+len+" s. It stops after a block unless you press Acknowledge during it.</p><p>Goggles on, area clear, hand near the power switch?</p>",yes:"Start laser",legal:true}))return;
+ if(no())return;
+ Man.used=Date.now();Man.on=true;Man.acked=false;Man.len=len;Man.pct=p;Man.msg="";clearInterval(Man.tm);Man.tm=setInterval(manUi,250);Hold.begin();manShow();
+ Exec.runText(lightText(p,len,"manual block"),"manual",{laser:true,keep:true,expect:len+2,min:len}).then(Man.after)};
+Man.after=function(r){
+ if(Man.on&&r.ok&&Man.acked){Man.acked=false;Exec.go("/"+RUNFILE,"manual",{laser:true,keep:true,expect:Man.len+2,min:Man.len}).then(Man.after);manUi();return}
+ Man.end(r.ok?"Time ran out. Laser is off.":r.reason==="stopped"?"Stopped. Laser is off.":"Stopped: "+r.reason+".")};
+Man.end=async function(msg){Man.on=false;Man.used=Date.now();clearInterval(Man.tm);Man.msg=msg;
+ if(S.state!=="Disconnected")SD.del("/",RUNFILE,false);else S.leftover=true;
+ var e=Hold.end();manShow();draw();Man.msg=msg+await e;manShow()};
+Man.test=async function(){
+ function say(t){Man.msg=t;manShow()}
+ var m=Exec.refuse();if(m)return say(m);
+ if(!pollSec()||!S.pos)return say("The position is not known. Status requests must be on.");
+ if(Math.hypot(S.pos[0],S.pos[1])<5)return say("Move the head at least 5 mm away from home first, then run the test.");
+ Hold.moved=null;Hold.begin();say("Test running, laser off...");
+ var r=await Exec.runText("; position check, no laser\nM5\nG21\nG94\nG92 X0 Y0\nG4 P2\nM5\n","staytest",{expect:4,min:2}),x=await Hold.end();
+ say(!r.ok?"Test failed: "+r.reason+".":Hold.moved===null?"The test could not read the position."+x:x?"Test failed."+x:"Test passed. The head stayed in place.")};
+
+/* ---- Connection ---- */
+function connect(){
+ if(S.left)return;
+ var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},6000);
+ fetch("/command?plain="+encodeURIComponent("[ESP800]"),{signal:ac.signal}).then(function(r){return r.text()}).catch(function(){return null}).then(function(t){
+  clearTimeout(tm);if(t===null)return retry();
+  var url="ws://"+location.host+"/ws";
+  t.split("#").forEach(function(x){var a=x.split(":").map(function(s){return s.trim()});
+   if(a[0]==="webcommunication"&&a[1]!=="Async"&&a[2])url="ws://"+(a[3]||location.hostname)+":"+a[2]});
+  openWs(url)})
+}
+function openWs(url){
+ if(S.left)return;
+ var ws;S.url=url;
+ try{ws=new WebSocket(url,["arduino"])}catch(e){return retry()}
+ S.ws=ws;ws.binaryType="arraybuffer";
+ ws.onopen=function(){if(S.ws!==ws)return;S.state="Connected";S.needClear=true;S.tilt=null;S.tiltChk=true;S.tiltAt=Date.now();logLine("#","connected");
+  if(Q.link&&!Q.read){Q.read=true;setTimeout(function(){if(!sdBusy()&&E.sel===Q.link)eSelect(Q.link)},1500)}linkOpen();send("info");send("settings");draw();
+  if(S.leftover)setTimeout(function(){if(S.leftover&&S.ws===ws&&ws.readyState===1&&!sdBusy()){S.leftover=false;SD.del("/",RUNFILE,false)}},4000);
+  if(LS.get("sdBoot",false)&&!S.sdTried){S.sdTried=true;sdLoad({}).then(sdFirst)}};
+ ws.onmessage=function(m){if(S.ws===ws)lines(typeof m.data==="string"?m.data:new TextDecoder().decode(m.data))};
+ ws.onclose=function(ev){if(S.ws!==ws)return;
+  logLine("#","connection closed, code "+(ev&&ev.code||"unknown")+", last state "+S.state+(S.homing?", homing":""));
+  if(justTilted())logLine("#","the tilt sensor stopped the machine, the engraver restarts its connection");
+  else if(justStopped())logLine("#","the engraver restarts its connection after STOP, this is expected");
+  Man.lock("The connection was lost or the engraver restarted.");if(!askKeep)askEnd(false);S.tilt=null;S.tiltChk=true;
+  S.state="Disconnected";S.pos=null;Hold.on=false;S.tgt=null;S.sdAct=false;S.homing=false;S.homed=false;S.fs=null;Net.clear();Exec.tick();draw();retry()};
+}
+function retry(){if(S.left)return;draw();setTimeout(connect,2000)}
+function pollSec(){return LS.get("pollSec",1)}
+(function poll(){var s=pollSec();if(s&&S.ws&&S.ws.readyState===1)raw(CMD.status.c);if(S.shown)createUi();setTimeout(poll,(s||1)*1000)})();
+
+function lines(t){var f=S.fw,tl=S.tilt;
+ t.split("\n").forEach(function(l){l=l.trim();if(!l)return;
+  if(l[0]!=="<"||S.cstatus)logLine("<",printable(l));
+  parse(l)});
+ draw();if((f!==S.fw||tl!==S.tilt)&&S.tab==="settings")show("settings");else if(tl!==S.tilt&&S.tab==="manual"&&!Man.on)show("manual")}
+function parse(l){
+ l=l.trim();if(!l)return;
+ if(l[0]==="<"){
+  var p=l.replace(/[<>]/g,"").split("|");S.state=p[0].split(":")[0];S.sdAct=false;
+  p.slice(1).forEach(function(f){var k=f.split(":"),v=(k[1]||"").split(",").map(Number);
+   if((k[0]==="WPos"||k[0]==="MPos")&&!Hold.on){S.pos=v;S.posType=k[0]==="MPos"?"machine":"work"}if(k[0]==="FS")S.fs=v;if(k[0]==="SD"){S.sdAct=true;S.sdPct=parseFloat(k[1])||0;S.sdName=f.slice(3).split(",").slice(1).join(",")}});
+  if(S.state!=="Alarm")S.alarm="";else if(!S.homing){S.homed=false;S.tgt=null}
+  S.stAt=Date.now();if(S.state==="Home")S.homeSeen=true;
+  Exec.tick();tiltWatch();if(Lng.want&&!Lng.list&&!Lng.busy&&!sdBusy()&&!S.sdAct&&!S.tiltBusy)lngList();
+  /* A temporary zero left over from a page that was closed is removed once, when the machine is idle. */
+  if(S.needClear&&S.state==="Idle"){S.needClear=false;if(!S.sdAct&&!Exec.busy&&!Exec.writing)raw(CMD.offsetClear.c)}
+ }else if(l.indexOf("ALARM:")===0){var n=parseInt(l.slice(6),10);S.alarm=ALARMS[n]||("code "+n);S.homed=false;S.homing=false}
+ else if(l.indexOf("error:")===0){S.homing=false;if(Exec.busy&&!Exec.sawAct&&Date.now()-Exec.t0<5000)Exec.fin(false,"the machine said "+l)}
+ else if(l==="ok"){if(S.homing&&(S.homeSeen||Date.now()-S.homeT>1000)){S.homing=false;S.homed=true}}
+ else if(/^Grbl \d/.test(l)){logLine("#","the controller has restarted");S.homed=false;S.homing=false;S.tgt=null;S.tilt=null;S.tiltChk=true;Man.lock("The engraver restarted.")}
+ else if(l.indexOf("$42=")===0){S.tilt=parseFloat(l.slice(4));if(S.tilt===1)Man.tiltOk=false;else if(!Man.tiltOk)Man.lock("Tilt protection was switched off.")}
+ else if(l.indexOf("$110=")===0){var rp=parseFloat(l.slice(5));if(rp>0)S.rapid=rp}
+ else if(l.indexOf("$30=")===0){var m=parseFloat(l.slice(4));if(m>0)S.smax=m}
+ else if(/tilt sensor/i.test(l)){S.tiltHit=Date.now();Man.lock("The machine was tilted.");note("Stopped: the machine was tilted. Set it down, wait until the page is connected and press Home.")}
+ else if(l.indexOf("$120=")===0){var ac=parseFloat(l.slice(5));if(ac>=10)S.accel=ac}
+ else if(l.indexOf("[MSG:Mode=")===0){var sm=/SS(?:DI|ID)=([^:]+):/.exec(l);if(sm&&!LS.get("ssid",""))LS.set("ssid",sm[1])}
+ else if(l.indexOf("[VER:")===0){S.fw=l.slice(5).replace(/:?\]$/,"")}
+}
+
+/* ---- SD card: settings file ---- */
+function sdBusy(){return Exec.busy||S.homing||/^(Run|Jog|Home|Hold)/.test(S.state)}
+var SD={name:"t1-settings.json",
+ list:function(path){if(sdBusy())return Promise.reject(new Error("the machine is moving"));return Net.get("/upload?path="+enc(path||"/")).then(function(r){if(!r.ok)throw new Error("HTTP");return JSON.parse(r.text)})},
+ has:function(){return SD.list("/").then(function(j){return(j.files||[]).some(function(f){return f.name===SD.name})})},
+ /* Read a file. The stock page opens SD files at /SD/<path>; /sd/ is tried second. */
+ read:function(path,ms){
+  if(sdBusy())return Promise.reject(new Error("the machine is moving"));
+  function get(p){return Net.get(p,undefined,ms||8000).then(function(r){if(!r.ok||r.skip)throw new Error("read failed");return r.text})}
+  return get("/SD"+path).catch(function(){return get("/sd"+path)})},
+ del:function(dir,name,isdir){return Net.get("/upload?path="+enc(dir)+"&action="+(isdir?"deletedir":"delete")+"&filename="+enc(name))},
+ /* Write or replace a file in a folder: delete first, then upload the way the stock page does. */
+ put:function(dir,name,blob,replace){
+  var go=function(){
+   var fd=new FormData();fd.append("path",dir);fd.append(dir+name+"S",String(blob.size));
+   fd.append("myfile[]",blob,dir+name);
+   return Net.run(function(sig){return fetch("/upload",{method:"POST",body:fd,signal:sig})},undefined,60000,"/upload (write "+dir+name+")").then(function(r){if(!r.ok)throw new Error("upload failed");return r.text})};
+  if(sdBusy())return Promise.reject(new Error("the machine is moving"));
+  return(replace?SD.del(dir,name,false):Promise.resolve()).then(go)},
+ write:function(name,text){
+  return SD.put("/",name,new Blob([text],{type:"text/plain"}),true).then(function(){return SD.list("/")}).then(function(j){
+   var f=(j.files||[]).filter(function(x){return x.name===name})[0];if(!f)throw new Error("file not found after upload");return f.size})}
+};
+function current(){var o={};KEYS.forEach(function(k){o[k]=Store.get(k)});return o}
+function unsaved(){
+ if(!S.saved)return null;
+ return KEYS.filter(function(k){var s=S.saved[k];s=(s!==undefined&&!isNaN(+s))?+s:Store.d[k];return Store.get(k)!==s})}
+function sdText(){
+ if(S.sdbusy)return"Working on the SD card...";
+ if(S.sd==="idle")return"The SD card has not been read yet. Restore reads the saved settings, Save writes the current ones.";
+ if(S.sd==="error")return"SD card not available. Settings stay in this browser. "+(S.sdmsg||"");
+ if(S.sd==="unreadable")return"The settings file is on the SD card but could not be read. Settings stay in this browser.";
+ if(S.sd==="none")return"No saved settings on the SD card yet. Press Save.";
+ var u=unsaved(),t=S.sdmsg?S.sdmsg+" ":"";
+ if(u===null)return t+"Not saved yet.";
+ return t+(u.length?"Unsaved changes: "+u.map(function(k){return LABELS[k]}).join(", ")+".":"No unsaved changes.")}
+function sdUi(){
+ var s=el("sdstat");if(s)s.textContent=sdText();
+ ["sdsave","sdrest"].forEach(function(i){var b=el(i);if(b)b.disabled=S.sdbusy})}
+function sdSave(auto){
+ S.sdbusy=true;sdUi();
+ var o=current(),text=JSON.stringify({v:1,settings:o});
+ logLine("#","saving settings to the SD card");
+ return SD.write(SD.name,text).then(function(size){
+  S.saved=o;S.sd="ok";var d=new Date();
+  S.sdmsg=(auto?"Created the settings file on the SD card":"Saved to the SD card")+" at "+d.toTimeString().slice(0,5)+" ("+(isNaN(+size)?size:size+" bytes")+").";
+  logLine("#","settings saved, "+size)
+ }).catch(function(e){
+  S.sd="error";S.sdmsg="Could not save ("+(e&&e.message||"error")+").";logLine("#","settings save failed: "+(e&&e.message||e))
+ }).then(function(){S.sdbusy=false;sdUi()})
+}
+function sdLoad(opt){
+ S.sdbusy=true;sdUi();
+ return SD.has().then(function(has){
+  if(!has){
+   S.saved=null;logLine("#","no settings file on the SD card");
+   if(opt.force){S.sd="none";S.sdbusy=false;sdUi();return}
+   S.sdbusy=false;return sdSave(true)}
+  return SD.read("/"+SD.name).then(function(text){
+   var o;try{o=JSON.parse(text).settings;if(!o||typeof o!=="object")throw 0}catch(e){
+    logLine("#","settings file is corrupted");S.saved=null;S.sdbusy=false;return sdSave(true)}
+   S.saved=o;S.sd="ok";
+   KEYS.forEach(function(k){var v=o[k],ok=v!==undefined&&!isNaN(+v);
+    if(opt.force){if(ok)Store.set(k,+v);else Store.del(k)}else if(!Store.has(k)&&ok)Store.set(k,+v)});
+   S.sdmsg=opt.force?"Restored the saved settings.":"";
+   logLine("#","settings read from the SD card");
+   S.sdbusy=false;sdUi();if(S.tab==="control"||S.tab==="settings")show(S.tab)
+  },function(e){S.sd="unreadable";S.sdbusy=false;logLine("#","settings file could not be read");sdUi()})
+ }).catch(function(e){S.sd="error";S.sdmsg="";S.sdbusy=false;logLine("#","SD card list failed");sdUi()})
+}
+
+/* ---- Building blocks for the screens ---- */
+var Screens=[],PARENT={manual:"control",codes:"engrave",ready:"engrave",quick:"engrave",console:"settings",flash:"settings"};
+function register(id,title,render,after,hidden){Screens.push({id:id,title:title,render:render,after:after,hidden:hidden})}
+function box(t){return'<section class="box">'+(t?'<h2>'+t+'</h2>':"")+Array.prototype.slice.call(arguments,1).join("")+'</section>'}
+function row(){return'<div class="row">'+Array.prototype.slice.call(arguments).join("")+'</div>'}
+function mu(t,id){return'<p class="mu"'+(id?' id="'+id+'"':"")+'>'+t+'</p>'}
+function btn(id,t,c,dis){return'<button id="'+id+'"'+(c?' class="'+c+'"':"")+(dis?" disabled":"")+'>'+t+'</button>'}
+/* A changed input is highlighted and gets a restore-default button next to it. */
+function rst(k,label,ch){return'<button class="rst" data-r="'+k+'" aria-label="Restore default: '+label+'" title="Restore default"'+(ch?"":" hidden")+'>&#8634;</button>'}
+function mark(i){var k=i.dataset.k,ch=+i.value!==Store.d[k];i.classList.toggle("chg",ch);
+ var b=document.querySelector('[data-r="'+k+'"]');if(b)b.hidden=!ch}
+function inpk(label,k,min,max,step,v){var ch=v!==Store.d[k];
+ return'<input id="f_'+k+'" data-k="'+k+'" type="number" inputmode="decimal" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" class="'+(ch?"chg":"")+'">'}
+function fld(label,k,min,max,step){var v=Store.get(k);
+ return'<div><label for="f_'+k+'">'+label+'</label><div class="fw">'+inpk(label,k,min,max,step,v)+rst(k,label,v!==Store.d[k])+'</div></div>'}
+/* Slider with a value box, minus and plus buttons. */
+function sld(label,k,min,max,step,unit,big){var v=Math.min(max,Math.max(min,Store.get(k)));
+ return'<div class="sl"><div class="l"><label for="sl_'+k+'">'+label+'</label>'+rst(k,label,v!==Store.d[k])+'<span class="v">'+inpk(label,k,min,max,step,v)+unit+'</span></div>'+
+ '<div class="r"><button data-sm="'+k+'" data-d="'+-(big||step)+'" aria-label="Less: '+label+'">&minus;</button><input id="sl_'+k+'" data-sk="'+k+'" type="range" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><button data-sm="'+k+'" data-d="'+(big||step)+'" aria-label="More: '+label+'">+</button></div></div>'}
+function setK(k,v){var i=el("f_"+k),s=el("sl_"+k);if(!i)return;
+ if(isNaN(v))v=Store.d[k];v=+Math.min(+i.max,Math.max(+i.min,v)).toFixed(2);
+ Store.set(k,v);i.value=v;if(s)s.value=v;mark(i);sdUi()}
+function bindInputs(){
+ qsa("#screen input[data-k]").forEach(function(i){i.addEventListener("change",function(){setK(i.dataset.k,parseFloat(i.value))})});
+ qsa("#screen input[data-sk]").forEach(function(s){s.addEventListener("input",function(){setK(s.dataset.sk,parseFloat(s.value))})});
+ qsa("#screen [data-sm]").forEach(function(b){b.onclick=function(){setK(b.dataset.sm,parseFloat(el("f_"+b.dataset.sm).value)+ +b.dataset.d)}});
+ qsa("#screen [data-r]").forEach(function(b){b.onclick=function(){var k=b.dataset.r;setK(k,Store.d[k]);Store.del(k);sdUi()}})}
+
+/* ---- Control ---- */
+function speed(){return Math.min(Store.get("jogMax"),Math.max(Store.get("jogMin"),Store.get("jogSpeed")))}
+function blocked(t){var e=el("cmsg");if(!e)return;e.className=t?"box blocked":"";e.textContent=t||""}
+/* Quick taps are checked against where the head is going, not only against the last reported position. */
+function base(){return S.tgt&&Date.now()<S.tgt.until?S.tgt.p:S.pos}
+function aim(x,y){var b=base()||[0,0],n=Date.now(),from=S.tgt&&S.tgt.until>n?S.tgt.until:n+1500+pollSec()*1000;
+ S.tgt={p:[x,y],until:from+Math.hypot(x-b[0],y-b[1])/speed()*60000}}
+function moveBy(dx,dy){
+ if(!S.pos||!pollSec())return blocked("Position not known. Status requests must be on (Settings, Connection).");
+ var b=base(),m=Safety.checkPoint(b[0]+dx,b[1]+dy);
+ if(m)return blocked(m);
+ aim(b[0]+dx,b[1]+dy);blocked("");send("jog",{x:num(dx),y:num(dy),f:num(speed())})
+}
+function goTo(){
+ var x=parseFloat(el("gx").value),y=parseFloat(el("gy").value);
+ if(isNaN(x)||isNaN(y))return blocked("Enter both X and Y.");
+ var m=Safety.checkPoint(x,y);if(m)return blocked(m);
+ aim(x,y);blocked("");send("goto",{x:num(x),y:num(y),f:num(speed())})
+}
+function updateControl(){
+ var p=S.pos,rx=Store.get("relX"),ry=Store.get("relY");
+ function set(id,v){var e=el(id);if(e)e.textContent=v}
+ set("cax",p?p[0].toFixed(2):"-");set("cay",p?p[1].toFixed(2):"-");
+ set("crx",p?(p[0]-rx).toFixed(2):"-");set("cry",p?(p[1]-ry).toFixed(2):"-")
+}
+register("control","Control",function(){
+ return box("Move",'<div class="row num"><div>'+mu("From home")+'<b>X <span id="cax"></span> &nbsp;Y <span id="cay"></span></b></div><div>'+mu("From your zero")+'<b>X <span id="crx"></span> &nbsp;Y <span id="cry"></span></b></div></div>',
+  '<div id="cmsg"></div><div class="pad"><span></span><button data-m="0,1" aria-label="Back, Y plus">&#9650;</button><span></span><button data-m="-1,0" aria-label="Left, X minus">&#9664;</button><span></span><button data-m="1,0" aria-label="Right, X plus">&#9654;</button><span></span><button data-m="0,-1" aria-label="Front, Y minus">&#9660;</button><span></span></div>',
+  '<div class="row end">'+fld("Step X (mm)","stepX",0.01,55,0.1)+fld("Step Y (mm)","stepY",0.01,55,0.1)+'</div>',
+  sld("Move speed","jogSpeed",Store.get("jogMin"),Store.get("jogMax"),10,"mm/min"),'<hr><h3>Go to position</h3>',
+  '<div class="row end"><div class="fd"><label for="gx">X (mm)</label><input id="gx" type="number" inputmode="decimal" step="0.1" min="0"></div><div class="fd"><label for="gy">Y (mm)</label><input id="gy" type="number" inputmode="decimal" step="0.1" min="0"></div>'+btn("go","Go","act")+'</div>',btn("relzero","Set your zero here"))+
+ box("Laser",'<h3>Positioning light</h3>',sld("Power","posPct",0.1,5,0.1,"%",0.5),sld("Time","lightSec",1,30,1,"s"),row(btn("light","Light on","act"),btn("loff","Laser off")),'<div id="lmsg"></div>',mu("5% at most. For more power, use manual mode."),
+  '<hr><h3>Manual high-power mode</h3>',btn("openm","Open manual laser","danger"),mu("","manst"))+
+ box("Last job",'<p class="num" id="lastjob" style="margin:0;font-size:14px">'+esc(S.lastLog?"Last job: "+S.lastLog:"No job read yet. It shows after you open Engrave or Files.")+'</p>',btn("openlast","Open in Engrave","",!LS.get("last","")))
+},function(){
+ qsa("[data-m]").forEach(function(b){b.onclick=function(){var d=b.dataset.m.split(",");moveBy(+d[0]*Store.get("stepX"),+d[1]*Store.get("stepY"))}});
+ el("go").onclick=goTo;
+ el("relzero").onclick=function(){if(S.pos){Store.set("relX",S.pos[0]);Store.set("relY",S.pos[1]);updateControl()}};
+ el("light").onclick=lightOn;el("loff").onclick=function(){send("laserOff")};
+ el("openm").onclick=function(){show("manual")};manState();
+ el("openlast").onclick=function(){eOpen(LS.get("last",""))};
+ updateControl()
+});
+
+/* ---- Engrave (phase 3) ---- */
+function hull(P){
+ var p=P.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+ if(p.length<3)return p;
+ function cr(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])}
+ var lo=[],up=[],i;
+ for(i=0;i<p.length;i++){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p[i])<=0)lo.pop();lo.push(p[i])}
+ for(i=p.length-1;i>=0;i--){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p[i])<=0)up.pop();up.push(p[i])}
+ lo.pop();up.pop();return lo.concat(up)}
+/* Reads a G-code file: cutting moves (laser on, G1/G2/G3 with S above 0) give the shape, the bounds and the preview. Arcs are split into short lines. */
+function arcPts(x,y,nx,ny,i,j,r,cw){
+ if(r!==null){var dx=nx-x,dy=ny-y,d=Math.hypot(dx,dy);if(!d)return[[nx,ny]];var q=4*r*r-d*d,hh=-Math.sqrt(Math.max(0,q))/d;if(!cw)hh=-hh;if(r<0)hh=-hh;i=0.5*(dx-dy*hh);j=0.5*(dy+dx*hh)}
+ var cx=x+i,cy=y+j,R=Math.hypot(i,j);if(!R)return[[nx,ny]];
+ var a=Math.atan2(y-cy,x-cx),b=Math.atan2(ny-cy,nx-cx),w=b-a;if(cw){if(w>=-1e-6)w-=2*Math.PI}else if(w<=1e-6)w+=2*Math.PI;
+ var n=Math.max(2,Math.min(180,Math.ceil(Math.max(Math.abs(w)*R/0.5,Math.abs(w)/0.2)))),P=[];for(var k=1;k<n;k++)P.push([cx+R*Math.cos(a+w*k/n),cy+R*Math.sin(a+w*k/n)]);P.push([nx,ny]);return P}
+function parseG(text){
+ var x=0,y=0,abs=true,f=1000,mode="G0",s=0,on=false,rapid=Math.max(100,S.rapid||1000);
+ var G={minx:1e9,miny:1e9,maxx:-1e9,maxy:-1e9,segs:[],pts:[],len:0,secs:0,maxS:0,lines:0,inch:false,capped:false};
+ function ext(px,py){if(px<G.minx)G.minx=px;if(px>G.maxx)G.maxx=px;if(py<G.miny)G.miny=py;if(py>G.maxy)G.maxy=py}
+ var ls=text.split("\n");
+ for(var i=0;i<ls.length;i++){
+  var l=ls[i].replace(/\([^)]*\)/g,"").replace(/;.*$/,"").trim().toUpperCase();if(!l)continue;
+  G.lines++;var t=l.match(/[A-Z]\s*[-+]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)/g);if(!t)continue;
+  var nx=x,ny=y,mv=false,dw=false,skip=false,I=0,J=0,Rr=null,P=0;
+  for(var k=0;k<t.length;k++){var c=t[k][0],v=parseFloat(t[k].slice(1));
+   if(c==="G"){if(v===0||v===1||v===2||v===3)mode="G"+v;else if(v===90)abs=true;else if(v===91)abs=false;else if(v===20)G.inch=true;else if(v===21)G.inch=false;else if(v===4)dw=true;else if(v===92||v===10||v===28||v===30)skip=true}
+   else if(c==="M"){if(v===3||v===4)on=true;else if(v===5)on=false}
+   else if(c==="S"){s=v;if(v>G.maxS)G.maxS=v}
+   else if(c==="F"){if(v>0)f=v}
+   else if(c==="I")I=v;else if(c==="J")J=v;else if(c==="R")Rr=v;else if(c==="P")P=v
+   else if(c==="X"){nx=abs?v:x+v;mv=true}else if(c==="Y"){ny=abs?v:y+v;mv=true}}
+  if(dw){G.secs+=P;continue}
+  if(skip)continue;
+  if(mv||((mode==="G2"||mode==="G3")&&(I||J))){
+   var pts=mode==="G2"||mode==="G3"?arcPts(x,y,nx,ny,I,J,Rr,mode==="G2"):[[nx,ny]],cut=mode!=="G0"&&on&&s>0;
+   for(var q=0;q<pts.length;q++){var ax=pts[q][0],ay=pts[q][1],d=Math.hypot(ax-x,ay-y);
+    G.len+=d;G.secs+=d/(mode==="G0"?rapid:Math.min(f,rapid))*60;
+    if(cut){ext(x,y);ext(ax,ay);
+     if(G.segs.length<30000)G.segs.push([x,y,ax,ay]);else G.capped=true;
+     if(G.pts.length<20000)G.pts.push([x,y],[ax,ay])}
+    x=ax;y=ay}}}
+ G.has=G.maxx>=G.minx;
+ if(G.has)G.hull=hull(G.pts);
+ return G}
+
+var E={pname:"",ready:null,len:0,nl:null,files:[],sel:"",G:null,gErr:"",loading:false,stage:"idle",msg:"",fo:100,so:100};
+function eName(p){return p.replace(/^.*\//,"")}
+function eRender(){if(S.tab==="engrave"||S.tab==="quick")show(S.tab)}
+function eList(){
+ return SD.list("/").then(function(j){
+  E.files=(j.files||[]).filter(function(f){return String(f.size)!=="-1"&&f.name.indexOf("t1-")!==0&&f.name!=="joblog.txt"&&!/\.t1p$/i.test(f.name)})
+   .map(function(f){return{name:f.name,size:psize(f.size)}}).sort(function(a,b){var ga=GEXT.test(a.name),gb=GEXT.test(b.name);return ga!==gb?(ga?-1:1):a.name.toLowerCase()<b.name.toLowerCase()?-1:1})
+ }).catch(function(){E.files=[]}).then(eRender)}
+function eSelect(path,after){
+ E.sel=path;E.G=null;E.ready=null;E.nl=null;E.gErr="";E.loading=!!path;eRender();
+ if(!path)return;
+ var f=E.files.filter(function(x){return"/"+x.name===path})[0];
+ if(f&&f.size>2000000){E.loading=false;E.gErr="The file is too large to preview. You can still run it.";eRender();return}
+ SD.read(path,30000).then(function(t){if(E.sel!==path)return;eTake(t)},function(){E.gErr="Could not read the file for preview. You can still run it, but align is not available."})
+  .then(function(){E.loading=false;eRender();if(after)after()})}
+/* A ready job starts with a line that says how it was made. Its shape is taken from the job part, not from the framing. */
+function eTake(t){
+ var m=/^; T1-READY (\{.*\})/.exec(t),k=t.indexOf("\n; JOB\n");E.len=t.length;E.nl=[];
+ for(var i=t.indexOf("\n");i>=0;i=t.indexOf("\n",i+1))E.nl.push(i);
+ if(m&&k>0){try{E.ready=JSON.parse(m[1])}catch(e){}}
+ E.G=parseG(E.ready?t.slice(k):t);if(E.ready)E.G.secs=parseG(t).secs}
+function lineAt(p){if(!E.nl||!E.nl.length)return 0;var pos=p/100*E.len,a=0,b=E.nl.length;while(a<b){var c=a+b>>1;if(E.nl[c]<pos)a=c+1;else b=c}return Math.min(a+1,E.nl.length)}
+function eBoundsMsg(){
+ var G=E.G;if(!G||!G.has)return"";
+ var ax=Store.get("areaX"),ay=Store.get("areaY"),m=Safety.checkPoint(G.minx,G.miny)||Safety.checkPoint(G.maxx,G.maxy)||Safety.checkPoint(G.minx,G.maxy)||Safety.checkPoint(G.maxx,G.miny);
+ return m?m+" The shape is "+(G.maxx-G.minx).toFixed(1)+" x "+(G.maxy-G.miny).toFixed(1)+" mm, the working area is "+ax+" x "+ay+" mm.":""}
+
+/* Align: a small file that traces the shape at low power. The whole action is rejected if any point is outside the working area. */
+function alignBuild(mode,G,stay){
+ var rep=Store.get("alignRepeats"),feed=Store.get("alignFeed"),s=sval(Math.min(5,Store.get("posPct"))),mx=(G.minx+G.maxx)/2,my=(G.miny+G.maxy)/2,st=[],dots=false,r,a,b;
+ if(mode==="bbox")st=[[[G.minx,G.miny],[G.minx,G.maxy],[G.maxx,G.maxy],[G.maxx,G.miny],[G.minx,G.miny]]];
+ else if(mode==="shape"){var hh=G.hull.slice();if(hh.length<3)return alignBuild("bbox",G);hh.push(hh[0]);st=[hh]}
+ else if(mode==="center"){a=[[G.minx,my]];b=[[mx,G.miny]];for(r=0;r<rep;r++){a.push([G.maxx,my],[G.minx,my]);b.push([mx,G.maxy],[mx,G.miny])}st=[a,b]}
+ else if(mode==="corners"){dots=true;st=[[[G.minx,G.miny]],[[G.minx,G.maxy]],[[G.maxx,G.maxy]],[[G.maxx,G.miny]]]}
+ else{var ax=LS.get("sweepAxis","x"),pos=LS.get("sweepPos","");a=[];
+  if(ax==="x"){var yy=pos===""?my:+pos;a=[[G.minx,yy]];for(r=0;r<rep;r++)a.push([G.maxx,yy],[G.minx,yy])}
+  else{var xx=pos===""?mx:+pos;a=[[xx,G.miny]];for(r=0;r<rep;r++)a.push([xx,G.maxy],[xx,G.miny])}
+  st=[a]}
+ var L=["; align "+mode,"M5","G21","G90","G94","M3 S"+s],len=0,i,j;
+ for(i=0;i<st.length;i++)for(j=0;j<st[i].length;j++){
+  var m=Safety.checkPoint(st[i][j][0],st[i][j][1]);
+  if(m)return{err:m+" The shape is "+(G.maxx-G.minx).toFixed(1)+" x "+(G.maxy-G.miny).toFixed(1)+" mm, the working area is "+Store.get("areaX")+" x "+Store.get("areaY")+" mm."}}
+ for(i=0;i<st.length;i++){
+  L.push("G0 X"+num(st[i][0][0])+" Y"+num(st[i][0][1])+" F1000");
+  if(dots){L=L.concat(tremble(st[i][0][0],1,st[i][0][0]>mx?-0.05:0.05));len+=feed/60}
+  else for(j=1;j<st[i].length;j++){L.push("G1 X"+num(st[i][j][0])+" Y"+num(st[i][j][1])+" F"+feed);len+=Math.hypot(st[i][j][0]-st[i][j-1][0],st[i][j][1]-st[i][j-1][1])}}
+ L.push("M5");
+ if(S.pos&&!stay)L.push("G0 X"+num(S.pos[0])+" Y"+num(S.pos[1])+" F1000");
+ return{text:L.join("\n")+"\n",expect:Math.ceil(len/feed*60+6+st.length*3)}}
+function eAlign(then){
+ var g=laserGate();if(g){E.msg=g;return eRender()}
+ if(!E.G||!E.G.has){E.msg="No shape known for this file, so align is not available.";return eRender()}
+ var mode=LS.get("alignMode","bbox"),A=alignBuild(mode,E.G);
+ if(A.err){E.msg="Align rejected: "+A.err;return eRender()}
+ E.msg="Aligning...";E.stage="aligning";eRender();
+ Exec.runText(A.text,"align",{laser:true,expect:A.expect}).then(function(r){
+  if(r.ok){E.stage="aligned";E.msg="Aligned. Check the position, then start the job."}
+  else{E.tiltOk=false;E.stage="idle";E.msg=r.reason==="stopped"?"Align stopped.":"Align failed: "+r.reason}
+  eRender();if(r.ok&&then)eConfirm()})}
+function askHome(){return askSafe({title:"WARNING: The machine is not homed",html:"<p>The position may be wrong. The job can start in the wrong place or run into the end of its travel.</p>"+mu("Better: cancel and press Home first."),yes:"Continue anyway",legal:true})}
+async function eStart(){
+ if(!E.sel){E.msg="Choose a file first.";return eRender()}
+ var lk=laserGate();if(lk){E.msg=lk;return eRender()}
+ var m=Exec.refuse();if(m){E.msg=m;return eRender()}
+ var b=eBoundsMsg();if(b&&!await askSafe({title:"WARNING: Outside the working area",html:"<p>"+esc(b)+"</p><p>The head can run into the end of its travel.</p>",yes:"Continue anyway",legal:true}))return;
+ if(!S.homed&&!await askHome())return;
+ /* Asked before framing, so the light is covered too. Used once. */
+ if(!await tiltAsk("Continue"))return;E.tiltOk=!tiltSafe();
+ if(LS.get("frame",true)){if(E.G&&E.G.has)eAlign(true);else{E.msg="Framing is on, but no shape is known for this file. Switch framing off to start without it.";eRender()}}
+ else eConfirm()}
+async function eConfirm(){
+ var ok=E.tiltOk;E.tiltOk=false;if(!ok&&!await tiltAsk("Continue"))return eRender();
+ if(await askSafe({title:"WARNING: Start engraving?",html:'<p class="nm"><b translate="no">'+esc(eName(E.sel))+"</b></p>"+(LS.get("frame",true)?"":"<p>Framing is off.</p>")+(Store.get("pf")!==100||Store.get("ps")!==100?"<p>Speed "+Store.get("pf")+"%, power "+Store.get("ps")+"%.</p>":"")+"<p>The laser starts at once. Goggles on, material in place, nothing that burns nearby. Stay next to the machine.</p>",yes:"Start engraving",legal:true}))eRun();
+ else{E.stage=E.stage==="aligned"?"aligned":"idle";eRender()}}
+function eRun(){
+ var m=laserGate()||Exec.refuse();if(m){E.msg=m;return eRender()}
+ var stops=S.stops;E.stage="running";E.msg="";LS.set("last",E.sel);
+ /* Overrides from an earlier job can still be active, so they are reset to 100% first, then the chosen values are set. */
+ E.fo=100;E.so=100;
+ raw(CMD.offsetClear.c).then(function(){return rtSeq(["\x90","\x99"])}).then(function(){return ovrApply("f",Store.get("pf"))}).then(function(){return ovrApply("s",Store.get("ps"))}).then(function(){
+  if(S.stops!==stops){E.stage="idle";E.msg="Stopped before the job started.";return eRender()}
+  E.fo=Store.get("pf");E.so=Store.get("ps");Exec.go(E.sel,"job",{laser:true,keep:true}).then(eJobDone);eRender()})}
+function rtSeq(seq){return seq.reduce(function(p,c){return p.then(function(){logLine(">",printable(c));return raw(c)}).then(function(){return new Promise(function(r){setTimeout(r,30)})})},Promise.resolve())}
+function eJobDone(r){
+ E.stage="idle";
+ E.msg=r.ok?"Job finished in "+fmtDur((r.t1-r.t0)/1000)+".":"Job ended: "+(r.reason||"interrupted")+" after "+fmtDur((r.t1-r.t0)/1000)+".";
+ jobLog(r);eRender()}
+function jobLog(r){
+ var pw=E.G&&E.G.maxS?Math.round(E.G.maxS/S.smax*1000)/10+"%":"unknown";
+ var line=stamp(new Date(r.t0))+" | "+eName(r.file||E.sel)+" | ended "+stamp(new Date(r.t1)).slice(11)+" | "+fmtDur((r.t1-r.t0)/1000)+" | "+(r.ok?"finished":(r.reason||"interrupted"))+" | max power "+pw;
+ S.lastLog=line;
+ return SD.list("/").then(function(j){
+  var has=(j.files||[]).some(function(f){return f.name==="joblog.txt"});
+  if(!has)return"Log created. Earlier history was reset.\n"+line+"\n";
+  return SD.read("/joblog.txt").then(function(t){return t.replace(/\s+$/,"")+"\n"+line+"\n"})
+ }).then(function(t){return SD.write("joblog.txt",t)}).catch(function(){S.lastLog=line+" (could not be saved to the log)"}).then(function(){if(S.tab==="control")show("control")})}
+function loadLastLog(){
+ return SD.read("/joblog.txt").then(function(t){var l=t.split("\n").filter(function(x){return x.trim()});if(l.length)S.lastLog=l[l.length-1]},function(){})}
+
+/* Feed and power overrides during a job use the firmware's realtime characters, as the stock page does. */
+function ovrApply(kind,val){
+ val=Math.max(10,Math.min(200,Math.round(val)));
+ var cur=kind==="f"?E.fo:E.so,d=val-cur,up=d>0,big=Math.floor(Math.abs(d)/10),small=Math.abs(d)%10;
+ var C=kind==="f"?{p10:"\x91",m10:"\x92",p1:"\x93",m1:"\x94"}:{p10:"\x9a",m10:"\x9b",p1:"\x9c",m1:"\x9d"},seq=[],i;
+ for(i=0;i<big;i++)seq.push(up?C.p10:C.m10);
+ for(i=0;i<small;i++)seq.push(up?C.p1:C.m1);
+ if(kind==="f")E.fo=val;else E.so=val;
+ eUpdate();return rtSeq(seq)}
+function eUpdate(){
+ var job=jobOn();
+ var p=el("eprog"),pc_=S.sdPct||0;if(p)p.value=pc_;
+ if(job&&el("epct"))el("epct").textContent=Math.round(pc_)+"%";
+ if(job&&el("eline"))el("eline").textContent=E.nl&&E.nl.length?"About line "+lineAt(pc_)+" of "+E.nl.length+(S.state==="Hold"?". Paused.":""):S.state==="Hold"?"Paused.":"";
+ var t=el("etext");if(t&&job){var el_=(Date.now()-Exec.t0)/1000,est=E.G&&E.G.secs?" of about "+fmtDur(E.G.secs):"";t.textContent=fmtDur(el_)+est}
+ [["f",E.fo],["s",E.so]].forEach(function(a){var l=el("olab_"+a[0]),s=el("osl_"+a[0]);if(l)l.textContent=a[1]+"%";if(s)s.value=a[1]});
+ drawPrev()}
+function drawPrev(){
+ var c=el("prev");if(!c)return;
+ var g=c.getContext("2d"),W=c.width,ax=Store.get("areaX"),ay=Store.get("areaY"),ml=52,mb=44,mt=12,sc=Math.min((W-ml-12)/ax,(W-mb-mt)/ay);
+ function X(x){return ml+x*sc}function Y(y){return W-mb-y*sc}
+ g.clearRect(0,0,W,W);g.fillStyle="#1c1f25";g.fillRect(X(0),Y(ay),ax*sc,ay*sc);g.lineWidth=2;g.strokeStyle="#3a3f49";g.beginPath();
+ for(var x=0;x<=ax+0.001;x+=10){g.moveTo(X(x),Y(0));g.lineTo(X(x),Y(ay))}
+ for(var y=0;y<=ay+0.001;y+=10){g.moveTo(X(0),Y(y));g.lineTo(X(ax),Y(y))}
+ g.stroke();g.strokeStyle="#6b7280";g.lineWidth=3;g.strokeRect(X(0),Y(ay),ax*sc,ay*sc);
+ g.fillStyle="#a3a9b2";g.font="24px sans-serif";g.textAlign="center";for(x=0;x<=ax+0.001;x+=10)g.fillText(x,X(x),W-12);g.textAlign="right";for(y=10;y<=ay+0.001;y+=10)g.fillText(y,ml-8,Y(y)+8);
+ var G=E.G;
+ if(G&&G.has){g.save();g.beginPath();g.rect(0,0,W,W);g.clip();g.strokeStyle="#ffb020";g.lineWidth=3;g.beginPath();G.segs.forEach(function(s){g.moveTo(X(s[0]),Y(s[1]));g.lineTo(X(s[2]),Y(s[3]))});g.stroke();
+  g.lineWidth=2;g.setLineDash([9,7]);g.strokeRect(X(G.minx),Y(G.maxy),(G.maxx-G.minx)*sc,(G.maxy-G.miny)*sc);g.setLineDash([]);g.restore()}
+ if(S.pos){g.fillStyle="#e5484d";g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(X(S.pos[0]),Y(S.pos[1]),9,0,6.3);g.fill();g.stroke()}}
+
+var MODES=[["bbox","Box"],["shape","Shape"],["center","Center"],["corners","Corners"],["sweep","Sweep"]];
+function modeName(m){var f=MODES.filter(function(x){return x[0]===m})[0];return f?f[1]:m}
+function jobOn(){return Exec.busy&&Exec.kind==="job"}
+function prevHtml(){return'<canvas id="prev" width="660" height="660" role="img" aria-label="Work area with the job shape and the laser position"></canvas>'}
+function runHtml(){
+ function s(k,n){var v=k==="f"?E.fo:E.so;return'<div class="sl"><div class="l"><label for="osl_'+k+'">'+n+'</label><b id="olab_'+k+'">'+v+'%</b></div><div class="r"><button data-o="'+k+'" data-d="-10" aria-label="Less: '+n+'">&minus;</button><input id="osl_'+k+'" data-s="'+k+'" type="range" min="10" max="200" value="'+v+'"><button data-o="'+k+'" data-d="10" aria-label="More: '+n+'">+</button></div></div>'}
+ return box("Progress",'<div class="row" style="align-items:baseline"><b class="num" id="epct" style="font-size:40px;line-height:1.1"></b><span class="mu num" id="etext" style="text-align:right"></span></div><progress id="eprog" max="100" value="'+(S.sdPct||0)+'"></progress>',mu("","eline"),
+   Exec.adopted?mu("This job was started before this page opened, or from another device."):"",E.G?prevHtml():E.gErr?mu(esc(E.gErr)):"")+
+  box("Adjust while running",s("f","Speed"),s("s","Power"),btn("ereset","Both back to 100%"))}
+function runBind(){
+ qsa("[data-o]").forEach(function(b){b.onclick=function(){var k=b.dataset.o;ovrApply(k,(k==="f"?E.fo:E.so)+ +b.dataset.d)}});
+ qsa("input[data-s]").forEach(function(r){r.onchange=function(){ovrApply(r.dataset.s,+r.value)};r.oninput=function(){var l=el("olab_"+r.dataset.s);if(l)l.textContent=r.value+"%"}});
+ el("ereset").onclick=function(){ovrApply("f",100);ovrApply("s",100)}}
+function infoText(){var G=E.G;
+ return(G.has?"Job "+(G.maxx-G.minx).toFixed(1)+" x "+(G.maxy-G.miny).toFixed(1)+" mm from X "+G.minx.toFixed(1)+", Y "+G.miny.toFixed(1)+". ":"No cutting moves found. ")+
+  "Area "+Store.get("areaX")+" x "+Store.get("areaY")+" mm. About "+fmtDur(G.secs)+". "+(G.maxS?"Highest power in the file "+Math.round(G.maxS/S.smax*1000)/10+"%. ":"")+(S.homed?"Homed.":"Not homed.")+
+  (G.inch?" The file uses inches (G20), shapes may be wrong.":"")+(G.capped?" The preview shows the first 30,000 moves.":"")}
+
+register("engrave","Engrave",function(){
+ if(jobOn())return runHtml();
+ var busy=Exec.busy||Exec.writing||Hold.busy,G=E.G,last=LS.get("last",""),favs=LS.get("favs",[]),h="",found=false;
+ var rd=E.files.filter(function(f){return isReady(f.name)});
+ if(rd.length)h+=box("Ready jobs",'<div>'+rd.map(function(f){return'<div class="fr ry"><button class="n" data-ro="'+esc(f.name)+'">'+esc(f.name)+'</button><button data-rq="'+esc(f.name)+'">QR codes</button><button class="act" data-ro="'+esc(f.name)+'">Open</button></div>'}).join("")+'</div>');
+ var opts='<option value="">Choose a file</option>';
+ E.files.forEach(function(f){if(isReady(f.name))return;var p="/"+f.name;if(p===E.sel)found=true;opts+='<option value="'+esc(p)+'"'+(p===E.sel?" selected":"")+'>'+esc(f.name)+'</option>'});
+ if(E.sel&&!found)opts+='<option value="'+esc(E.sel)+'" selected>'+esc(E.sel)+'</option>';
+ var isFav=favs.indexOf(E.sel)>=0,bm=G?eBoundsMsg():"";
+ h+=box("File",'<div class="fd"><label for="esel">File on the SD card</label><select id="esel"'+(busy?" disabled":"")+'>'+opts+'</select></div>',
+  row(btn("elast",last?"Last job: "+esc(eName(last)):"No last job","nm",!last||busy),btn("efav",isFav?"&#9733; Favorite":"&#9734; Add favorite",isFav?"on":"",!E.sel)),
+  favs.length?'<div class="fbtn" style="flex-wrap:wrap">'+favs.map(function(f,i){return'<button class="nm" style="flex:1 1 40%" data-fav="'+i+'"'+(busy?" disabled":"")+'>&#9733; '+esc(eName(f))+'</button>'}).join("")+'</div>':"",
+  '<label class="chk"><input id="eprevchk" type="checkbox"'+(LS.get("preview",true)?" checked":"")+'><span>Show preview</span></label>',LS.get("preview",true)?prevHtml():"",
+  E.loading?mu("Reading the file..."):E.gErr?mu(esc(E.gErr)):G?mu(esc(infoText())):"",bm?'<div class="box blocked">'+esc(bm)+'</div>':"");
+ var fr=LS.get("frame",true),mode=LS.get("alignMode","bbox"),ax=LS.get("sweepAxis","x"),fh="";
+ function mb(m){return'<button data-mode="'+m[0]+'"'+(m[0]===mode?' class="on" aria-pressed="true"':"")+'>'+m[1]+'</button>'}
+ if(fr){fh=row(MODES.slice(0,3).map(mb).join(""))+row(MODES.slice(3).map(mb).join(""));
+  if(mode==="sweep")fh+='<div class="row end"><div class="fd"><label for="eax">Sweep along</label><select id="eax"><option value="x"'+(ax==="x"?" selected":"")+'>X</option><option value="y"'+(ax==="y"?" selected":"")+'>Y</option></select></div><div class="fd"><label for="epos">At '+(ax==="x"?"Y":"X")+' (mm, blank = center)</label><input id="epos" type="number" step="0.1" value="'+esc(LS.get("sweepPos",""))+'"></div></div>';
+  fh+=sld("Framing speed","alignFeed",50,1000,50,"mm/min")+sld("Passes","alignRepeats",1,10,1,"")+btn("ealign","Trace now","",busy||!G||!G.has)+mu("Uses the positioning light power, "+Math.min(5,Store.get("posPct"))+"%.")}
+ h+=box("Preset",'<div class="fd"><label for="ppick">Use preset</label><select id="ppick"><option value="">None</option>'+Presets.list.map(function(p,i){return'<option value="'+i+'"'+(p.name===E.pname?" selected":"")+'>'+esc(p.name)+'</option>'}).join("")+'</select></div>',
+  sld("Speed","pf",10,200,1,"%",10),sld("Power","ps",10,200,1,"%",10),mu("Percent of the values in the file."),'<hr><h3>Framing</h3>',
+  '<label class="chk"><input id="eframe" type="checkbox"'+(fr?" checked":"")+'><span>Trace the outline before the job</span></label>',fh,'<hr>',
+  row(btn("psave","Save","",!E.pname),btn("pnew","Save as new"),btn("pdel","Delete","del",!E.pname)),Presets.msg?'<div class="box warn">'+esc(Presets.msg)+'</div>':"");
+ if(E.msg)h+='<div class="box warn" role="status">'+esc(E.msg)+'</div>';
+ if(E.stage==="aligned")h+=btn("estartjob","Start job","act big",busy)+btn("ealign2","Trace again","",busy);
+ else h+=btn("estart","Start engraving","act big",busy||!E.sel);
+ return h+btn("eready","Save as ready job","",busy||!G||!G.has)},
+ function(){
+  if(jobOn()){runBind();return eUpdate()}
+  if(E.ready){E.sel="";E.G=null;E.ready=null;E.gErr="";E.msg="";return eRender()}
+  function reset(){E.stage="idle";E.msg=""}
+  el("esel").onchange=function(){reset();eSelect(this.value)};
+  el("elast").onclick=function(){reset();eOpen(LS.get("last",""),eStart)};
+  el("efav").onclick=function(){var f=LS.get("favs",[]),i=f.indexOf(E.sel);if(i>=0)f.splice(i,1);else f.push(E.sel);LS.set("favs",f);eRender()};
+  qsa("[data-fav]").forEach(function(b){b.onclick=function(){reset();eOpen(LS.get("favs",[])[+b.dataset.fav],eStart)}});
+  qsa("[data-ro]").forEach(function(b){b.onclick=function(){openQuick("/"+b.dataset.ro)}});
+  qsa("[data-rq]").forEach(function(b){b.onclick=function(){openCodes(b.dataset.rq,"engrave")}});
+  el("eprevchk").onchange=function(){LS.set("preview",this.checked);eRender()};
+  el("eframe").onchange=function(){LS.set("frame",this.checked);E.stage="idle";eRender()};
+  qsa("[data-mode]").forEach(function(b){b.onclick=function(){LS.set("alignMode",b.dataset.mode);eRender()}});
+  var a=el("eax");if(a)a.onchange=function(){LS.set("sweepAxis",this.value);eRender()};
+  var ps=el("epos");if(ps)ps.onchange=function(){LS.set("sweepPos",this.value)};
+  var al=el("ealign");if(al)al.onclick=function(){eAlign(false)};
+  var s=el("estart");if(s)s.onclick=eStart;
+  var sj=el("estartjob");if(sj)sj.onclick=eConfirm;
+  var a2=el("ealign2");if(a2)a2.onclick=function(){eAlign(true)};
+  el("eready").onclick=function(){R.msg="";R.name=eName(E.sel).replace(/\.[^.]*$/,"")+READY;show("ready")};
+  preBind();
+  if(!E.listed&&!sdBusy()&&S.ws&&S.ws.readyState===1){E.listed=true;eList().then(sdFirst)}
+  eUpdate()
+ });
+
+/* ---- Ready jobs: a new G-code file that already holds the framing, a pause and the chosen speed and power ---- */
+var READY="_ready.nc",R={name:"",msg:"",busy:false,wait:10};
+function isReady(n){return n.slice(-READY.length).toLowerCase()===READY}
+function openQuick(p){E.stage="idle";E.msg="";show("quick");eSelect(p)}
+function eOpen(p,after){if(!p)return;if(isReady(p))return openQuick(p);eSelect(p,after);show("engrave")}
+/* Multiplies S and F in a G-code text. Comments stay as they are, S never goes above the machine maximum. */
+function scaleG(text,f,s){
+ return text.split("\n").map(function(l){
+  var c=l.search(/[;]/),code=c<0?l:l.slice(0,c),rest=c<0?"":l.slice(c);
+  return code.split(/(\([^)]*\))/).map(function(p,i){return i%2?p:p.replace(/([SF])\s*([0-9]*\.?[0-9]+)/gi,function(m,k,v){v=+v;
+   return k.toUpperCase()==="S"?k+num(Math.min(S.smax,v*s/100)):k+num(v*f/100)})}).join("")+rest}).join("\n")}
+function readyText(text,o){
+ var L=["; T1-READY "+JSON.stringify(o),"M5","G21","G90","G94"];
+ if(o.frame){var A=alignBuild(o.frame,E.G,true);if(A.err)throw new Error(A.err);L.push(A.text.trim(),"M5")}
+ L.push("G0 X"+num(E.G.minx)+" Y"+num(E.G.miny));
+ if(o.frame&&o.wait)L.push("G4 P"+o.wait);
+ return L.join("\n")+"\n; JOB\n"+scaleG(text,o.f,o.s).replace(/\s+$/,"")+"\nM5\n"}
+async function readySave(){
+ function say(t){R.msg=t;if(S.tab==="ready")show("ready")}
+ var g=laserGate();if(g)return say(g);
+ var n=R.name.trim().replace(/[^\w.-]+/g,"_");if(!isReady(n))n=n.replace(/\.[^.]*$/,"")+READY;
+ if(n.length<=READY.length||n[0]===".")return say("Enter a name.");
+ R.name=n;
+ if(E.G.inch)return say("This file uses inches. Ready jobs work only with files in millimeters.");
+ var b=eBoundsMsg();if(b)return say(b);
+ if(Flags.is("/"+n))return say(n+" is protected. Choose another name.");
+ if(E.files.some(function(f){return f.name===n})&&!confirm("Replace "+n+"?"))return;
+ R.busy=true;say("Saving...");
+ try{
+  var t=await SD.read(E.sel,30000),fr=LS.get("frame",true);
+  var o={v:1,from:eName(E.sel),preset:E.pname,f:Store.get("pf"),s:Store.get("ps"),frame:fr?LS.get("alignMode","bbox"):"",home:R.home!==false?1:0,wait:fr?R.wait:0,ok:1};
+  await SD.write(n,readyText(t,o));R.busy=false;R.msg="";await eList();openCodes(n,"engrave")
+ }catch(e){R.busy=false;say("Could not save: "+(e&&e.message||"error")+".")}}
+register("ready","Save as ready job",function(){
+ var fr=LS.get("frame",true);function li(a,b){return'<div class="fr"><span class="n">'+a+'</span><span class="mu nm" style="text-align:right">'+esc(b)+'</span></div>'}
+ return btn("rback","&#8592; Back to Engrave")+box("Save as ready job",'<div class="fd"><label for="rname">Name</label><input id="rname" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+esc(R.name)+'"></div>',
+  '<div>'+li("From file",eName(E.sel))+li("Preset",E.pname||"None")+li("Speed and power",Store.get("pf")+"%, "+Store.get("ps")+"%")+li("Framing",fr?modeName(LS.get("alignMode","bbox"))+", "+Store.get("alignRepeats")+" passes":"Off")+'</div>',
+  '<label class="chk"><input id="rhome" type="checkbox"'+(R.home!==false?" checked":"")+'><span>Home before the job</span></label>',
+  fr?'<div class="sl"><div class="l"><label for="rwait">Pause after framing</label><b id="rwv">'+R.wait+' s</b></div><input id="rwait" type="range" min="0" max="60" value="'+R.wait+'"></div>':"",
+  btn("rsave","Save ready job","act",R.busy),R.msg?'<div class="box warn" role="status">'+esc(R.msg)+'</div>':"",mu("The original file is not changed."))
+},function(){
+ if(!E.sel||!E.G)return show("engrave");
+ el("rback").onclick=function(){show("engrave")};
+ el("rname").oninput=function(){R.name=this.value};el("rhome").onchange=function(){R.home=this.checked};
+ var w=el("rwait");if(w)w.oninput=function(){R.wait=+this.value;el("rwv").textContent=R.wait+" s"};
+ el("rsave").onclick=readySave
+},true);
+
+/* Create sends a new file here with /?engrave=<name>.nc. The file is only opened in Engrave, nothing starts by itself. */
+var L={file:"",bad:"",read:false};
+function linkRead(){var m=/[?&]engrave=([^&]+)/.exec(location.search),n="";if(!m)return;
+ try{n=decodeURIComponent(m[1].replace(/\+/g," "))}catch(e){}
+ if(n&&!/[\/\\\x00-\x1f]/.test(n)&&GEXT.test(n))L.file="/"+n;else L.bad="The link does not name a G-code file."}
+function linkOpen(){
+ if(!L.file||L.read)return;L.read=true;
+ setTimeout(async function(){
+  if(E.sel!==L.file)return;
+  if(sdBusy()){E.loading=false;E.gErr="The machine is busy. Choose the file again when it is idle.";return eRender()}
+  E.listed=true;await eList();sdFirst();
+  if(E.sel===L.file)eSelect(L.file)},1500)}
+
+/* Quick start: one ready job, one Start button. Opened from Engrave, Files or the link in the QR code (/?job=name). */
+var Q={busy:false,link:""};
+(function(){var m=/[?&]job=([^&]+)/.exec(location.search),n="";try{n=m?decodeURIComponent(m[1]):""}catch(e){}
+ if(/^[\w.-]+$/.test(n)&&isReady(n))Q.link="/"+n;else if(m)E.msg="The link does not name a ready job."})();
+function quickText(o){var fr=o.frame?"traces the "+modeName(o.frame).toLowerCase()+(o.wait?", waits "+o.wait+" s":"")+", then engraves":"engraves without framing";
+ return(o.home?"Homes, ":"Does not home. It ")+fr+"."}
+async function qStart(){
+ if(Q.busy)return;
+ function say(t){E.msg=t;eRender()}
+ if(!E.ready||!E.G)return say("This is not a ready job.");
+ var g=E.ready.ok===1?"":laserGate();if(g)return say(g);
+ if(!pollSec())return say("Status requests must be on (Settings, Console and connection).");
+ var m=Exec.refuse();if(m&&!(S.state==="Alarm"&&E.ready.home))return say(m);
+ var b=eBoundsMsg();if(b)return say(b);
+ if(!E.ready.home&&!S.homed&&!await askHome())return;
+ if(!tiltSafe()){if(!await tiltAsk("Continue"))return;m=Exec.refuse();if(m&&!(S.state==="Alarm"&&E.ready.home))return say(m)}
+ var stops=S.stops,path=E.sel;Q.busy=true;
+ try{
+  if(E.ready.home){
+   say("Homing...");S.homing=true;S.homed=false;S.homeSeen=false;S.homeT=Date.now();S.alarm="";send("home");
+   var t0=Date.now();await sleep(1200);
+   while(!(S.homed&&S.state==="Idle")){
+    if(S.stops!==stops)throw new Error("Stopped.");
+    if(S.state==="Disconnected")throw new Error("The connection was lost while homing. The job was not started.");
+    if(!S.homing&&!S.homed)throw new Error("Homing failed"+(S.alarm?": "+S.alarm:"")+". The job was not started.");
+    if(Date.now()-t0>60000)throw new Error("Homing took too long. The job was not started.");
+    await sleep(250)}}
+  E.msg="";E.fo=100;E.so=100;
+  await raw("G92.1");await rtSeq(["\x90","\x99"]);
+  if(S.stops!==stops)throw new Error("Stopped.");
+  for(var w=0;S.tiltBusy&&w<30;w++)await sleep(200);
+  LS.set("last",path);E.stage="running";
+  Exec.go(path,"job",{laser:true,keep:true,ok:E.ready.ok===1}).then(eJobDone)
+ }catch(e){E.msg=e.message||"Could not start."}
+ Q.busy=false;eRender()}
+register("quick","Quick start",function(){
+ if(jobOn())return runHtml();
+ var o=E.ready,busy=Q.busy||Exec.busy||Exec.writing,bm=E.G?eBoundsMsg():"";
+ return box("Ready job",'<b class="nm" style="font-size:22px">'+esc(eName(E.sel)||"No job")+'</b>',E.loading?mu("Reading the file..."):E.gErr?mu("The job could not be read from the SD card. Check the name and the connection, then open it again."):E.G?prevHtml()+mu(esc(infoText())+(o?" "+esc(quickText(o)):"")):"",bm?'<div class="box blocked">'+esc(bm)+'</div>':"")+
+  (E.msg?'<div class="box warn" role="status">'+esc(E.msg)+'</div>':"")+
+  btn("qstart","Start engraving","act huge",busy||!o||!E.G||!!bm)+mu("Goggles on and material in place? STOP works only while this device is on the engraver Wi-Fi. Without it, use the power switch.")+LEGAL.replace("By continuing","By starting")+
+  row(btn("qcodes","QR codes","",!E.sel),btn("qfull","Open the full page"))
+},function(){
+ if(jobOn()){runBind();return eUpdate()}
+ legalBind(el("screen"));el("qstart").onclick=qStart;el("qcodes").onclick=function(){openCodes(eName(E.sel),"quick")};el("qfull").onclick=function(){Q.link="";try{history.replaceState(null,"",location.pathname)}catch(e){}show("engrave")};
+ eUpdate()
+},true);
+
+/* QR code maker: byte mode, error level M, versions 1 to 10 (up to 213 characters). Returns rows of 0 and 1. */
+function qrMake(str){
+ var data=Array.prototype.slice.call(new TextEncoder().encode(str)),i,j,v,k;
+ var T=[0,[10,1,16],[16,1,28],[26,1,44],[18,2,32],[24,2,43],[16,4,27],[18,4,31],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44]],AL=[0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+ function cap(t){return t[1]*t[2]+(t[3]||0)*(t[4]||0)}
+ for(v=1;v<=10;v++)if(data.length+(v<10?2:3)<=cap(T[v]))break;
+ if(v>10)return null;
+ var t=T[v],n=17+4*v,bits=[];
+ function put(x,l){for(var b=l-1;b>=0;b--)bits.push(x>>b&1)}
+ put(4,4);put(data.length,v<10?8:16);data.forEach(function(d){put(d,8)});
+ var tot=cap(t)*8;for(i=0;i<4&&bits.length<tot;i++)bits.push(0);while(bits.length%8)bits.push(0);
+ for(i=0;bits.length<tot;i++)put(i%2?17:236,8);
+ var cw=[];for(i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(""),2));
+ var ex=[],lg=[],x=1;for(i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x>255)x^=285}
+ function mul(a,b){return a&&b?ex[(lg[a]+lg[b])%255]:0}
+ var gen=[1];for(i=0;i<t[0];i++){var g=gen.concat([0]);for(j=0;j<gen.length;j++)g[j+1]^=mul(gen[j],ex[i]);gen=g}
+ function ecc(d){var r=d.concat(new Array(t[0]).fill(0));for(var a=0;a<d.length;a++){var c=r[a];if(c)for(var b=0;b<gen.length;b++)r[a+b]^=mul(gen[b],c)}return r.slice(d.length)}
+ var B=[],p=0;[[t[1],t[2]],[t[3]||0,t[4]||0]].forEach(function(q){for(var a=0;a<q[0];a++){B.push(cw.slice(p,p+q[1]));p+=q[1]}});
+ var Ec=B.map(ecc),out=[];for(i=0;i<Math.max(t[2],t[4]||0);i++)B.forEach(function(b){if(i<b.length)out.push(b[i])});for(i=0;i<t[0];i++)Ec.forEach(function(e){out.push(e[i])});
+ var M=[],F=[];for(i=0;i<n;i++){M.push(new Array(n).fill(0));F.push(new Array(n).fill(0))}
+ function set(r,c,z){if(r>=0&&c>=0&&r<n&&c<n){M[r][c]=z?1:0;F[r][c]=1}}
+ [[0,0],[0,n-7],[n-7,0]].forEach(function(o){for(var r=-1;r<8;r++)for(var c=-1;c<8;c++){var m=Math.max(Math.abs(r-3),Math.abs(c-3));set(o[0]+r,o[1]+c,m!==2&&m!==4)}});
+ AL[v].forEach(function(r){AL[v].forEach(function(c){if(F[r][c])return;for(var a=-2;a<3;a++)for(var b=-2;b<3;b++)set(r+a,c+b,Math.max(Math.abs(a),Math.abs(b))!==1)})});
+ for(i=8;i<n-8;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ set(n-8,8,1);
+ function fmt(m){var d=m,r=d<<10;for(var a=14;a>=10;a--)if(r>>a&1)r^=1335<<(a-10);var f=(d<<10|r)^21522;
+  for(a=0;a<15;a++){var z=f>>a&1;if(a<6)set(a,8,z);else if(a<8)set(a+1,8,z);else set(n-15+a,8,z);if(a<8)set(8,n-1-a,z);else if(a<9)set(8,7,z);else set(8,14-a,z)}set(n-8,8,1)}
+ fmt(0);
+ if(v>6){var rr=v<<12;for(i=17;i>=12;i--)if(rr>>i&1)rr^=7973<<(i-12);var vi=v<<12|rr;for(i=0;i<18;i++){var z=vi>>i&1;set(Math.floor(i/3),n-11+i%3,z);set(n-11+i%3,Math.floor(i/3),z)}}
+ var ob=[];out.forEach(function(b){for(var a=7;a>=0;a--)ob.push(b>>a&1)});
+ k=0;var up=true;for(var c=n-1;c>0;c-=2){if(c===6)c--;for(i=0;i<n;i++){var r=up?n-1-i:i;for(j=0;j<2;j++)if(!F[r][c-j])M[r][c-j]=ob[k++]||0}up=!up}
+ var K=[function(r,c){return(r+c)%2},function(r){return r%2},function(r,c){return c%3},function(r,c){return(r+c)%3},function(r,c){return(Math.floor(r/2)+Math.floor(c/3))%2},function(r,c){return r*c%2+r*c%3},function(r,c){return(r*c%2+r*c%3)%2},function(r,c){return((r+c)%2+r*c%3)%2}];
+ function flip(m){for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(!F[r][c]&&!K[m](r,c))M[r][c]^=1}
+ function score(){var s=0,dark=0;
+  function line(get){var run=0,last=-1,str="";for(var a=0;a<n;a++){var z=get(a);str+=z;if(z===last){run++;if(run===5)s+=3;else if(run>5)s++}else{run=1;last=z}}
+   ["10111010000","00001011101"].forEach(function(q){for(var w=str.indexOf(q);w>=0;w=str.indexOf(q,w+1))s+=40})}
+  for(var r=0;r<n;r++){(function(r){line(function(a){return M[r][a]});line(function(a){return M[a][r]})})(r);for(var c=0;c<n;c++){dark+=M[r][c];if(r&&c&&M[r][c]===M[r-1][c]&&M[r][c]===M[r][c-1]&&M[r][c]===M[r-1][c-1])s+=3}}
+  return s+Math.floor(Math.abs(dark*20/(n*n)-10))*10}
+ var best=0,bs=1e9;for(i=0;i<8;i++){flip(i);fmt(i);var sc=score();if(sc<bs){bs=sc;best=i}flip(i)}
+ flip(best);fmt(best);return M}
+function qrSvg(M,label){var n=M.length+8,d="";M.forEach(function(r,y){r.forEach(function(z,x){if(z)d+="M"+(x+4)+" "+(y+4)+"h1v1h-1z"})});
+ return'<svg viewBox="0 0 '+n+' '+n+'" role="img" aria-label="'+esc(label)+'" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h'+n+'v'+n+'H0z"/><path d="'+d+'"/></svg>'}
+/* QR codes: one to join the Wi-Fi, one to open the job. The text of each code can be copied. */
+var C={name:"",back:"engrave"};
+function openCodes(n,back){C.name=n;C.back=back;show("codes")}
+function wifiText(){var s=LS.get("ssid",""),p=LS.get("wpass","");function q(x){return x.replace(/([\\;,:"])/g,"\\$1")}
+ return s&&p?"WIFI:T:WPA;S:"+q(s)+";P:"+q(p)+";;":""}
+function jobUrl(){return"http://"+(/^[\d.]+$/.test(location.hostname)?location.host:"192.168.4.1")+"/?job="+encodeURIComponent(C.name)}
+function copyText(id,b){var t=el(id),ok=false;t.focus();t.select();t.setSelectionRange(0,99999);try{ok=document.execCommand("copy")}catch(e){}
+ b.textContent=ok?"Copied":"Select the text and copy it";setTimeout(function(){b.textContent="Copy text"},2500)}
+function codeBox(n,t,text,none){var M=text?qrMake(text):null;
+ return box(n+". "+t,M?'<div class="qr">'+qrSvg(M,"QR code: "+t)+'</div><div class="fd"><label for="ct'+n+'">Text in this code</label><textarea id="ct'+n+'" rows="2" readonly>'+esc(text)+'</textarea></div>'+btn("cc"+n,"Copy text"):mu(text?"The text is too long for a code.":none))}
+function codesImage(){
+ var list=[["1. Join the engraver Wi-Fi",wifiText()],["2. Open "+C.name,jobUrl()]].filter(function(x){return x[1]}),c=document.createElement("canvas"),g=c.getContext("2d"),y=0;
+ c.width=600;c.height=list.length*660;g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";g.textAlign="center";g.font="600 26px sans-serif";
+ list.forEach(function(x){var M=qrMake(x[1]),z=Math.floor(520/(M.length+8)),o=(600-z*M.length)/2;g.fillText(Lang.tr(x[0]),300,y+48,580);
+  M.forEach(function(r,a){r.forEach(function(v,b){if(v)g.fillRect(o+b*z,y+80+a*z+4*z,z,z)})});y+=660});
+ var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=C.name.replace(/\.nc$/,"")+"-qr.png";a.click()}
+register("codes","QR codes",function(){
+ return btn("cback2","&#8592; Back")+codeBox(1,"Join the engraver Wi-Fi",wifiText(),"Enter the engraver Wi-Fi name and password below to make this code.")+codeBox(2,"Open this job",jobUrl())+
+  box("Engraver Wi-Fi",'<div class="fd"><label for="cssid">Name</label><input id="cssid" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+esc(LS.get("ssid",""))+'"></div><div class="fd"><label for="cpass">Password</label><input id="cpass" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+esc(LS.get("wpass",""))+'"></div>',mu("Kept only in this browser. Anyone with code 1 or its text can join the engraver Wi-Fi."))+
+  row(btn("cprint","Print","act"),btn("cimg","Save as image"))
+},function(){
+ el("cback2").onclick=function(){if(C.back==="quick")openQuick("/"+C.name);else show(C.back)};
+ [1,2].forEach(function(n){var b=el("cc"+n);if(b)b.onclick=function(){copyText("ct"+n,b)}});
+ el("cssid").onchange=function(){LS.set("ssid",this.value.trim());show("codes")};el("cpass").onchange=function(){LS.set("wpass",this.value);show("codes")};
+ el("cimg").onclick=codesImage;
+ el("cprint").onclick=function(){var h="";[["1. Join the engraver Wi-Fi",wifiText()],["2. Open "+C.name,jobUrl()]].forEach(function(x){if(x[1])h+='<section><h1 style="font-size:20px">'+esc(x[0])+'</h1><div class="qr">'+qrSvg(qrMake(x[1]),x[0])+'</div></section>'});el("prn").innerHTML=h;window.print()}
+},true);
+
+/* The SD card is read only when a screen needs it, never just because the page connected. */
+function sdFirst(){if(S.sdUsed)return;S.sdUsed=true;return Flags.load().then(bootCleanup).then(Presets.load).then(function(){if(!Exec.busy)eRender()})}
+/* On first use of the card: remove a temporary run file left over from an earlier session, and read the last job log line. */
+function bootCleanup(){
+ return SD.list("/").then(function(j){
+  if(!Exec.busy&&(j.files||[]).some(function(f){return f.name===RUNFILE}))return SD.del("/",RUNFILE,false)}).catch(function(){}).then(loadLastLog).then(function(){if(S.tab==="control")show("control")})}
+
+/* ---- Files (SD card) ---- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtSize(n){if(isNaN(+n))return String(n||"");n=+n;return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
+
+/* Protected files: a list kept on the SD card in a hidden file. Protected files cannot be deleted until unprotected. */
+function toSet(a){var o={};(a||[]).forEach(function(k){o[k]=true});return o}
+var Flags={name:"t1-protected.txt",set:{},state:"checking",msg:"",
+ defaults:["/t1-settings.json","/joblog.txt","/t1-presets.json","/t1-page-backup.html.gz"],
+ is:function(p){return!!Flags.set[p]},
+ ok:function(){return Flags.state==="ok"},
+ save:function(){
+  var arr=Object.keys(Flags.set).filter(function(k){return Flags.set[k]});
+  return SD.write(Flags.name,JSON.stringify({v:1,protected:arr})).then(function(){return true},function(){Flags.msg="Could not save the protected-files list to the SD card.";return false})},
+ fresh:function(msg){Flags.set=toSet(Flags.defaults);Flags.state="ok";Flags.msg=msg;return Flags.save()},
+ load:function(){
+  return SD.list("/").then(function(j){
+   var has=(j.files||[]).some(function(f){return f.name===Flags.name});
+   if(!has)return Flags.fresh("The protected-files list was missing. It was recreated with the default protected files.");
+   return SD.read("/"+Flags.name).then(function(t){
+    var o;try{o=JSON.parse(t);if(!Array.isArray(o.protected))throw 0}catch(e){return Flags.fresh("The protected-files list was damaged. It was recreated with the default protected files.")}
+    Flags.set=toSet(o.protected);Flags.state="ok";Flags.msg=""
+   },function(){Flags.state="unreadable";Flags.msg="The protected-files list could not be read. Deleting is blocked until it can be read."})
+  }).catch(function(){Flags.state="error";Flags.msg="The SD card is not available."}).then(function(){if(S.tab==="files")show("files")})}
+};
+
+var F={path:"/",list:[],all:false,sel:{},loading:false,err:"",used:"",total:"",view:null,note:"",busy:false,cur:""};
+var GEXT=/\.(gcode|gc|gco|nc|ngc|cnc|tap|g)$/i;
+function fkey(n){return F.path+n}
+function fRender(){if(S.tab==="files")show("files")}
+function fVisible(){
+ var l=F.list.filter(function(f){
+  if(F.path==="/"&&f.name===Flags.name&&!f.dir)return false;
+  return f.dir||F.all||GEXT.test(f.name)});
+ l.sort(function(a,b){return a.dir!==b.dir?(a.dir?-1:1):a.name.toLowerCase()<b.name.toLowerCase()?-1:1});
+ return l}
+function fRefresh(){
+ F.loading=true;F.err="";fRender();
+ return SD.list(F.path).then(function(j){
+  F.list=(j.files||[]).map(function(f){return{name:f.name,dir:String(f.size)==="-1",size:f.size,dt:f.datetime||""}});
+  F.used=j.used;F.total=j.total;F.sel={}
+ }).catch(function(){F.err=sdBusy()?"The machine is moving. Wait until it stops, then press Refresh.":"Could not read the SD card. Check that a card is inserted."}).then(function(){F.loading=false;fRender()})}
+function fOpen(name){F.path=F.path+name+"/";F.note="";fRefresh()}
+function fUp(){var p=F.path.replace(/[^\/]+\/$/,"");F.path=p||"/";F.note="";fRefresh()}
+function fFind(n){return F.list.filter(function(f){return f.name===n})[0]}
+
+function fDelete(names){
+ if(!Flags.ok())return alert(Flags.msg||"The protected-files list is not ready yet.");
+ var bad=names.filter(function(n){return Flags.is(fkey(n))});
+ if(bad.length)return alert("Protected: "+bad.join(", ")+". Unprotect first.");
+ var txt=names.length===1?"Delete "+names[0]+" from the SD card?":"Delete "+names.length+" files from the SD card?\n\n"+names.slice(0,10).join("\n")+(names.length>10?"\n... and "+(names.length-10)+" more":"");
+ if(!confirm(txt))return;
+ F.busy=true;F.note="Deleting...";fRender();
+ var i=0;(function next(){
+  if(i>=names.length){F.busy=false;F.note="Deleted "+names.length+" item(s).";return fRefresh()}
+  var f=fFind(names[i++]);SD.del(F.path,names[i-1],f&&f.dir).then(next)})()
+}
+function fToggleProtect(n){
+ if(!Flags.ok())return alert(Flags.msg||"The protected-files list is not ready yet.");
+ var k=fkey(n);if(Flags.set[k])delete Flags.set[k];else Flags.set[k]=true;
+ Flags.save().then(function(){fRender()});fRender()}
+function fView(n){
+ F.view={name:n,text:null,err:"",size:(fFind(n)||{}).size};fRender();
+ SD.read(F.path+n,30000).then(function(t){
+  F.view.trunc=t.length>200000;F.view.text=F.view.trunc?t.slice(0,200000):t;fRender()
+ },function(){F.view.err="Could not read the file. This firmware may not serve SD files over the web page.";fRender()})}
+function fUpload(files){
+ files=Array.prototype.slice.call(files);if(!files.length)return;
+ S.upl=true;F.busy=true;var i=0,done=0,skipped=[];
+ (function next(){
+  if(i>=files.length){S.upl=false;F.busy=false;F.note="Uploaded "+done+" of "+files.length+" file(s)."+(skipped.length?" Not uploaded: "+skipped.join(", ")+".":"");return fRefresh()}
+  var f=files[i++];
+  if(Flags.is(fkey(f.name))){skipped.push(f.name+" (protected, unprotect it first)");return next()}
+  var ex=F.list.some(function(x){return x.name===f.name&&!x.dir});
+  if(ex&&!confirm("Replace "+f.name+" on the SD card?")){skipped.push(f.name+" (not replaced)");return next()}
+  F.note="Uploading "+f.name+" ("+i+" of "+files.length+")...";fRender();
+  SD.put(F.path,f.name,f,ex).then(function(){done++;next()},function(){S.upl=false;F.busy=false;F.note="Upload of "+f.name+" failed.";fRefresh()})
+ })()}
+
+register("files","Files",function(){
+ if(F.view){
+  var v=F.view;return btn("vback","&#8592; Back to Files")+box(esc(v.name),mu(esc(fmtSize(v.size))),v.err?'<div class="box blocked">'+esc(v.err)+'</div>':v.text===null?mu("Reading..."):'<pre id="vtxt">'+esc(v.text)+'</pre>'+(v.trunc?mu("Only the first 200,000 characters are shown. Download the file to see all of it."):""))}
+ var l=fVisible(),sel=Object.keys(F.sel).filter(function(k){return F.sel[k]}),h=row(btn("mg","G-code",F.all?"":"act"),btn("ma","All files",F.all?"act":""),btn("frefresh","Refresh","",F.busy)),cur=l.filter(function(f){return f.name===F.cur})[0];
+ if(Flags.msg)h+='<div class="box warn">'+esc(Flags.msg)+'</div>';
+ if(F.note)h+='<div class="box warn" role="status">'+esc(F.note)+'</div>';
+ if(F.err)h+='<div class="box blocked">'+esc(F.err)+'</div>';
+ h+=mu("SD card "+esc(F.path)+(F.total&&F.total!=="-1"?", "+esc(F.used)+" of "+esc(F.total)+" used":""));
+ var rows=F.path!=="/"?'<div class="fr"><button class="n" id="fupdir">&#8592; Up one folder</button></div>':"";
+ l.forEach(function(f){var p=Flags.is(fkey(f.name)),n=esc(f.name);
+  rows+='<div class="fr'+(f.name===F.cur?" sel":"")+'">'+(f.dir?"":'<input type="checkbox" class="fsel" data-n="'+n+'" aria-label="Select '+n+'"'+(F.sel[f.name]?" checked":"")+(p?" disabled":"")+'>')+
+   '<button class="fname" data-o="'+n+'" data-d="'+(f.dir?1:0)+'">'+(f.dir?"&#9656; ":"")+n+'</button>'+(p?'<span class="tag">Protected</span>':"")+(isReady(f.name)&&F.path==="/"?'<span class="tag ok">Ready</span>':"")+'<span class="mu num">'+(f.dir?"Folder":esc(fmtSize(f.size)))+'</span>'+
+   (f.dir?'<button class="del" data-a="del" data-n="'+n+'">Delete</button>':"")+'</div>'});
+ h+='<section class="box list" aria-label="Files">'+(F.loading?'<div class="fr mu">Reading the card...</div>':rows||(F.err?'<div class="fr mu">No list.</div>':'<div class="fr mu">No '+(F.all?"":"G-code ")+'files here.</div>'))+'</section>';
+ h+=row(btn("fsall","Select all"),btn("fnone","Deselect"),btn("fdel","Delete "+sel.length,"del",!sel.length||F.busy))+mu("Delete always skips protected files.");
+ if(cur&&!cur.dir){var k=fkey(cur.name),cn=esc(cur.name),p=Flags.is(k),rd=isReady(cur.name)&&F.path==="/";function ab(a,t,c){return'<button data-a="'+a+'" data-n="'+cn+'"'+(c?' class="'+c+'"':"")+'>'+t+'</button>'}
+  h+='<section class="box fcard"><h2 style="text-transform:none">'+cn+'</h2>'+(rd?ab("quick","Open quick start","act")+ab("codes","QR codes"):ab("eng","Send to engrave","act"))+
+   row(ab("view","View"),'<a class="btn" href="/SD'+esc(encodeURI(k))+'" download="'+cn+'" target="_blank" rel="noopener">Download</a>')+row(ab("prot",p?"Unprotect":"Protect"),ab("del","Delete","del"))+'</section>'}
+ return h+'<label class="btn" id="uplbl">Upload files<input id="fup" type="file" multiple hidden></label>'},
+ function(){
+  if(F.view){el("vback").onclick=function(){F.view=null;fRender()};return}
+  el("frefresh").onclick=fRefresh;
+  el("mg").onclick=function(){F.all=false;fRender()};el("ma").onclick=function(){F.all=true;fRender()};
+  el("fup").onchange=function(){fUpload(this.files)};
+  var u=el("fupdir");if(u)u.onclick=fUp;
+  el("fsall").onclick=function(){fVisible().forEach(function(f){if(!f.dir&&!Flags.is(fkey(f.name)))F.sel[f.name]=true});fRender()};
+  el("fnone").onclick=function(){F.sel={};fRender()};
+  el("fdel").onclick=function(){fDelete(Object.keys(F.sel).filter(function(k){return F.sel[k]}))};
+  qsa("#screen input.fsel").forEach(function(c){c.onchange=function(){F.sel[c.dataset.n]=c.checked;fRender()}});
+  qsa("#screen .fname").forEach(function(b){b.onclick=function(){if(b.dataset.d==="1")fOpen(b.dataset.o);else{F.cur=F.cur===b.dataset.o?"":b.dataset.o;fRender()}}});
+  qsa("#screen [data-a]").forEach(function(b){b.onclick=function(){
+   var n=b.dataset.n,a=b.dataset.a;
+   if(a==="view")fView(n);else if(a==="prot")fToggleProtect(n);else if(a==="del")fDelete([n]);
+   else if(a==="quick")openQuick("/"+n);else if(a==="codes")openCodes(n,"files");
+   else if(a==="eng"){E.stage="idle";E.msg="";eSelect(fkey(n));show("engrave")}}});
+  if(!F.loaded&&!sdBusy()&&S.ws&&S.ws.readyState===1){F.loaded=true;fRefresh().then(sdFirst)}
+ });
+
+/* ---- Settings ---- */
+async function changeTilt(on){
+ if(on){if(!await tiltSet(true))note("Tilt protection could not be switched on. Wait until the machine is idle and try again.");return}
+ show("settings");
+ var m=Exec.refuse();if(m)return note("Tilt protection was not changed. "+m);
+ if(!await askSafe({title:"WARNING: Switch tilt protection off?",legal:true,html:'<ul><li>The laser keeps firing if the machine is tilted or falls over.</li><li>The beam can then hit eyes or skin, or start a fire.</li><li>Manual mode locks and has to be opened again.</li></ul>'+mu("The page switches the protection on again after a restart, a reload or a new connection. A job started from another app before that runs without it."),
+  check:"I have read the warning. The machine stands firmly and I stay next to it.",word:"confirm",yes:"Switch off"}))return;
+ m=Exec.refuse();if(m)return note("Tilt protection was not changed. "+m);
+ if(!await tiltSet(false))note("Tilt protection was not switched off.")}
+function conHtml(full){
+ return'<pre id="clog" aria-label="Console log"'+(full?' class="full"':"")+'></pre>'+row(btn("cpause","Pause"),btn("cclear","Clear"),btn("cfull",full?"Close":"Full screen"))+
+ '<div class="row end"><div class="fd" style="flex:3"><label for="cin">Command</label><input id="cin" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send"></div>'+btn("csend","Send","act")+'</div>'+
+ mu("Commands sent here skip the area check, the laser lock and all confirmations.")}
+register("settings","Settings",function(){
+ var rows=Object.keys(CMD).map(function(k){var c=CMD[k].c;if(Array.isArray(c))c=c.join(" + ");
+  return"<tr><td>"+k+"</td><td>"+esc(printable(c))+"</td><td>"+(CMD[k].tested?"tested":CMD[k].stock?"as stock page":"not tested")+"</td></tr>"}).join("");
+ return box("Language",'<div class="fd"><label for="lsel">Language of all pages</label><select id="lsel" translate="no"></select></div>',mu("","linf"),'<div id="lmsg2"></div>','<label class="btn">Add a language file<input id="lfile" type="file" accept=".json,.gz" hidden></label>')+
+ box("Console and connection",'<div class="top"><span id="cconn"></span><span id="clive" class="tag"></span></div>',conHtml(false),'<hr><h3>Reading options</h3>',
+  '<div class="fd"><label for="cpoll">Read the machine status</label><select id="cpoll">'+[[1,"Every second"],[3,"Every 3 seconds"],[0,"Off (for testing)"]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===pollSec()?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>',
+  '<label class="chk"><input id="cstat" type="checkbox"'+(S.cstatus?" checked":"")+'><span>Show status readings in the console</span></label>',
+  '<label class="chk"><input id="csd" type="checkbox"'+(LS.get("sdBoot",false)?" checked":"")+'><span>Read the SD card on connect (after a reload)</span></label>',btn("ctab","Command table"),'<div id="ctable" hidden><table>'+rows+'</table></div>')+
+ box("Machine",'<div class="row end">'+fld("Area width X (mm)","areaX",1,55,0.5)+fld("Area depth Y (mm)","areaY",1,55,0.5)+'</div>','<div class="row end">'+fld("Slowest move (mm/min)","jogMin",1,1000,10)+fld("Fastest move (mm/min)","jogMax",1,1000,10)+'</div>',
+  '<label class="chk"><input id="tiltbtn" type="checkbox"'+(S.tilt===1?" checked":"")+(S.tilt===null?" disabled":"")+'><span>Tilt protection</span><span class="mu" style="flex:none">'+(S.tilt===1?"On":S.tilt===0?"Off, the laser can fire when tilted":"Not read yet")+'</span></label>',mu("Off is only for now: the page switches it on again after a restart or reload."))+
+ box("Laser safety",'<div class="row end">'+fld("Limit block time above (%)","limitPct",0,100,0.5)+fld("Longest block (s)","limitSec",1,600,1)+'</div>','<hr><h3>Laser tests</h3>',mu("","tstate"),row(btn("tmove","1. Move"),btn("tstop","2. STOP"),btn("tlight","3. Light")),'<div id="tmsg"></div>',btn("tlock","Lock the laser"),'<hr><h3>Tilt test, no laser</h3>',mu("","tilst"),btn("ttilt","Run tilt test"),'<div id="tiltmsg"></div>','<hr><h3>Manual high-power mode</h3>',mu("","manst"))+
+ box("Save and backup",'<h3>Settings on the SD card</h3>',mu("","sdstat"),row(btn("sdsave","Save","act"),btn("sdrest","Restore")),'<hr><h3>Backup file on this device</h3>',mu("Settings, presets and favorites in one file."),row(btn("cfgs","Save file"),'<label class="btn">Load file<input id="cfgl" type="file" accept=".json" hidden></label>'),'<div id="cfgmsg"></div>')+
+ box("Web page and storage",mu("Page "+PAGE_VERSION+"<br>Firmware "+esc(S.fw||"not read yet")),row(btn("pgback","Back up page"),btn("pgroll","Roll back")),'<label class="btn act">Install new page<input id="pgfile" type="file" accept=".gz,.html" hidden></label>','<div id="pgmsg"></div>',btn("openf","Files in the controller storage"))+
+ box("Terms of use",mu("Accepted: "+(LS.get("terms",{}).date||"not yet")+"."),'<button type="button" class="lk" data-terms style="text-align:left">Full terms</button><div hidden></div>')},
+ function(){
+  conBind();conUi();lngUi();if(!Lng.list&&!sdBusy()&&S.ws&&S.ws.readyState===1)lngList();
+  el("lsel").onchange=function(){lngUse(this.value)};el("lfile").onchange=function(){var f=this.files[0];this.value="";if(f)lngAdd(f)};
+  legalBind(el("screen"));
+  el("cfull").onclick=function(){show("console")};
+  el("ctab").onclick=function(){el("ctable").hidden=!el("ctable").hidden};
+  el("cstat").onchange=function(){S.cstatus=this.checked};
+  el("openf").onclick=function(){Flash.list=null;Flash.err="";show("flash")};
+  el("cfgs").onclick=cfgSave;el("cfgl").onchange=function(){var f=this.files[0];this.value="";if(f)cfgLoad(f)};
+  el("pgback").onclick=pageBackup;el("pgroll").onclick=pageRollback;el("pgfile").onchange=function(){var f=this.files[0];this.value="";if(f)pageUpdate(f)};pmsg(Page.msg);pui();
+  el("cpoll").onchange=function(){LS.set("pollSec",+this.value);draw()};
+  el("csd").onchange=function(){LS.set("sdBoot",this.checked)};
+  el("tiltbtn").onchange=function(){changeTilt(this.checked)};
+  el("tmove").onclick=moveTest;el("tlight").onclick=lightTest;el("tstop").onclick=stopTest;el("ttilt").onclick=tiltTest;tiltUi();el("tlock").onclick=function(){laserLock();tmsg("The laser is locked.");testUi()};testUi();manState();
+  el("sdsave").onclick=function(){sdSave(false)};el("sdrest").onclick=function(){sdLoad({force:true})};
+  sdUi()
+ });
+function conUi(){var a=el("cconn"),b=el("clive");if(!a)return;var on=S.ws&&S.ws.readyState===1;a.textContent=on?"Connected to "+(location.hostname||"the engraver"):"Not connected";b.textContent=on?"Live":"Offline";b.classList.toggle("ok",!!on)}
+
+/* ---- Phase 4: page backup, update and rollback, flash files, settings backup file, presets ---- */
+var Flash={list:null,used:"",total:"",err:"",msg:"",busy:false,
+ url:function(a,n){return"/files?action="+a+"&filename="+enc(n)+"&path=%2F"},
+ take:function(t){var j=JSON.parse(t);Flash.list=(j.files||[]).map(function(f){return{name:String(f.name).replace(/^\//,""),dir:String(f.size)==="-1",size:f.size}});Flash.used=j.used;Flash.total=j.total;return j},
+ load:async function(){
+  if(sdBusy())throw new Error("the machine is moving");
+  var r=await Net.get(Flash.url("list","all"));if(!r.ok)throw new Error("no answer");return Flash.take(r.text)},
+ put:async function(name,blob,begin){
+  if(sdBusy())throw new Error("the machine is moving");
+  await Flash.load();
+  var old=Flash.list.filter(function(f){return f.name===name})[0],free=psize(Flash.total)-psize(Flash.used)+(old?psize(old.size):0);
+  if(!isNaN(free)&&blob.size*1.05+4096>free)throw new Error("not enough space: the file needs "+fmtSize(blob.size)+", free is "+fmtSize(Math.max(0,Math.round(free))));
+  var fd=new FormData();fd.append("path","/");fd.append("/"+name+"S",String(blob.size));fd.append("myfile[]",blob,"/"+name);
+  if(begin)begin();
+  var r=await Net.run(function(){return fetch("/files",{method:"POST",body:fd})},undefined,120000,"/files (write /"+name+")",{hold:true});
+  if(!r.ok)throw new Error("the upload failed");
+  await Flash.load();
+  if(!Flash.list.some(function(f){return f.name===name}))throw new Error("the file is not there after the upload")},
+ del:async function(name){
+  if(sdBusy())throw new Error("the machine is moving");
+  var r=await Net.get(Flash.url("delete",name));if(!r.ok)throw new Error("no answer");await Flash.load()}};
+function psize(v){var m=/^\s*([\d.]+)\s*([KMG]?)B?/i.exec(String(v));return m?parseFloat(m[1])*({K:1024,M:1048576,G:1073741824}[m[2].toUpperCase()]||1):NaN}
+
+var PAGE="index.html.gz",BACKUP="t1-page-backup.html.gz";
+var Page={msg:"",busy:false,failed:false};
+function pmsg(t){Page.msg=t||"";["pgmsg","flmsg"].forEach(function(i){var e=el(i);if(e){e.textContent=Page.msg;e.className=Page.msg?"box warn":""}})}
+function pui(){["pgback","pgroll","pgfile"].forEach(function(i){var e=el(i);if(e)e.disabled=Page.busy})}
+async function zip(text){return new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).blob()}
+/* The browser may or may not unpack a .gz file by itself, so both forms are accepted. A damaged file throws an error here. */
+async function unzip(buf){
+ var u=new Uint8Array(buf);
+ if(u[0]===0x1f&&u[1]===0x8b)return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+ return new TextDecoder().decode(u)}
+function verOf(t){var m=/var PAGE_VERSION="([^"]+)"/.exec(t);return m?m[1]:/ESP3D/.test(t)?"stock ESP3D page":"unknown page"}
+function whole(t){return/<html/i.test(t)&&/<\/html>\s*$/i.test(t)}
+async function pageNow(){
+ var r=await Net.run(function(s){return fetch("/?t="+Date.now(),{signal:s,cache:"no-store"})},undefined,30000,"/ (read the installed page)");
+ if(!r.ok||!whole(r.text))throw new Error("the installed page could not be read");return r.text}
+async function backupRead(){
+ if(sdBusy())throw new Error("the machine is moving");
+ var j=await SD.list("/");if(!(j.files||[]).some(function(f){return f.name===BACKUP}))throw new Error("there is no page backup on the SD card yet");
+ async function get(p){var r=await Net.run(function(s){return fetch(p+BACKUP,{signal:s,cache:"no-store"})},undefined,30000,p+BACKUP,{bin:true});if(!r.ok||!r.buf)throw new Error("the backup could not be read");return unzip(r.buf)}
+ var t;try{t=await get("/SD/")}catch(e){t=await get("/sd/")}
+ if(!whole(t))throw new Error("the backup is damaged");return t}
+async function protectNew(name){if(Flags.ok()&&!Flags.set["/"+name]){Flags.set["/"+name]=true;await Flags.save()}}
+/* Copy the installed page to the SD card, then read the copy back and compare it. */
+async function backupMake(){
+ pmsg("Reading the installed page...");var t=await pageNow();
+ pmsg("Writing the backup to the SD card...");await SD.put("/",BACKUP,await zip(t),true);
+ pmsg("Checking the backup...");if(await backupRead()!==t)throw new Error("the backup does not match the installed page");
+ await sdFirst();await protectNew(BACKUP);return verOf(t)}
+async function pageInstall(text,blob){
+ pmsg("Installing the page. Do not close this page or switch the machine off...");
+ await Flash.put(PAGE,blob,function(){Page.failed=true});
+ pmsg("Checking the installed page...");
+ if(await pageNow()!==text)throw new Error("the installed page does not match the file");
+ Page.failed=false;
+ pmsg("Installed: "+verOf(text)+". Reloading...");
+ try{await fetch("/",{cache:"reload"})}catch(e){}
+ setTimeout(function(){location.reload()},1200)}
+async function pageRun(fn){
+ if(Page.busy)return;Page.busy=true;pui();
+ try{await fn()}catch(e){
+  var m=e&&e.message||"error";
+  pmsg(Page.failed?"The page update failed: "+m+". Do not close or reload this page. Try again, or press Roll back.":"Stopped: "+m+".")}
+ Page.busy=false;pui();if(S.tab==="flash")show("flash")}
+function pageBackup(){return pageRun(async function(){pmsg("Backed up to the SD card: "+await backupMake()+".")})}
+function pageUpdate(f){return pageRun(async function(){
+ var buf=await f.arrayBuffer(),t;
+ try{t=await unzip(buf)}catch(e){throw new Error("the file is damaged")}
+ if(!whole(t))throw new Error("this file is not a complete web page");
+ var v=verOf(t),u=new Uint8Array(buf);
+ if(!confirm("Install this page: "+v+"?\n\nInstalled now: "+PAGE_VERSION+"\nThe installed page is backed up to the SD card first."+(v==="unknown page"?"\n\nWarning: this is not a version of the laser page.":"")))throw new Error("cancelled");
+ if(!Page.failed){
+  try{await backupMake()}catch(e){if(!confirm("The backup failed: "+(e.message||"error")+".\n\nInstall anyway, without a way to roll back?"))throw new Error("cancelled, nothing was changed")}}
+ await pageInstall(t,u[0]===0x1f&&u[1]===0x8b?new Blob([buf]):await zip(t))})}
+function pageRollback(){return pageRun(async function(){
+ pmsg("Reading the backup...");var t=await backupRead();
+ if(!confirm("Roll back to this page: "+verOf(t)+"?\n\nInstalled now: "+PAGE_VERSION))throw new Error("cancelled, nothing was changed");
+ await pageInstall(t,await zip(t))})}
+
+register("flash","Flash files",function(){
+ var h='<button id="flback">&#8592; Back to Settings</button><div class="box"><h2>Files in the controller storage</h2><div class="mu">The controller\'s own storage, where this web page lives. Files here are not on the SD card.</div>'+
+  (Flash.err?'<div class="box blocked">'+esc(Flash.err)+'</div>':"")+'<div class="mu">'+(Flash.list?"Used "+esc(Flash.used)+" of "+esc(Flash.total):"Reading...")+'</div>'+
+  '<div class="row"><button id="flref">Refresh</button><label class="btn act" style="margin:0">Upload<input id="flup" type="file" hidden></label></div><div id="flmsg" style="margin-top:8px"></div></div>';
+ (Flash.list||[]).forEach(function(f){
+  h+='<div class="box frow"><b class="nm">'+esc(f.name)+'</b> <span class="mu">'+(f.dir?"folder":esc(fmtSize(f.size)))+'</span>'+(f.dir?"":'<div class="fbtn"><a class="btn" href="/'+encodeURI(f.name)+'" download="'+esc(f.name)+'">Download</a><button data-fd="'+esc(f.name)+'">Delete</button></div>')+'</div>'});
+ return h},function(){
+ function run(fn){if(Flash.busy)return;Flash.busy=true;Flash.err="";fn().catch(function(e){Flash.err="Failed: "+(e&&e.message||"error")+"."}).then(function(){Flash.busy=false;if(S.tab==="flash")show("flash")})}
+ el("flback").onclick=function(){show("settings")};
+ el("flref").onclick=function(){run(Flash.load)};
+ el("flup").onchange=function(){var f=this.files[0];if(!f)return;this.value="";
+  if(f.name===PAGE||f.name==="index.html")return pageUpdate(f);
+  run(async function(){await Flash.load();
+   if(Flash.list.some(function(x){return x.name===f.name})&&!confirm("Replace "+f.name+" in the flash storage?"))return;
+   await Flash.put(f.name,f);pmsg("Uploaded "+f.name+".")})};
+ qsa("[data-fd]").forEach(function(b){b.onclick=function(){var n=b.dataset.fd;
+  if(!confirm("Delete "+n+" from the flash storage?"+(n===PAGE?"\n\nWARNING: this is the web page you are using. It will be gone after a reload, until a new one is uploaded.":"")))return;
+  run(async function(){await Flash.del(n);pmsg("Deleted "+n+".")})}});
+ if(!Flash.list&&!Flash.err)run(Flash.load);pmsg(Page.msg)
+},true);
+
+/* Settings backup file: everything the page remembers, saved to or loaded from the computer or phone. */
+function cfgSave(){
+ var o={t1backup:1,page:PAGE_VERSION,date:stamp(new Date()),settings:current(),presets:Presets.list,favorites:LS.get("favs",[]),frame:LS.get("frame",true),alignMode:LS.get("alignMode","bbox")};
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download="t1-backup-"+stamp(new Date()).slice(0,10)+".json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
+async function cfgLoad(f){
+ var o;try{o=JSON.parse(await f.text())}catch(e){}
+ if(!o||o.t1backup!==1||!o.settings)return cmsg2("This is not a settings backup file.");
+ if(!confirm("Load the settings backup from "+(o.date||"unknown date")+"? It replaces the settings, presets and favorites in this browser."))return;
+ KEYS.forEach(function(k){var v=o.settings[k];if(k==="posPct"&&+v>5)v=5;if(v!==undefined&&isFinite(+v)&&+v>=0)Store.set(k,+v)});
+ Presets.list=Presets.clean(o.presets);LS.set("presets",Presets.list);
+ if(Array.isArray(o.favorites))LS.set("favs",o.favorites.filter(function(x){return typeof x==="string"}));
+ LS.set("frame",o.frame!==false);if(["bbox","shape","center","corners","sweep"].indexOf(o.alignMode)>=0)LS.set("alignMode",o.alignMode);
+ show("settings");
+ var ok=await Presets.save();cmsg2("Backup loaded. "+(ok?"":"Presets are in this browser only, the SD card could not be written. ")+"Press Save above to write the settings to the SD card.")}
+function cmsg2(t){var e=el("cfgmsg");if(e){e.textContent=t;e.className="box warn"}}
+
+/* Presets: a name with a speed and a power percentage, used when a job starts. */
+var Presets={file:"t1-presets.json",list:[],msg:"",
+ clean:function(a){return(Array.isArray(a)?a:[]).filter(function(p){return p&&p.name}).map(function(p){var o={name:String(p.name).slice(0,40),f:pc(p.f),s:pc(p.s)};
+  if(MODES.some(function(m){return m[0]===p.mode})){o.fr=!!p.fr;o.mode=p.mode;o.ax=p.ax==="y"?"y":"x";o.at=p.at===""||isNaN(+p.at)?"":String(+p.at);o.feed=Math.max(50,Math.min(1000,+p.feed||1000));o.rep=Math.max(1,Math.min(10,Math.round(+p.rep)||3))}return o})},
+ load:async function(){
+  try{var j=await SD.list("/");if(!(j.files||[]).some(function(f){return f.name===Presets.file}))return;
+   Presets.list=Presets.clean(JSON.parse(await SD.read("/"+Presets.file)).presets);LS.set("presets",Presets.list);Presets.msg=""}
+  catch(e){Presets.msg="Presets could not be read from the SD card. Showing the copy in this browser."}},
+ save:async function(){
+  LS.set("presets",Presets.list);
+  try{await SD.write(Presets.file,JSON.stringify({v:1,presets:Presets.list}));Presets.msg="";await protectNew(Presets.file);return true}
+  catch(e){Presets.msg="Saved in this browser only, the SD card could not be written.";return false}}};
+function pc(v){v=Math.round(+v);return isFinite(v)?Math.max(10,Math.min(200,v)):100}
+function preTake(n){return{name:n,f:Store.get("pf"),s:Store.get("ps"),fr:LS.get("frame",true),mode:LS.get("alignMode","bbox"),ax:LS.get("sweepAxis","x"),at:LS.get("sweepPos",""),feed:Store.get("alignFeed"),rep:Store.get("alignRepeats")}}
+function preUse(p){E.pname=p?p.name:"";Store.set("pf",p?p.f:100);Store.set("ps",p?p.s:100);
+ if(p&&p.mode){LS.set("frame",p.fr);LS.set("alignMode",p.mode);LS.set("sweepAxis",p.ax);LS.set("sweepPos",p.at);Store.set("alignFeed",p.feed);Store.set("alignRepeats",p.rep)}}
+function preBind(){
+ el("ppick").onchange=function(){preUse(this.value===""?null:Presets.list[+this.value]);E.stage="idle";eRender()};
+ function put(n){var i=Presets.list.findIndex(function(p){return p.name===n}),p=preTake(n);if(i>=0)Presets.list[i]=p;else Presets.list.push(p);E.pname=n;Presets.msg="Preset "+n+" saved.";eRender();Presets.save().then(function(ok){if(ok)Presets.msg="Preset "+n+" saved.";eRender()})}
+ el("psave").onclick=function(){if(E.pname)put(E.pname)};
+ el("pnew").onclick=function(){var n=prompt("Preset name","");n=n&&n.trim().slice(0,40);if(!n)return;
+  if(Presets.list.some(function(p){return p.name===n})&&!confirm("Replace the preset "+n+"?"))return;put(n)};
+ el("pdel").onclick=function(){if(!confirm("Delete the preset "+E.pname+"?"))return;
+  Presets.list=Presets.list.filter(function(p){return p.name!==E.pname});Presets.msg="";preUse(null);eRender();Presets.save().then(eRender)}}
+
+/* Manual mode: a subpage of Control. Settings first, then the running view with the countdown. */
+register("manual","Manual laser",function(){
+ if(Man.on)return'<section class="box live"><h2>Manual high-power mode</h2><div style="text-align:center"><div class="num" id="mcount" style="font-size:72px;font-weight:700;line-height:1.1"></div>'+mu("until the laser turns off")+'</div><progress id="mbar" max="100" value="100"></progress>'+
+  btn("mack","Acknowledge","act","")+mu("Press once during each block to run another "+Man.len+" s. The head stays where it is.")+row('<span class="mu">Power <b style="color:var(--tx)">'+Man.pct+'%</b></span>','<span class="mu" style="text-align:right">Block <b style="color:var(--tx)">'+Man.len+' s</b></span>')+'</section>';
+ var busy=Exec.busy||Exec.writing||Hold.busy;
+ if(!Man.open)return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",'<div class="top"><b style="font-size:18px">Locked</b>'+LOCK.replace(/"12"/g,'"22"')+'</div>',mu(esc(Man.why)),
+  tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b></div>',
+  '<ol class="steps"><li>Read the safety warning and tick the box'+(tiltSafe()?"":', then type <b>confirm</b>')+'.</li><li>The laser fires at 1% for 4 seconds where the head is now. Put scrap material under it.</li><li>Answer if it went off by itself.</li></ol>',
+  btn("munlock",Man.testing?"Light test running":"Unlock manual laser","danger big",busy||Man.testing),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",
+  mu("It locks again after STOP, a restart, a lost connection, a reload (also after opening Create or Help) or "+MANIDLE/60+" minutes without use."));
+ return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is moved.</div>','<div class="box warn">Goggles on. Never leave the laser alone. Full power for the whole block can start a fire.</div>',sld("Power","manPct",0.1,100,0.1,"%",5),sld("Block time","manSec",2,60,1,"s"),mu("Above "+Store.get("limitPct")+"% a block is "+Store.get("limitSec")+" s at most. You can change this limit in Settings."),
+  btn("mstart","Start manual laser","act big",busy),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",mu("Asks before it starts. Runs one block, then stops unless you press Acknowledge. The head stays where it is."),
+  '<hr><h3>Check without the laser</h3>',mu("Runs a 2 second block with the laser off and checks that the head did not move."),btn("mtest","Test: head stays in place","",busy),'<hr>',btn("mlock","Lock manual laser"))
+},function(){
+ if(Man.on){el("mack").style.minHeight="120px";el("mack").style.fontSize="24px";el("mack").onclick=function(){Man.acked=true;manUi()};return manUi()}
+ el("mback").onclick=function(){show("control")};
+ if(!Man.open){el("munlock").onclick=Man.unlock;return}
+ el("mstart").onclick=Man.start;el("mtest").onclick=Man.test;el("mlock").onclick=function(){Man.msg="";Man.lock("You locked it.")};
+ qsa("#screen input,#screen .sl button").forEach(function(i){i.addEventListener(i.tagName==="BUTTON"?"click":"input",function(){Man.used=Date.now()})})
+},true);
+
+/* ---- Console ---- */
+function logRender(){
+ S.cdirty=false;
+ var pre=el("clog");if(!pre)return;
+ var end=S.cpaused?S.cfroze:S.log.length;
+ pre.textContent=S.log.slice(Math.max(0,end-300),end).join("\n");
+ if(!S.cpaused)pre.scrollTop=pre.scrollHeight;
+ pre.classList.toggle("paused",S.cpaused);
+ var b=el("cpause"),n=S.log.length-S.cfroze;
+ if(b)b.textContent=S.cpaused?"Resume"+(n>0?" ("+n+")":""):"Pause"}
+function consoleSend(){
+ var i=el("cin"),c=i.value.trim();if(!c)return;
+ S.hist.push(c);S.hi=S.hist.length;
+ logLine(">",printable(c));raw(c);if(/^\$42=/.test(c))setTimeout(function(){send("settings")},300);i.value=""}
+function conBind(){
+ el("cpause").onclick=function(){S.cpaused=!S.cpaused;S.cfroze=S.log.length;logRender()};
+ el("cclear").onclick=function(){S.log=[];S.cfroze=0;logRender()};
+ el("csend").onclick=consoleSend;
+ var i=el("cin");
+ i.onkeydown=function(e){
+  if(e.key==="Enter"){e.preventDefault();consoleSend()}
+  else if(e.key==="ArrowUp"&&S.hist.length){e.preventDefault();S.hi=Math.max(0,S.hi-1);i.value=S.hist[S.hi]}
+  else if(e.key==="ArrowDown"&&S.hist.length){e.preventDefault();S.hi=Math.min(S.hist.length,S.hi+1);i.value=S.hist[S.hi]||""}};
+ if(S.cpaused&&S.cfroze>S.log.length)S.cfroze=S.log.length;
+ logRender()}
+register("console","Console",function(){return box("Console",conHtml(true),mu("&gt; sent by you or the page, &lt; from the machine, # notes from the page."))},function(){conBind();el("cfull").onclick=function(){show("settings")}},true);
+
+/* The top block shows the state, one line of information or warning, the tilt warning and the main buttons. Its height never changes. */
+var KINDS={light:"Positioning light",lighttest:"Light test",tilttest:"Tilt test, no laser",manual:"Manual mode",mantest:"Light test, 1%",align:"Framing",movetest:"Move test, no laser",stoptest:"STOP test, no laser",staytest:"Position check, no laser",other:"Test file"};
+function draw(){
+ var st=S.state,off=st==="Disconnected",job=jobOn(),run=Exec.busy&&!job,t=st,sub="",c="";
+ if(off&&justTilted()){t="Tilted";sub="Laser still on? Cut the power";c="bad"}
+ else if(off&&justStopped()){t="STOP sent";sub="Still on? Cut the power. Back in 20 s";c="bad"}
+ else if(off){t="Not connected";sub="STOP does not work, use power switch";c="bad"}
+ else if(st==="Connecting"){sub="Looking for the engraver"}
+ else if(st==="Alarm"){sub=S.alarm||"Press Home";c="bad"}
+ else if(job){t=st==="Hold"?"Paused":"Running";sub=eName(Exec.file)}
+ else if(run){t=Exec.laser?"Laser on":"Running";sub=KINDS[Exec.kind]||Exec.kind;if(Exec.laser)c="w"}
+ else if(S.homing||st==="Home"){t="Homing";sub="Wait until it finishes"}
+ else{sub=(S.pos?"X "+S.pos[0].toFixed(1)+" Y "+S.pos[1].toFixed(1):pollSec()?"Position unknown":"Status is off")+(S.homed?", homed":", not homed");if(!S.homed)c="w"}
+ el("state").textContent=t;var p=el("pos");p.textContent=sub;p.className=c;p.title=sub;
+ el("tilt").hidden=S.tilt!==0;createUi();
+ var active=Exec.busy||Exec.writing||S.homing||Q.busy||/^(Run|Hold|Jog|Home)/.test(st)||(S.fs&&S.fs[1]>0),h;
+ if(st==="Hold"&&!run)h='<button data-a="stop" class="del">Cancel job</button><button class="main" data-a="resume">RESUME</button>';
+ else if(job||(st==="Run"&&!run))h='<button data-a="stop" class="del">Cancel job</button><button class="main" data-a="pause">PAUSE</button>';
+ else h='<button class="main'+(active?"":" quiet")+'" data-a="stop">STOP</button>';
+ el("homebtn").hidden=off||!!active||st==="Connecting";
+ var bar=el("stopbar");if(bar.dataset.h!==h){bar.dataset.h=h;bar.innerHTML=h;
+  qsa("#stopbar button").forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a==="stop")stopAll();else send(a)}})}
+ if(S.tab==="control")updateControl();
+ if(S.tab==="settings"){conUi();tiltUi()}
+ if(S.tab==="engrave"||S.tab==="quick"){if(S.jobView!==job){show(S.tab)}else eUpdate()}
+}
+
+/* Create is a separate page (create.html). It opens only while the machine is idle, so that its work never slows down the
+   controller during a job. Anything that is not clearly idle keeps it locked. */
+var LOCK='<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+/* Help is only for reading, so it also opens in an alarm. While anything runs it stays locked, because STOP and PAUSE are on this page. */
+var LINKS={create:{page:"create.html",name:"Create"},help:{page:"help.html",name:"Help"}};
+function linkReady(k){
+ return!!(S.ws&&S.ws.readyState===1&&(S.state==="Idle"||(k==="help"&&S.state==="Alarm"))&&pollSec()&&Date.now()-(S.stAt||0)<pollSec()*1000+5000&&
+  !Exec.busy&&!Exec.writing&&!Hold.busy&&!Hold.on&&!Man.on&&!Q.busy&&!S.homing&&!S.sdAct&&!(S.fs&&S.fs[1]>0)&&!(S.tgt&&Date.now()<S.tgt.until)&&
+  !S.upl&&!F.busy&&!R.busy&&!Page.busy&&!Flash.busy)}
+function createUi(){Object.keys(LINKS).forEach(function(k){
+ var b=el("nav"+k),n=LINKS[k].name;if(!b)return;var ok=linkReady(k)&&!S.going;if(b.dataset.s===String(ok))return;
+ b.dataset.s=String(ok);b.disabled=!ok;b.innerHTML=(ok?"":LOCK)+n;
+ if(ok)b.removeAttribute("aria-label");else b.setAttribute("aria-label",n+", locked until the machine is idle")})}
+/* Same tab always. The connection is closed first, so one tab never holds two sessions on the controller. */
+function hangUp(){var w=S.ws;S.ws=null;Net.clear();if(w)try{w.close()}catch(e){}}
+async function goPage(k){
+ var p=LINKS[k],has=true;if(!linkReady(k)||S.going)return createUi();
+ S.going=true;createUi();
+ try{await Flash.load();has=Flash.list.some(function(f){return f.name===p.page||f.name===p.page+".gz"})}catch(e){}
+ S.going=false;createUi();
+ if(!has)return alert("The "+p.name+" page is not on the engraver yet. Upload "+p.page+".gz in Settings, Files in the controller storage.");
+ if(!linkReady(k))return;
+ S.left=true;hangUp();location.assign("/"+p.page)}
+window.addEventListener("pagehide",function(){S.left=true;hangUp()});
+window.addEventListener("pageshow",function(e){if(e.persisted&&S.left){S.left=false;Man.lock("The page was opened again.");S.state="Connecting";S.homed=false;S.pos=null;draw();connect()}});
+
+Lang.init("main");
+function show(id){
+ if(S.tab==="manual"&&id!=="manual"&&!Man.testing)Man.msg="";
+ S.tab=id;S.jobView=jobOn();var sc=Screens.filter(function(s){return s.id===id})[0];
+ el("screen").innerHTML=sc.render();
+ bindInputs();
+ el("nav").hidden=id==="quick";
+ qsa("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.id===(PARENT[id]||id))});
+ if(S.shown!==id){window.scrollTo(0,0);S.shown=id}
+ if(sc.after)sc.after()
+}
+el("nav").innerHTML=Screens.filter(function(s){return!s.hidden}).map(function(s){return(s.id==="settings"?'<button id="navcreate" disabled></button>':"")+'<button data-id="'+s.id+'">'+s.title+'</button>'}).join("")+'<button id="navhelp" disabled></button>';
+qsa("#nav [data-id]").forEach(function(b){b.onclick=function(){show(b.dataset.id)}});
+Object.keys(LINKS).forEach(function(k){el("nav"+k).onclick=function(){goPage(k)}});
+el("homebtn").onclick=function(){send("home")};
+el("note").lastElementChild.onclick=function(){note("")};
+S.moveOk=LS.get("tMove",false);S.stopOk=LS.get("tStop",false);
+Presets.list=Presets.clean(LS.get("presets",[]));
+if(Q.link){E.sel=Q.link;E.loading=true}
+linkRead();
+if(L.file){E.sel=L.file;E.loading=true;if(isReady(L.file)){Q.link=L.file;L.file=""}}
+if(L.file||L.bad||/[?&]engrave=/.test(location.search))try{history.replaceState(null,"",location.pathname)}catch(e){}
+if(L.bad&&!Q.link)E.msg=L.bad;
+show(L.file||(L.bad&&!Q.link)?"engrave":Q.link||E.msg?"quick":"control");draw();connect();termsGate();
+</script></body></html>

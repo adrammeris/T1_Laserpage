@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T1 laser prototype</title>
+<meta name="claude:search" content="Working prototype of a phone web interface for a small laser engraver, with a simulated machine. The main, Create and Help pages run in a phone frame beside a virtual workbed that shows the head, the laser and the engraved marks. Used to try every screen and situation without the real engraver.">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#33383f;color:#eef0f3;font:15px/1.45 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden}
+button,select,input{font:inherit;color:inherit}button,select,.a input{min-height:44px;border-radius:8px;border:1px solid #6a717c;background:#454b54;padding:0 12px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 400px}
+.stage{display:grid;place-items:center;padding:16px;overflow:auto}
+#phone{--w:390px;width:var(--w);max-width:100%;height:min(844px,calc(100dvh - 32px));border-radius:28px;background:#14161a;overflow:hidden;box-shadow:0 0 0 8px #0b0c0e,0 18px 50px #0007;display:flex;flex-direction:column}
+.a{display:flex;padding:6px 14px;background:#0b0c0e}.a input{width:100%;height:34px;min-height:0;border-radius:17px;background:#24272d;border:0;text-align:center;font-size:13px;color:#cfd3d9}
+#screen{position:relative;flex:1;min-height:0}#screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#14161a}
+#nonet{position:absolute;inset:0;background:#f4f5f7;color:#24272d;padding:72px 28px;color-scheme:light}#nonet h2{margin:0 0 8px;font-size:22px}#nonet button{background:#1a62d6;color:#fff;border:0;margin-top:8px}
+#dlg{position:absolute;inset:0;background:#0009;display:grid;place-items:start center;padding:48px 16px;z-index:5}#dlg>div{background:#f7f7f8;color:#1d1f23;border-radius:14px;padding:18px;width:100%;max-width:340px;max-height:100%;overflow:auto;color-scheme:light}#dlg b{font-size:15px}#dtx{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 16px}#din{width:100%;height:44px;font-size:16px;border:1px solid #888;border-radius:8px;padding:0 10px;margin-bottom:14px;color:#111;background:#fff}#dlg .r{display:flex;justify-content:flex-end;gap:8px}#dlg button{background:#e3e5e9;color:#1d1f23;border:0;min-width:84px}#dlg #dok{background:#1a62d6;color:#fff}
+aside{background:#3b4149;border-left:1px solid #555c66;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:20px;line-height:1.2;margin:0}h2{font-size:15px;margin:6px 0 -4px}p{margin:0}.s{font-size:13px;color:#c4c9d1}
+#bed{width:100%;aspect-ratio:1;border-radius:8px;display:block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-variant-numeric:tabular-nums}dt{color:#c4c9d1}dd{margin:0;text-align:right;font-weight:600}.hot{color:#9dc3ff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g button{font-size:14px;line-height:1.2;padding:4px 8px}label{display:grid;gap:4px;font-size:13px;color:#c4c9d1}label select{font-size:15px;color:#eef0f3;width:100%}.c{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:#eef0f3}.c input{width:20px;height:20px;accent-color:#7cc4ff}
+#log{height:220px;overflow:auto;background:#1b1e23;border-radius:8px;padding:10px;margin:8px 0 0;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#0b0c0e;padding:12px 16px;border-radius:10px;z-index:20;max-width:90vw}
+.bar{display:none}#bclose{display:none}
+@media(max-width:860px){.app{display:flex;flex-direction:column}.bar{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 14px;background:#454b54}.bar span{flex:1;font-size:13px}.bar button{min-height:40px}.stage{flex:1;padding:0;display:block;overflow:hidden}#phone{width:100%;height:100%;border-radius:0;box-shadow:none}
+ aside{position:fixed;inset:0;z-index:10;border:0;visibility:hidden}.tools aside{visibility:visible}#bclose{display:block}.dk{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<div class="bar"><span>Prototype, simulated engraver</span><button id="btools" aria-expanded="false" aria-controls="panel">Workbed and tests</button></div>
+<div class="stage"><div id="phone"><form class="a" id="af"><input id="addr" aria-label="Address in the phone" autocapitalize="none" autocomplete="off" spellcheck="false"></form>
+<div id="screen"><div id="nonet" hidden><h2 id="nnt"></h2><p id="nnp"></p><button id="retry">Reload</button></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dhd" hidden><div><b id="dhd">192.168.4.1 says</b><p id="dtx"></p><input id="din" aria-label="Answer"><div class="r"><button id="dno">Cancel</button><button id="dok">OK</button></div></div></div></div></div></div>
+<aside id="panel"><button id="bclose">Back to the phone view</button>
+<div><h1>T1 laser prototype</h1><p class="s">Everything here is simulated. Nothing reaches your engraver. <span id="ver"></span></p></div>
+<canvas id="bed" role="img" aria-label="Simulated workbed with head position and engraved marks"></canvas>
+<dl><dt>Machine</dt><dd id="ms"></dd><dt>Head</dt><dd id="mpos"></dd><dt>Laser</dt><dd id="ml"></dd><dt>Connection</dt><dd id="mn"></dd></dl>
+<div class="g"><label>Job speed<select id="speed"><option value="1">Real time</option><option value="5">5 times faster</option><option value="20">20 times faster</option></select></label><button id="bclear">Clear the marks</button></div>
+<h2>Open</h2>
+<select id="jump" aria-label="Open a page"><option value="">Choose a page or link</option><option value="/">Main page</option><option value="/create.html">Create</option><option value="/help.html">Help</option><option value="/?job=house_ready.nc">Ready job, as from the QR code</option><option value="/?engrave=house.nc">Engrave link, as from Create</option></select>
+<h2>Try a situation</h2>
+<div class="g"><button id="bwifi"></button><button id="bsd"></button><button id="balarm">Alarm now</button><button id="bhome">Next homing fails</button><button id="btilt"></button><button id="bother">Job from another device</button><button id="bpower">Power off and on</button><button id="btiltnow">Tilt the machine</button><button id="block" style="grid-column:1/-1"></button></div>
+<h2>Check the layout</h2>
+<label class="dk">Phone width<select id="width"><option value="320">320, small phone</option><option value="360">360, many Android phones</option><option value="390" selected>390, iPhone</option><option value="430">430, large phone</option></select></label>
+<label class="c"><input type="checkbox" id="guide">Show 8 px grid and side margins</label>
+<details id="logd"><summary>What the engraver receives</summary><pre id="log"></pre></details>
+<button id="breset">Reset prototype</button></aside></div>
+<div id="toast" role="status" hidden></div>
+<script src="pages.js"></script><script src="sim.js"></script><script src="shell.js"></script>
+</body></html>

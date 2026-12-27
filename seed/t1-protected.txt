@@ -1,0 +1,1 @@
+{"v":1,"protected":["/t1-settings.json","/joblog.txt","/t1-presets.json","/t1-page-backup.html.gz"]}

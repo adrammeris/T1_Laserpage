@@ -1,0 +1,42 @@
+# Install, update and roll back
+
+Do this while the machine is idle. Join the engraver Wi-Fi; the address is `http://192.168.4.1`.
+
+## 1. Back up the original page
+
+On a PC on the engraver Wi-Fi (in Windows PowerShell type `curl.exe`):
+
+```
+curl -o index-original.html.gz http://192.168.4.1/index.html.gz
+```
+
+Check that the file is not empty. Keep it. Without it you cannot go back to the original page.
+
+Write down the output of the `$$` command too.
+
+## 2. First install
+
+1. Download the four `.gz` files from `release/0.8.0/`. Do not unpack or rename them. You can check them against `SHA256SUMS`.
+2. In the original page open About > Update WEBUI.
+3. Upload `create.html.gz` and `help.html.gz`.
+4. Upload `index.html.gz` last. It replaces the original page.
+5. Reload. Read and accept the terms, press Home, then pass the three laser tests in Settings.
+
+Latvian is optional: in Settings, at the top, add `lang-lv.json.gz`.
+
+## Update
+
+- Create and Help: Settings > Files in the controller storage.
+- Main page: Settings > Web page and storage > Install new page.
+
+## Roll back
+
+- If the page opens: Settings > Web page and storage > Roll back (returns the previous version of these pages).
+- If the page does not open, or to return to the original page: open `http://192.168.4.1/?forcefallback=yes` and upload your backup, named `index.html.gz`. This upload screen is documented for the ESP3D 2.1 firmware but **has not been tested on the T1**.
+- If that does not work, delete the page and reload; the controller should then offer the upload screen:
+
+```
+curl "http://192.168.4.1/files?path=/&action=delete&filename=index.html.gz"
+```
+
+The engraver also works over USB with LightBurn.
