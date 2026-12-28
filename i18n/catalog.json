@@ -7331,6 +7331,39 @@
 "id": "T0673"
 },
 {
+"en": "Power is locked at 1% until the software and safety review is complete.",
+"lv": "Jauda ir bloķēta uz 1%, līdz būs pabeigta programmatūras un drošības pārbaude.",
+"where": "Main page, general",
+"pages": [
+"main"
+],
+"warn": false,
+"note": "",
+"id": "T0674"
+},
+{
+"en": "For handheld use, at most {0} seconds per block. Hidden on Control until you enable it here.",
+"lv": "Lietošanai ar roku, ne ilgāk par {0} sekundēm blokā. Sadaļā Vadība tas nav redzams, kamēr to šeit neieslēdzat.",
+"where": "Main page, general (small note)",
+"pages": [
+"main"
+],
+"warn": false,
+"note": "",
+"id": "T0675"
+},
+{
+"en": "At most {0} seconds per block.",
+"lv": "Ne ilgāk par {0} sekundēm blokā.",
+"where": "Main page, Manual laser (small note)",
+"pages": [
+"main"
+],
+"warn": false,
+"note": "",
+"id": "T0676"
+},
+{
 "en": "The engraver is not answering.",
 "lv": "Gravētājs neatbild.",
 "where": "Create (reason, used inside a message)",
@@ -7339,7 +7372,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0674"
+"id": "T0677"
 },
 {
 "en": "The engraver answered with error {0}.",
@@ -7350,7 +7383,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0675"
+"id": "T0678"
 },
 {
 "en": "No connection to the engraver.",
@@ -7361,7 +7394,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0676"
+"id": "T0679"
 },
 {
 "en": "The engraver did not answer in time.",
@@ -7372,7 +7405,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0677"
+"id": "T0680"
 },
 {
 "en": "STOP sent. The engraver restarts, this takes about 20 seconds.",
@@ -7383,7 +7416,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0678"
+"id": "T0681"
 },
 {
 "en": "The SD card list could not be read.",
@@ -7394,7 +7427,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0679"
+"id": "T0682"
 },
 {
 "en": "No SD card found.",
@@ -7405,7 +7438,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0680"
+"id": "T0683"
 },
 {
 "en": "The SD card is busy. Try again in a moment.",
@@ -7416,7 +7449,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0681"
+"id": "T0684"
 },
 {
 "en": "The machine is not idle, so nothing was saved.",
@@ -7427,7 +7460,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0682"
+"id": "T0685"
 },
 {
 "en": "The SD card did not confirm the file. Check the free space and try again.",
@@ -7438,7 +7471,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0683"
+"id": "T0686"
 },
 {
 "en": "The browser could not store the draft.",
@@ -7449,7 +7482,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0684"
+"id": "T0687"
 },
 {
 "en": "This browser cannot keep drafts. Use Download to this device.",
@@ -7460,7 +7493,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0685"
+"id": "T0688"
 },
 {
 "en": "This is not a readable draft file.",
@@ -7471,7 +7504,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0686"
+"id": "T0689"
 },
 {
 "en": "This is not a draft made with Create.",
@@ -7482,7 +7515,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0687"
+"id": "T0690"
 },
 {
 "en": "This draft was made with a newer version of Create.",
@@ -7493,7 +7526,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0688"
+"id": "T0691"
 },
 {
 "en": "Text",
@@ -7504,7 +7537,7 @@
 ],
 "warn": false,
 "note": "Object in Create.",
-"id": "T0689"
+"id": "T0692"
 },
 {
 "en": "Rectangle",
@@ -7515,7 +7548,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0690"
+"id": "T0693"
 },
 {
 "en": "Ellipse",
@@ -7526,7 +7559,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0691"
+"id": "T0694"
 },
 {
 "en": "Line",
@@ -7537,7 +7570,7 @@
 ],
 "warn": false,
 "note": "Shape in Create.",
-"id": "T0692"
+"id": "T0695"
 },
 {
 "en": "Polygon",
@@ -7548,7 +7581,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0693"
+"id": "T0696"
 },
 {
 "en": "Star",
@@ -7559,7 +7592,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0694"
+"id": "T0697"
 },
 {
 "en": "left by {0} mm",
@@ -7570,7 +7603,7 @@
 ],
 "warn": false,
 "note": "Part of \"Text crosses the left by 3 mm\": which edge and how far outside. Must fit the ending of that sentence.",
-"id": "T0695"
+"id": "T0698"
 },
 {
 "en": "right by {0} mm",
@@ -7581,7 +7614,7 @@
 ],
 "warn": false,
 "note": "See \"left by {0} mm\".",
-"id": "T0696"
+"id": "T0699"
 },
 {
 "en": "front by {0} mm",
@@ -7592,7 +7625,7 @@
 ],
 "warn": false,
 "note": "See \"left by {0} mm\". Front is the edge near the user.",
-"id": "T0697"
+"id": "T0700"
 },
 {
 "en": "back by {0} mm",
@@ -7603,7 +7636,7 @@
 ],
 "warn": false,
 "note": "See \"left by {0} mm\". Back is the edge far from the user.",
-"id": "T0698"
+"id": "T0701"
 },
 {
 "en": "This picture could not be opened.",
@@ -7614,7 +7647,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0699"
+"id": "T0702"
 },
 {
 "en": "A path leaves the work area. Nothing was made.",
@@ -7625,7 +7658,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0700"
+"id": "T0703"
 },
 {
 "en": "There is nothing to engrave. Check brightness, threshold or the text.",
@@ -7636,7 +7669,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0701"
+"id": "T0704"
 },
 {
 "en": "This file is too large (over 40 MB).",
@@ -7647,7 +7680,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0702"
+"id": "T0705"
 },
 {
 "en": "This picture could not be opened. Use SVG, JPG or PNG.",
@@ -7658,7 +7691,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0703"
+"id": "T0706"
 },
 {
 "en": "Picture",
@@ -7669,7 +7702,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0704"
+"id": "T0707"
 },
 {
 "en": "This SVG is too large (over 3 MB).",
@@ -7680,7 +7713,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0705"
+"id": "T0708"
 },
 {
 "en": "This SVG file is not readable.",
@@ -7691,7 +7724,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0706"
+"id": "T0709"
 },
 {
 "en": "This SVG has no size.",
@@ -7702,7 +7735,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0707"
+"id": "T0710"
 },
 {
 "en": "The machine started working. The picture was added.",
@@ -7713,7 +7746,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0708"
+"id": "T0711"
 },
 {
 "en": "Work area with your design",
@@ -7724,7 +7757,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0709"
+"id": "T0712"
 },
 {
 "en": "Not connected to an engraver. Use Download to this device.",
@@ -7735,7 +7768,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0710"
+"id": "T0713"
 },
 {
 "en": "Draft kept in this browser. It goes to the SD card when the machine is idle.",
@@ -7746,7 +7779,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0711"
+"id": "T0714"
 },
 {
 "en": "Draft saved as {0}.",
@@ -7757,7 +7790,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0712"
+"id": "T0715"
 },
 {
 "en": "Another draft is being copied. It will follow by itself.",
@@ -7768,7 +7801,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0713"
+"id": "T0716"
 },
 {
 "en": "{0} The draft is kept in this browser.",
@@ -7779,7 +7812,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0714"
+"id": "T0717"
 },
 {
 "en": "Download started. Check that the file arrived before you leave.",
@@ -7790,7 +7823,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0715"
+"id": "T0718"
 },
 {
 "en": "This file is too large to be a draft.",
@@ -7801,7 +7834,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0716"
+"id": "T0719"
 },
 {
 "en": "Paste a picture here",
@@ -7812,7 +7845,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0717"
+"id": "T0720"
 },
 {
 "en": "Long-press and Paste, or Ctrl+V",
@@ -7823,7 +7856,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0718"
+"id": "T0721"
 },
 {
 "en": "Pasted picture",
@@ -7834,7 +7867,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0719"
+"id": "T0722"
 },
 {
 "en": "That was text, not a picture. Use + Text for text.",
@@ -7845,7 +7878,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0720"
+"id": "T0723"
 },
 {
 "en": "Line spacing (filled parts)",
@@ -7856,7 +7889,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0721"
+"id": "T0724"
 },
 {
 "en": "The same for the whole file.",
@@ -7867,7 +7900,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0722"
+"id": "T0725"
 },
 {
 "en": "Duplicate",
@@ -7878,7 +7911,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0723"
+"id": "T0726"
 },
 {
 "en": "Width (mm)",
@@ -7889,7 +7922,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0724"
+"id": "T0727"
 },
 {
 "en": "Height (mm)",
@@ -7900,7 +7933,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0725"
+"id": "T0728"
 },
 {
 "en": "From left X (mm)",
@@ -7911,7 +7944,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0726"
+"id": "T0729"
 },
 {
 "en": "From front Y (mm)",
@@ -7922,7 +7955,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0727"
+"id": "T0730"
 },
 {
 "en": "Keep proportions",
@@ -7933,7 +7966,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0728"
+"id": "T0731"
 },
 {
 "en": "Fit to area",
@@ -7944,7 +7977,7 @@
 ],
 "warn": false,
 "note": "Button: make the object as large as the work area allows.",
-"id": "T0729"
+"id": "T0732"
 },
 {
 "en": "Rotate 90°",
@@ -7955,7 +7988,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0730"
+"id": "T0733"
 },
 {
 "en": "Font",
@@ -7966,7 +7999,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0731"
+"id": "T0734"
 },
 {
 "en": "Copying the draft to the SD card…",
@@ -7977,7 +8010,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0732"
+"id": "T0735"
 },
 {
 "en": "Copy now",
@@ -7988,7 +8021,7 @@
 ],
 "warn": false,
 "note": "Button: copy the draft from the browser to the SD card.",
-"id": "T0733"
+"id": "T0736"
 },
 {
 "en": "Or paste a picture here",
@@ -7999,7 +8032,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0734"
+"id": "T0737"
 },
 {
 "en": "SVG, JPG or PNG.",
@@ -8010,7 +8043,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0735"
+"id": "T0738"
 },
 {
 "en": "Add a picture, text or a shape with the buttons above.",
@@ -8021,7 +8054,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0736"
+"id": "T0739"
 },
 {
 "en": "{0} (not on this device)",
@@ -8032,7 +8065,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0737"
+"id": "T0740"
 },
 {
 "en": "Bold",
@@ -8043,7 +8076,7 @@
 ],
 "warn": false,
 "note": "Button for text. Must be short, up to about 8 letters.",
-"id": "T0738"
+"id": "T0741"
 },
 {
 "en": "Italic",
@@ -8054,7 +8087,7 @@
 ],
 "warn": false,
 "note": "Button for text. Must be short, up to about 8 letters.",
-"id": "T0739"
+"id": "T0742"
 },
 {
 "en": "Letter height",
@@ -8065,7 +8098,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0740"
+"id": "T0743"
 },
 {
 "en": "Left",
@@ -8076,7 +8109,7 @@
 ],
 "warn": false,
 "note": "Text alignment.",
-"id": "T0741"
+"id": "T0744"
 },
 {
 "en": "Right",
@@ -8087,7 +8120,7 @@
 ],
 "warn": false,
 "note": "Text alignment.",
-"id": "T0742"
+"id": "T0745"
 },
 {
 "en": "Center in area",
@@ -8098,7 +8131,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0743"
+"id": "T0746"
 },
 {
 "en": "Corner radius",
@@ -8109,7 +8142,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0744"
+"id": "T0747"
 },
 {
 "en": "Filled",
@@ -8120,7 +8153,7 @@
 ],
 "warn": false,
 "note": "The area is engraved line by line.",
-"id": "T0745"
+"id": "T0748"
 },
 {
 "en": "Outline",
@@ -8131,7 +8164,7 @@
 ],
 "warn": false,
 "note": "The laser only follows the edges.",
-"id": "T0746"
+"id": "T0749"
 },
 {
 "en": "A line can only be an outline.",
@@ -8142,7 +8175,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0747"
+"id": "T0750"
 },
 {
 "en": "Add or pick an object first.",
@@ -8153,7 +8186,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0748"
+"id": "T0751"
 },
 {
 "en": "Filled: engraved line by line. Outline: the laser follows the edges.",
@@ -8164,7 +8197,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0749"
+"id": "T0752"
 },
 {
 "en": "Grayscale",
@@ -8175,7 +8208,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0750"
+"id": "T0753"
 },
 {
 "en": "Black and white",
@@ -8186,7 +8219,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0751"
+"id": "T0754"
 },
 {
 "en": "Threshold",
@@ -8197,7 +8230,7 @@
 ],
 "warn": false,
 "note": "Level that separates black from white in a picture.",
-"id": "T0752"
+"id": "T0755"
 },
 {
 "en": "Use the drawing's own lines",
@@ -8208,7 +8241,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0753"
+"id": "T0756"
 },
 {
 "en": "Brightness",
@@ -8219,7 +8252,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0754"
+"id": "T0757"
 },
 {
 "en": "Contrast",
@@ -8230,7 +8263,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0755"
+"id": "T0758"
 },
 {
 "en": "Trace threshold",
@@ -8241,7 +8274,7 @@
 ],
 "warn": false,
 "note": "Slider: which brightness counts as dark when a picture is turned into outlines.",
-"id": "T0756"
+"id": "T0759"
 },
 {
 "en": "Smoothing",
@@ -8252,7 +8285,7 @@
 ],
 "warn": false,
 "note": "Slider: how much the traced outline is smoothed.",
-"id": "T0757"
+"id": "T0760"
 },
 {
 "en": "Ignore specks under",
@@ -8263,7 +8296,7 @@
 ],
 "warn": false,
 "note": "Slider: small dots under this size are left out.",
-"id": "T0758"
+"id": "T0761"
 },
 {
 "en": "Invert",
@@ -8274,7 +8307,7 @@
 ],
 "warn": false,
 "note": "Checkbox: swap black and white in the picture.",
-"id": "T0759"
+"id": "T0762"
 },
 {
 "en": "For the whole file",
@@ -8285,7 +8318,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0760"
+"id": "T0763"
 },
 {
 "en": "Laser module",
@@ -8296,7 +8329,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0761"
+"id": "T0764"
 },
 {
 "en": "Create remembers the values you used last. Test on scrap first.",
@@ -8307,7 +8340,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0762"
+"id": "T0765"
 },
 {
 "en": "Open draft",
@@ -8318,7 +8351,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0763"
+"id": "T0766"
 },
 {
 "en": "Save draft",
@@ -8329,7 +8362,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0764"
+"id": "T0767"
 },
 {
 "en": "There is nothing to save yet.",
@@ -8340,7 +8373,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0765"
+"id": "T0768"
 },
 {
 "en": "Open from this device",
@@ -8351,7 +8384,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0766"
+"id": "T0769"
 },
 {
 "en": "Download to this device",
@@ -8362,7 +8395,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0767"
+"id": "T0770"
 },
 {
 "en": "A draft keeps the objects and settings, so you can edit them later.",
@@ -8373,7 +8406,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0768"
+"id": "T0771"
 },
 {
 "en": "Edit",
@@ -8384,7 +8417,7 @@
 ],
 "warn": false,
 "note": "Create tab: change the picked object.",
-"id": "T0769"
+"id": "T0772"
 },
 {
 "en": "Output",
@@ -8395,7 +8428,7 @@
 ],
 "warn": false,
 "note": "Create tab: how an object is engraved (filled or outline).",
-"id": "T0770"
+"id": "T0773"
 },
 {
 "en": "Draft",
@@ -8406,7 +8439,7 @@
 ],
 "warn": false,
 "note": "Create tab and a project file that can be edited later.",
-"id": "T0771"
+"id": "T0774"
 },
 {
 "en": "{0} crosses the {1}.",
@@ -8417,7 +8450,7 @@
 ],
 "warn": false,
 "note": "An object is partly outside the work area. {0} is the object, {1} is the edge with the distance, for example \"left by 3.2 mm\".",
-"id": "T0772"
+"id": "T0775"
 },
 {
 "en": "Work area {0} x {1} mm. Add a picture, text or a shape.",
@@ -8428,7 +8461,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0773"
+"id": "T0776"
 },
 {
 "en": "{0} {1} x {2} mm",
@@ -8439,7 +8472,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0774"
+"id": "T0777"
 },
 {
 "en": "Design",
@@ -8450,7 +8483,7 @@
 ],
 "warn": false,
 "note": "Word in front of the size line: the whole drawing.",
-"id": "T0775"
+"id": "T0778"
 },
 {
 "en": "Dark parts are burned.",
@@ -8461,7 +8494,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0776"
+"id": "T0779"
 },
 {
 "en": "Undo",
@@ -8472,7 +8505,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0777"
+"id": "T0780"
 },
 {
 "en": "Undo delete",
@@ -8483,7 +8516,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0778"
+"id": "T0781"
 },
 {
 "en": "Object deleted",
@@ -8494,7 +8527,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0779"
+"id": "T0782"
 },
 {
 "en": "+ Image",
@@ -8505,7 +8538,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0780"
+"id": "T0783"
 },
 {
 "en": "+ Text",
@@ -8516,7 +8549,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0781"
+"id": "T0784"
 },
 {
 "en": "+ Shape",
@@ -8527,7 +8560,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0782"
+"id": "T0785"
 },
 {
 "en": "Work area with the finished design",
@@ -8538,7 +8571,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0783"
+"id": "T0786"
 },
 {
 "en": "Saved as {0}.",
@@ -8549,7 +8582,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0784"
+"id": "T0787"
 },
 {
 "en": "Check and save",
@@ -8560,7 +8593,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0785"
+"id": "T0788"
 },
 {
 "en": "File name",
@@ -8571,7 +8604,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0786"
+"id": "T0789"
 },
 {
 "en": "Will be saved as",
@@ -8582,7 +8615,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0787"
+"id": "T0790"
 },
 {
 "en": "The SD card already has {0}.nc, so this one will be saved as",
@@ -8593,7 +8626,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0788"
+"id": "T0791"
 },
 {
 "en": ". Nothing is overwritten.",
@@ -8604,7 +8637,7 @@
 ],
 "warn": false,
 "note": "End of the sentence \"Will be saved as name.nc. Nothing is overwritten.\"",
-"id": "T0789"
+"id": "T0792"
 },
 {
 "en": "Saving to the SD card, {0} %. Keep this page open.",
@@ -8615,7 +8648,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0790"
+"id": "T0793"
 },
 {
 "en": "Preparing the file…",
@@ -8626,7 +8659,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0791"
+"id": "T0794"
 },
 {
 "en": "Size",
@@ -8637,7 +8670,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0792"
+"id": "T0795"
 },
 {
 "en": "Content",
@@ -8648,7 +8681,7 @@
 ],
 "warn": false,
 "note": "Table line: how many filled and outline parts are in the file.",
-"id": "T0793"
+"id": "T0796"
 },
 {
 "en": "{0} filled",
@@ -8659,7 +8692,7 @@
 ],
 "warn": false,
 "note": "Number of objects engraved as filled.",
-"id": "T0794"
+"id": "T0797"
 },
 {
 "en": "{0} outline",
@@ -8670,7 +8703,7 @@
 ],
 "warn": false,
 "note": "Number of objects engraved as outline.",
-"id": "T0795"
+"id": "T0798"
 },
 {
 "en": "Estimated time",
@@ -8681,7 +8714,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0796"
+"id": "T0799"
 },
 {
 "en": "about {0}",
@@ -8692,7 +8725,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0797"
+"id": "T0800"
 },
 {
 "en": "File size",
@@ -8703,7 +8736,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0798"
+"id": "T0801"
 },
 {
 "en": "Laser mode ($32) is off on this machine. Raster lines may burn between the dots. Check the setting first.",
@@ -8714,7 +8747,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0799"
+"id": "T0802"
 },
 {
 "en": "This is a large file and the upload can take minutes. A wider line spacing makes it smaller.",
@@ -8725,7 +8758,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0800"
+"id": "T0803"
 },
 {
 "en": "Opened without an engraver: only the download works.",
@@ -8736,7 +8769,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0801"
+"id": "T0804"
 },
 {
 "en": "The card is checked again just before saving. If it can't be read, nothing is saved and you get a message. Saving does not start the laser.",
@@ -8747,7 +8780,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0802"
+"id": "T0805"
 },
 {
 "en": "After saving",
@@ -8758,7 +8791,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0803"
+"id": "T0806"
 },
 {
 "en": "{0} is on the SD card.",
@@ -8769,7 +8802,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0804"
+"id": "T0807"
 },
 {
 "en": "Save project file to SD card",
@@ -8780,7 +8813,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0805"
+"id": "T0808"
 },
 {
 "en": "Project saved as {0}",
@@ -8791,7 +8824,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0806"
+"id": "T0809"
 },
 {
 "en": "The project file (.t1p) keeps the objects and settings, so you can edit them later. A new project file gets a number too if the name is taken.",
@@ -8802,7 +8835,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0807"
+"id": "T0810"
 },
 {
 "en": "No engraver connected. You can open a draft from this device.",
@@ -8813,7 +8846,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0808"
+"id": "T0811"
 },
 {
 "en": "Opened a copy of {0}.",
@@ -8824,7 +8857,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0809"
+"id": "T0812"
 },
 {
 "en": "Opened {0}.",
@@ -8835,7 +8868,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0810"
+"id": "T0813"
 },
 {
 "en": "← Back to design",
@@ -8846,7 +8879,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0811"
+"id": "T0814"
 },
 {
 "en": "Reading the SD card…",
@@ -8857,7 +8890,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0812"
+"id": "T0815"
 },
 {
 "en": "There are no drafts on the SD card yet.",
@@ -8868,7 +8901,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0813"
+"id": "T0816"
 },
 {
 "en": "Edit original",
@@ -8879,7 +8912,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0814"
+"id": "T0817"
 },
 {
 "en": "Open a copy",
@@ -8890,7 +8923,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0815"
+"id": "T0818"
 },
 {
 "en": "Edit original: Save overwrites {0}. Open a copy: Save makes a new file with a number.",
@@ -8901,7 +8934,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0816"
+"id": "T0819"
 },
 {
 "en": "Opening replaces what is on the page now.",
@@ -8912,7 +8945,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0817"
+"id": "T0820"
 },
 {
 "en": "Draft name",
@@ -8923,7 +8956,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0818"
+"id": "T0821"
 },
 {
 "en": "If the name is taken, a number is added. After this, Save draft updates the same file.",
@@ -8934,7 +8967,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0819"
+"id": "T0822"
 },
 {
 "en": "Leave Create?",
@@ -8945,7 +8978,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0820"
+"id": "T0823"
 },
 {
 "en": "Your design has changes that are not saved. Create starts empty next time.",
@@ -8956,7 +8989,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0821"
+"id": "T0824"
 },
 {
 "en": "Save draft and leave",
@@ -8967,7 +9000,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0822"
+"id": "T0825"
 },
 {
 "en": "Leave without saving",
@@ -8978,7 +9011,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0823"
+"id": "T0826"
 },
 {
 "en": "Stay in Create",
@@ -8989,7 +9022,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0824"
+"id": "T0827"
 },
 {
 "en": "While the machine works, the draft is kept in this browser and copied to the SD card when Create is open and the machine is idle.",
@@ -9000,7 +9033,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0825"
+"id": "T0828"
 },
 {
 "en": "Create opens when the engraver answers and is idle.",
@@ -9011,7 +9044,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0826"
+"id": "T0829"
 },
 {
 "en": "No connection to the engraver, so STOP on this page does not work. Use the power switch if needed. Create opens again by itself.",
@@ -9022,7 +9055,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0827"
+"id": "T0830"
 },
 {
 "en": "Stopped",
@@ -9033,7 +9066,7 @@
 ],
 "warn": false,
 "note": "Short message: the machine or the laser was stopped.",
-"id": "T0828"
+"id": "T0831"
 },
 {
 "en": "The engraver restarts after STOP. It is back in about 20 seconds.",
@@ -9044,7 +9077,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0829"
+"id": "T0832"
 },
 {
 "en": "No answer",
@@ -9055,7 +9088,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0830"
+"id": "T0833"
 },
 {
 "en": "The engraver does not answer right now. Create opens again by itself.",
@@ -9066,7 +9099,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0831"
+"id": "T0834"
 },
 {
 "en": "Create is locked",
@@ -9078,7 +9111,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0832"
+"id": "T0835"
 },
 {
 "en": "The machine is working. Create opens again by itself when the machine is idle, with your design as you left it.",
@@ -9089,7 +9122,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0833"
+"id": "T0836"
 },
 {
 "en": "The machine is not idle. Create opens again by itself, with your design as you left it.",
@@ -9100,7 +9133,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0834"
+"id": "T0837"
 },
 {
 "en": "The laser is switched on. Create opens again when it is off, with your design as you left it.",
@@ -9111,7 +9144,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0835"
+"id": "T0838"
 },
 {
 "en": "The machine reports an alarm. Home it or check it on the main page.",
@@ -9122,7 +9155,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0836"
+"id": "T0839"
 },
 {
 "en": "Running job",
@@ -9133,7 +9166,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0837"
+"id": "T0840"
 },
 {
 "en": "Pause and cancel with the buttons at the top.",
@@ -9144,7 +9177,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0838"
+"id": "T0841"
 },
 {
 "en": "Save your design",
@@ -9155,7 +9188,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0839"
+"id": "T0842"
 },
 {
 "en": "Draft saved",
@@ -9166,7 +9199,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0840"
+"id": "T0843"
 },
 {
 "en": "While the machine works, the draft is kept in this browser. Create copies it to the SD card when the machine is idle.",
@@ -9177,7 +9210,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0841"
+"id": "T0844"
 },
 {
 "en": "← Design",
@@ -9188,7 +9221,7 @@
 ],
 "warn": false,
 "note": "Button: back to the drawing.",
-"id": "T0842"
+"id": "T0845"
 },
 {
 "en": "← Main page",
@@ -9200,7 +9233,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0843"
+"id": "T0846"
 },
 {
 "en": "Saved",
@@ -9211,7 +9244,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0844"
+"id": "T0847"
 },
 {
 "en": "Save to SD card",
@@ -9222,7 +9255,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0845"
+"id": "T0848"
 },
 {
 "en": "Review and save",
@@ -9233,7 +9266,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0846"
+"id": "T0849"
 },
 {
 "en": "TRY-OUT",
@@ -9244,7 +9277,7 @@
 ],
 "warn": false,
 "note": "State in Create when it is opened without an engraver. At most about 12 letters.",
-"id": "T0847"
+"id": "T0850"
 },
 {
 "en": "CONNECTING",
@@ -9255,7 +9288,7 @@
 ],
 "warn": false,
 "note": "State. Capital letters, short.",
-"id": "T0848"
+"id": "T0851"
 },
 {
 "en": "OFFLINE",
@@ -9266,7 +9299,7 @@
 ],
 "warn": false,
 "note": "State: no connection. Capital letters, short.",
-"id": "T0849"
+"id": "T0852"
 },
 {
 "en": "RESTARTING",
@@ -9277,7 +9310,7 @@
 ],
 "warn": false,
 "note": "State after STOP: the engraver restarts. Capital letters, short.",
-"id": "T0850"
+"id": "T0853"
 },
 {
 "en": "NO ANSWER",
@@ -9288,7 +9321,7 @@
 ],
 "warn": false,
 "note": "State: connected, but the engraver does not reply. Capital letters, short.",
-"id": "T0851"
+"id": "T0854"
 },
 {
 "en": "RUNNING",
@@ -9299,7 +9332,7 @@
 ],
 "warn": false,
 "note": "State: a job is running. Capital letters, short.",
-"id": "T0852"
+"id": "T0855"
 },
 {
 "en": "PAUSED",
@@ -9310,7 +9343,7 @@
 ],
 "warn": false,
 "note": "State: a job is paused, the laser is off. Capital letters, short.",
-"id": "T0853"
+"id": "T0856"
 },
 {
 "en": "HOMING",
@@ -9321,7 +9354,7 @@
 ],
 "warn": false,
 "note": "State: searching for the zero position. Capital letters, short.",
-"id": "T0854"
+"id": "T0857"
 },
 {
 "en": "IDLE",
@@ -9332,7 +9365,7 @@
 ],
 "warn": false,
 "note": "State: free, ready for work. Capital letters, short.",
-"id": "T0855"
+"id": "T0858"
 },
 {
 "en": "No engraver connected",
@@ -9343,7 +9376,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0856"
+"id": "T0859"
 },
 {
 "en": "There is no main page here. This works on the engraver.",
@@ -9354,7 +9387,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0857"
+"id": "T0860"
 },
 {
 "en": "Run",
@@ -9365,7 +9398,7 @@
 ],
 "warn": false,
 "note": "Machine state: a file is running.",
-"id": "T0858"
+"id": "T0861"
 },
 {
 "en": "Hold",
@@ -9376,7 +9409,7 @@
 ],
 "warn": false,
 "note": "Machine state: paused.",
-"id": "T0859"
+"id": "T0862"
 },
 {
 "en": "Jog",
@@ -9387,7 +9420,7 @@
 ],
 "warn": false,
 "note": "Machine state: the head is being moved by hand controls.",
-"id": "T0860"
+"id": "T0863"
 },
 {
 "en": "Alarm",
@@ -9398,29 +9431,29 @@
 ],
 "warn": false,
 "note": "Machine state after an error, for example after the head hit a limit.",
-"id": "T0861"
+"id": "T0864"
 },
 {
 "en": "Close all",
 "lv": "Aizvērt visu",
-"where": "Help, all.onclick :123 #",
+"where": "Help, all.onclick :135 #",
 "pages": [
 "help"
 ],
 "warn": false,
 "note": "",
-"id": "T0862"
+"id": "T0865"
 },
 {
 "en": "Open all",
 "lv": "Atvērt visu",
-"where": "Help, all.onclick :123 #",
+"where": "Help, all.onclick :135 #",
 "pages": [
 "help"
 ],
 "warn": false,
 "note": "",
-"id": "T0863"
+"id": "T0866"
 },
 {
 "en": "Start here",
@@ -9431,7 +9464,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0864"
+"id": "T0867"
 },
 {
 "en": "Screens and functions",
@@ -9442,7 +9475,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0865"
+"id": "T0868"
 },
 {
 "en": "Limits and problems",
@@ -9453,7 +9486,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0866"
+"id": "T0869"
 },
 {
 "en": "Native commands",
@@ -9464,7 +9497,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0867"
+"id": "T0870"
 },
 {
 "en": "Agreement",
@@ -9475,7 +9508,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0868"
+"id": "T0871"
 },
 {
 "en": "Contents",
@@ -9486,7 +9519,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0869"
+"id": "T0872"
 },
 {
 "en": "Connect and first use",
@@ -9497,7 +9530,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0870"
+"id": "T0873"
 },
 {
 "en": "Screen layout and top block",
@@ -9508,7 +9541,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0871"
+"id": "T0874"
 },
 {
 "en": "Control: move and light",
@@ -9519,7 +9552,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0872"
+"id": "T0875"
 },
 {
 "en": "Manual high-power laser",
@@ -9530,7 +9563,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0873"
+"id": "T0876"
 },
 {
 "en": "Laser lock and three tests",
@@ -9541,7 +9574,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0874"
+"id": "T0877"
 },
 {
 "en": "Engrave: run a job",
@@ -9552,7 +9585,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0875"
+"id": "T0878"
 },
 {
 "en": "Ready jobs, quick start, QR codes",
@@ -9563,7 +9596,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0876"
+"id": "T0879"
 },
 {
 "en": "Files: SD card",
@@ -9574,7 +9607,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0877"
+"id": "T0880"
 },
 {
 "en": "Create: make a .nc file",
@@ -9585,7 +9618,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0878"
+"id": "T0881"
 },
 {
 "en": "Settings and console",
@@ -9596,7 +9629,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0879"
+"id": "T0882"
 },
 {
 "en": "All restrictions",
@@ -9607,7 +9640,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0880"
+"id": "T0883"
 },
 {
 "en": "Troubleshooting",
@@ -9618,7 +9651,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0881"
+"id": "T0884"
 },
 {
 "en": "Languages",
@@ -9629,7 +9662,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0882"
+"id": "T0885"
 },
 {
 "en": "G-code commands",
@@ -9640,7 +9673,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0883"
+"id": "T0886"
 },
 {
 "en": "Controller commands",
@@ -9651,7 +9684,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0884"
+"id": "T0887"
 },
 {
 "en": "HTTP links: GET and POST",
@@ -9662,7 +9695,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0885"
+"id": "T0888"
 },
 {
 "en": "curl commands",
@@ -9673,7 +9706,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0886"
+"id": "T0889"
 },
 {
 "en": "Files the pages use",
@@ -9684,7 +9717,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0887"
+"id": "T0890"
 },
 {
 "en": "Recovery",
@@ -9695,7 +9728,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0888"
+"id": "T0891"
 },
 {
 "en": "STOP and PAUSE work only while your device is on the engraver Wi-Fi. If the page shows <b>Not connected</b>, use the power switch.",
@@ -9706,7 +9739,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0889"
+"id": "T0892"
 },
 {
 "en": "STOP turns the laser off at once. The engraver then restarts its connection and is back in about 20 seconds. This is normal. A temporary laser file is removed after reconnecting.",
@@ -9717,7 +9750,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0890"
+"id": "T0893"
 },
 {
 "en": "PAUSE turns the laser off. RESUME continues the job.",
@@ -9728,7 +9761,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0891"
+"id": "T0894"
 },
 {
 "en": "Keep <a>tilt protection</a> on. Without it the laser keeps firing when the machine is tilted or falls over.",
@@ -9739,7 +9772,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0892"
+"id": "T0895"
 },
 {
 "en": "The laser fires only through files on the SD card, which the machine runs itself. The page's files always end with laser off.",
@@ -9750,7 +9783,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0893"
+"id": "T0896"
 },
 {
 "en": "Do not fire the laser by typing commands in the console or a browser address. This has dropped the Wi-Fi and once left the laser on until the power was cut.",
@@ -9761,7 +9794,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0894"
+"id": "T0897"
 },
 {
 "en": "Remove fumes with ventilation. Keep a fire extinguisher near. Never engrave PVC or vinyl.",
@@ -9772,7 +9805,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0895"
+"id": "T0898"
 },
 {
 "en": "Anyone on the engraver Wi-Fi can control the machine. The web interface has no login.",
@@ -9783,7 +9816,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T0896"
+"id": "T0899"
 },
 {
 "en": "Switch the engraver on.",
@@ -9794,7 +9827,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0897"
+"id": "T0900"
 },
 {
 "en": "Join the engraver Wi-Fi with your phone or PC.",
@@ -9805,7 +9838,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0898"
+"id": "T0901"
 },
 {
 "en": "Open <code>http://192.168.4.1</code>",
@@ -9816,7 +9849,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0899"
+"id": "T0902"
 },
 {
 "en": "Wait for <b>Idle</b> in the top block.",
@@ -9827,7 +9860,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0900"
+"id": "T0903"
 },
 {
 "en": "Press <b>Home</b>. The position then shows X 0, Y 0 at the front-left corner.",
@@ -9838,7 +9871,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0901"
+"id": "T0904"
 },
 {
 "en": "On first use, pass the three <a>laser tests</a>.",
@@ -9849,7 +9882,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0902"
+"id": "T0905"
 },
 {
 "en": "Focus the laser by hand on the machine. The page has no Z control.",
@@ -9860,7 +9893,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0903"
+"id": "T0906"
 },
 {
 "en": "Use one browser and one tab. Extra tabs can open parallel sessions to the controller.",
@@ -9871,7 +9904,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0904"
+"id": "T0907"
 },
 {
 "en": "A PC may leave the engraver Wi-Fi by itself because it has no internet. Windows has done this on this setup.",
@@ -9882,7 +9915,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0905"
+"id": "T0908"
 },
 {
 "en": "The top block is the same on every main page screen.",
@@ -9893,7 +9926,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0906"
+"id": "T0909"
 },
 {
 "en": "State",
@@ -9904,7 +9937,7 @@
 ],
 "warn": false,
 "note": "State of the machine.",
-"id": "T0907"
+"id": "T0910"
 },
 {
 "en": "Idle, Run, Hold, Alarm and so on.",
@@ -9915,7 +9948,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0908"
+"id": "T0911"
 },
 {
 "en": "Position",
@@ -9926,7 +9959,7 @@
 ],
 "warn": false,
 "note": "Position of the laser head.",
-"id": "T0909"
+"id": "T0912"
 },
 {
 "en": "Head position, or a warning such as not homed.",
@@ -9937,7 +9970,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0910"
+"id": "T0913"
 },
 {
 "en": "<a>Tilt protection</a> is switched off.",
@@ -9948,7 +9981,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0911"
+"id": "T0914"
 },
 {
 "en": "Homes X and Y.",
@@ -9959,7 +9992,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0912"
+"id": "T0915"
 },
 {
 "en": "Emergency stop. During a job it shows Cancel job with PAUSE or RESUME.",
@@ -9970,7 +10003,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0913"
+"id": "T0916"
 },
 {
 "en": "Bottom bar: <b>Control, Engrave, Files, Create, Settings, Help</b>.",
@@ -9981,7 +10014,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0914"
+"id": "T0917"
 },
 {
 "en": "Page",
@@ -9992,7 +10025,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0915"
+"id": "T0918"
 },
 {
 "en": "When it opens",
@@ -10003,7 +10036,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0916"
+"id": "T0919"
 },
 {
 "en": "Only connected and Idle, with no job and no laser on. Also locked during uploads, SD saves, page installs and with status reading off.",
@@ -10014,7 +10047,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0917"
+"id": "T0920"
 },
 {
 "en": "Only Idle or Alarm. Locked while anything runs.",
@@ -10025,7 +10058,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0918"
+"id": "T0921"
 },
 {
 "en": "<b>From home</b> is the machine position. <b>From your zero</b> counts from the point you set.",
@@ -10036,7 +10069,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0919"
+"id": "T0922"
 },
 {
 "en": "Arrows move one step per tap. Set the step for X and Y separately. There is no continuous movement.",
@@ -10047,7 +10080,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0920"
+"id": "T0923"
 },
 {
 "en": "<b>Move speed</b> sets how fast the arrows and Go move the head.",
@@ -10058,7 +10091,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0921"
+"id": "T0924"
 },
 {
 "en": "<b>Go to position</b>: enter X and Y, press Go.",
@@ -10069,7 +10102,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0922"
+"id": "T0925"
 },
 {
 "en": "<b>Set your zero here</b> makes the current place your zero.",
@@ -10080,7 +10113,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0923"
+"id": "T0926"
 },
 {
 "en": "Every move is checked against the working area (default 55 x 55 mm). A move outside is refused, with the edge and the distance named. Not homed gives a warning only.",
@@ -10091,7 +10124,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0924"
+"id": "T0927"
 },
 {
 "en": "A weak dot to place your material. Default 1% for 4 seconds, never above 5%.",
@@ -10102,7 +10135,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0925"
+"id": "T0928"
 },
 {
 "en": "The head trembles by 0.05 mm while the light is on. This is on purpose: the <a>tilt sensor</a> reacts only while the head moves.",
@@ -10113,7 +10146,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0926"
+"id": "T0929"
 },
 {
 "en": "<b>Laser off</b> switches the laser off.",
@@ -10124,7 +10157,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0927"
+"id": "T0930"
 },
 {
 "en": "Needs the laser to be unlocked.",
@@ -10135,7 +10168,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0928"
+"id": "T0931"
 },
 {
 "en": "Shows the last line of the job log. <b>Open in Engrave</b> loads that file.",
@@ -10146,7 +10179,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0929"
+"id": "T0932"
 },
 {
 "en": "Press <b>Start light test</b>. The laser fires at 1% for 4 seconds where the head is, so put scrap material under it.",
@@ -10157,7 +10190,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0930"
+"id": "T0933"
 },
 {
 "en": "Answer if the laser came on and went off by itself. <b>No</b> locks the laser completely until the three tests pass again.",
@@ -10168,7 +10201,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0931"
+"id": "T0934"
 },
 {
 "en": "Use",
@@ -10179,7 +10212,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0932"
+"id": "T0935"
 },
 {
 "en": "Press <b>Start manual laser</b> and confirm.",
@@ -10190,7 +10223,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0933"
+"id": "T0936"
 },
 {
 "en": "Press <b>Acknowledge</b> during the block to get another block. If you do not, the laser stops at the end.",
@@ -10201,7 +10234,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0934"
+"id": "T0937"
 },
 {
 "en": "The head stays where it is.",
@@ -10212,18 +10245,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0935"
-},
-{
-"en": "Power and time go back to 1% and 10 seconds after a reload.",
-"lv": "Pēc pārlādes jauda un laiks atgriežas uz 1% un 10 sekundēm.",
-"where": "Help, section Manual high-power laser",
-"pages": [
-"help"
-],
-"warn": false,
-"note": "",
-"id": "T0936"
+"id": "T0938"
 },
 {
 "en": "A test without the laser is available.",
@@ -10234,7 +10256,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0937"
+"id": "T0939"
 },
 {
 "en": "Stops the machine and turns the laser off when it is tilted. Switch it in Settings, under Machine.",
@@ -10245,7 +10267,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0938"
+"id": "T0940"
 },
 {
 "en": "It reacts to the <b>angle</b> (setting $49, normally 15 degrees). Lifting the machine straight up does not trigger it.",
@@ -10256,7 +10278,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0939"
+"id": "T0941"
 },
 {
 "en": "It reacts only <b>while the head moves</b>. The positioning light, manual laser and framing therefore move the head very slightly all the time. A file with the laser on during a wait (<code>G4</code>) is not protected during that wait.",
@@ -10267,7 +10289,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0940"
+"id": "T0942"
 },
 {
 "en": "After it triggers, the connection drops for about 20 seconds. Set the machine down and press Home.",
@@ -10278,7 +10300,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0941"
+"id": "T0943"
 },
 {
 "en": "In Settings, under Laser safety, press <b>Run tilt test</b>. The laser stays off, the head trembles for 30 seconds, and the machine must stop when you tilt it. Run it after a firmware change or when in doubt.",
@@ -10289,7 +10311,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0942"
+"id": "T0944"
 },
 {
 "en": "On and off",
@@ -10300,7 +10322,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0943"
+"id": "T0945"
 },
 {
 "en": "<b>Switching it off</b> needs a tick on the safety warning and the word <b>confirm</b>. It works only while the machine is idle.",
@@ -10311,7 +10333,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0944"
+"id": "T0946"
 },
 {
 "en": "<b>Off is only for now.</b> The page switches it on again after a restart, a reload or a new connection, once the machine is idle, and tells you.",
@@ -10322,7 +10344,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0945"
+"id": "T0947"
 },
 {
 "en": "While it is off, the top block shows TILT OFF, and each engraving or ready job first asks for a tick on a warning.",
@@ -10333,7 +10355,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0946"
+"id": "T0948"
 },
 {
 "en": "If the setting could not be read, the page treats it as off.",
@@ -10344,7 +10366,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0947"
+"id": "T0949"
 },
 {
 "en": "The engraver itself remembers \"off\" even without power. Until this page is opened, a job started from another app runs without the protection.",
@@ -10355,7 +10377,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0948"
+"id": "T0950"
 },
 {
 "en": "The laser stays locked until three tests pass, in this order. Find them in Settings, under Laser safety.",
@@ -10366,7 +10388,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0949"
+"id": "T0951"
 },
 {
 "en": "<b>Move</b>: the head moves to 25 / 25 and back. No laser.",
@@ -10377,7 +10399,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0950"
+"id": "T0952"
 },
 {
 "en": "<b>STOP</b>: a slow move that you stop. No laser. If STOP fails, the laser locks.",
@@ -10388,7 +10410,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0951"
+"id": "T0953"
 },
 {
 "en": "<b>Light</b>: 1% for 4 seconds. You confirm what you saw.",
@@ -10399,7 +10421,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0952"
+"id": "T0954"
 },
 {
 "en": "<b>Lock the laser</b> locks it again. A saved ready job runs on other devices without these tests.",
@@ -10410,7 +10432,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0953"
+"id": "T0955"
 },
 {
 "en": "Pick a file",
@@ -10421,7 +10443,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0954"
+"id": "T0956"
 },
 {
 "en": "Choose from the SD card list, <b>Last job</b>, or a favorite (★). Favorites are kept in this browser and in the backup file only.",
@@ -10432,7 +10454,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0955"
+"id": "T0957"
 },
 {
 "en": "Preview and checks",
@@ -10443,7 +10465,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0956"
+"id": "T0958"
 },
 {
 "en": "10 mm grid, job shape, box around it and head position. Can be hidden.",
@@ -10454,7 +10476,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0957"
+"id": "T0959"
 },
 {
 "en": "Shows job size, area size, estimated time and highest power in the file.",
@@ -10465,7 +10487,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0958"
+"id": "T0960"
 },
 {
 "en": "Files over 2 MB have no preview and no framing.",
@@ -10476,7 +10498,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0959"
+"id": "T0961"
 },
 {
 "en": "The job is checked against the area. If it does not fit, change its place or size.",
@@ -10487,7 +10509,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0960"
+"id": "T0962"
 },
 {
 "en": "Speed, power and presets",
@@ -10498,7 +10520,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0961"
+"id": "T0963"
 },
 {
 "en": "Speed and power are percent of the values in the file, from 10 to 200%.",
@@ -10509,7 +10531,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0962"
+"id": "T0964"
 },
 {
 "en": "A preset keeps speed, power and framing. Use, Save, Save as new, Delete.",
@@ -10520,7 +10542,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0963"
+"id": "T0965"
 },
 {
 "en": "Traces the job position at positioning power before you engrave. Options show only when framing is ticked.",
@@ -10531,7 +10553,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0964"
+"id": "T0966"
 },
 {
 "en": "Rectangle around the job.",
@@ -10542,7 +10564,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0965"
+"id": "T0967"
 },
 {
 "en": "Outer shape of the paths.",
@@ -10553,7 +10575,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0966"
+"id": "T0968"
 },
 {
 "en": "Center lines.",
@@ -10564,7 +10586,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0967"
+"id": "T0969"
 },
 {
 "en": "Around the corners.",
@@ -10575,7 +10597,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0968"
+"id": "T0970"
 },
 {
 "en": "Back and forth along one axis, to line up the object.",
@@ -10586,7 +10608,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0969"
+"id": "T0971"
 },
 {
 "en": "Set framing speed and passes. <b>Trace now</b> traces without starting. A trace that leaves the area is refused as a whole.",
@@ -10597,7 +10619,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0970"
+"id": "T0972"
 },
 {
 "en": "Start",
@@ -10608,7 +10630,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0971"
+"id": "T0973"
 },
 {
 "en": "Press <b>Start engraving</b>: framing (if on), confirmation, overrides reset to 100%, your speed and power set, file runs.",
@@ -10619,7 +10641,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0972"
+"id": "T0974"
 },
 {
 "en": "While running",
@@ -10630,7 +10652,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0973"
+"id": "T0975"
 },
 {
 "en": "PAUSE and Cancel job. When paused: RESUME and Cancel job.",
@@ -10641,7 +10663,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0974"
+"id": "T0976"
 },
 {
 "en": "Progress, time and an approximate line number.",
@@ -10652,7 +10674,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0975"
+"id": "T0977"
 },
 {
 "en": "Speed and power can be changed. <b>Both back to 100%</b> resets them.",
@@ -10663,7 +10685,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0976"
+"id": "T0978"
 },
 {
 "en": "Framing is locked. When paused, you may move inside the area.",
@@ -10674,7 +10696,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0977"
+"id": "T0979"
 },
 {
 "en": "A job started from another device is named as such.",
@@ -10685,7 +10707,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0978"
+"id": "T0980"
 },
 {
 "en": "Each finished job adds one line to <code>joblog.txt</code>.",
@@ -10696,7 +10718,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0979"
+"id": "T0981"
 },
 {
 "en": "A ready job is a copy of a file with speed, power and framing already built in. The original is not changed.",
@@ -10707,7 +10729,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0980"
+"id": "T0982"
 },
 {
 "en": "On Engrave, set speed, power and framing.",
@@ -10718,7 +10740,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0981"
+"id": "T0983"
 },
 {
 "en": "Press <b>Save as ready job</b>. The laser must be unlocked.",
@@ -10729,7 +10751,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0982"
+"id": "T0984"
 },
 {
 "en": "Choose Home before the job and the pause after framing. It is saved as <code>name_ready.nc</code>.",
@@ -10740,7 +10762,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0983"
+"id": "T0985"
 },
 {
 "en": "<b>Quick start</b> opens from Engrave, Files, or this link:",
@@ -10751,7 +10773,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0984"
+"id": "T0986"
 },
 {
 "en": "The link never starts the laser. Only the Start button does.",
@@ -10762,7 +10784,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0985"
+"id": "T0987"
 },
 {
 "en": "<b>QR codes</b>: one joins the Wi-Fi, one opens the job. Each has text to copy, print and image. You type the Wi-Fi password once; it stays in that browser.",
@@ -10773,7 +10795,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0986"
+"id": "T0988"
 },
 {
 "en": "Anyone with the Wi-Fi QR code or its text can join the engraver.",
@@ -10784,7 +10806,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0987"
+"id": "T0989"
 },
 {
 "en": "<b>G-code</b> or <b>All files</b>, Refresh, folders.",
@@ -10795,7 +10817,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0988"
+"id": "T0990"
 },
 {
 "en": "Upload any file type. Replacing an existing name asks first.",
@@ -10806,7 +10828,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0989"
+"id": "T0991"
 },
 {
 "en": "Per file: Send to engrave, View, Download, Protect, Delete.",
@@ -10817,7 +10839,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0990"
+"id": "T0992"
 },
 {
 "en": "Select all, Deselect, delete many. Protected files are skipped.",
@@ -10828,7 +10850,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0991"
+"id": "T0993"
 },
 {
 "en": "New files are not protected by default.",
@@ -10839,7 +10861,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0992"
+"id": "T0994"
 },
 {
 "en": "Tap a Ready file to open quick start or QR codes.",
@@ -10850,7 +10872,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0993"
+"id": "T0995"
 },
 {
 "en": "Draft files (<code>.t1p</code>) show only under All files.",
@@ -10861,7 +10883,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0994"
+"id": "T0996"
 },
 {
 "en": "The engraver runs G-code files with the <code>.nc</code> extension.",
@@ -10872,7 +10894,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0995"
+"id": "T0997"
 },
 {
 "en": "For drafts from pictures, text and basic shapes. It is not a full vector editor. Home and STOP are at the top (Cancel job and PAUSE during a job). <b>Main page</b> and <b>Review and save</b> are at the bottom.",
@@ -10883,7 +10905,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0996"
+"id": "T0998"
 },
 {
 "en": "Screen",
@@ -10894,7 +10916,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0997"
+"id": "T0999"
 },
 {
 "en": "The preview stays at the top. Drag an object to move it, drag its corners to resize it. The line under it shows the size, or in red which edge is crossed.",
@@ -10905,7 +10927,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0998"
+"id": "T1000"
 },
 {
 "en": "<b>+ Image</b>, <b>+ Text</b>, <b>+ Shape</b> add objects. Tap an object button to pick it. On a small screen these share one row that scrolls sideways.",
@@ -10916,7 +10938,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T0999"
+"id": "T1001"
 },
 {
 "en": "Four tabs: <b>Edit</b>, <b>Output</b>, <b>Laser</b>, <b>Draft</b>. Scroll inside a tab to see all of it.",
@@ -10927,7 +10949,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1000"
+"id": "T1002"
 },
 {
 "en": "<b>Undo</b> brings back deleted objects (the last 10). It does not undo other changes.",
@@ -10938,7 +10960,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1001"
+"id": "T1003"
 },
 {
 "en": "Edit: the picked object",
@@ -10949,7 +10971,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1002"
+"id": "T1004"
 },
 {
 "en": "<b>Text</b>: wording, font from your device, bold, italic, letter height, left, center or right, place, duplicate, delete.",
@@ -10960,7 +10982,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1003"
+"id": "T1005"
 },
 {
 "en": "<b>Picture</b>: width, height, place, keep proportions, Fit to area, Center, Rotate 90°, duplicate, delete.",
@@ -10971,7 +10993,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1004"
+"id": "T1006"
 },
 {
 "en": "<b>Shape</b>: rectangle, ellipse, line, polygon or star, corner radius or number of corners, then size and place as for a picture.",
@@ -10982,7 +11004,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1005"
+"id": "T1007"
 },
 {
 "en": "To paste a picture, use the paste box. It shows when nothing or a picture is picked. SVG, JPG or PNG, up to 40 MB, SVG up to 3 MB.",
@@ -10993,7 +11015,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1006"
+"id": "T1008"
 },
 {
 "en": "Output: how the picked object is engraved",
@@ -11004,7 +11026,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1007"
+"id": "T1009"
 },
 {
 "en": "<b>Filled</b> is engraved line by line. <b>Outline</b> makes the laser follow the edges. A line shape can only be an outline.",
@@ -11015,7 +11037,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1008"
+"id": "T1010"
 },
 {
 "en": "Pictures, Filled: grayscale or black and white (with threshold), brightness, contrast, invert.",
@@ -11026,7 +11048,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1009"
+"id": "T1011"
 },
 {
 "en": "Pictures, Outline: trace threshold, smoothing, ignore small specks, brightness, contrast, invert. SVG files can use the drawing's own lines.",
@@ -11037,7 +11059,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1010"
+"id": "T1012"
 },
 {
 "en": "Laser: the whole file",
@@ -11048,7 +11070,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1011"
+"id": "T1013"
 },
 {
 "en": "Laser module (1.6 W or 0.5 W), speed, power and line spacing (0.05 to 0.5 mm, for filled parts).",
@@ -11059,7 +11081,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1012"
+"id": "T1014"
 },
 {
 "en": "Last values are remembered for each module. Test on scrap first.",
@@ -11070,7 +11092,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1013"
+"id": "T1015"
 },
 {
 "en": "One speed and power per file. For different settings, save separate files.",
@@ -11081,7 +11103,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1014"
+"id": "T1016"
 },
 {
 "en": "Save the engraving file",
@@ -11092,7 +11114,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1015"
+"id": "T1017"
 },
 {
 "en": "<b>Review and save</b> is off while an object is outside the area.",
@@ -11103,7 +11125,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1016"
+"id": "T1018"
 },
 {
 "en": "Then press <b>Save to SD card</b> at the bottom, or Download to this device. <b>Design</b> goes back. An existing name gets a number; nothing is overwritten.",
@@ -11114,7 +11136,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1017"
+"id": "T1019"
 },
 {
 "en": "A file over 3 MB can take minutes to upload. A wider line spacing makes it smaller.",
@@ -11125,7 +11147,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1018"
+"id": "T1020"
 },
 {
 "en": "Saving does not start the laser. <b>Send to engrave</b> only opens the file.",
@@ -11136,7 +11158,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1019"
+"id": "T1021"
 },
 {
 "en": "Draft tab (.t1p files)",
@@ -11147,7 +11169,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1020"
+"id": "T1022"
 },
 {
 "en": "<b>Save draft</b> keeps the objects for later editing. A draft is not an engraving file.",
@@ -11158,7 +11180,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1021"
+"id": "T1023"
 },
 {
 "en": "<b>Open draft</b> reads the SD card: <b>Edit original</b> overwrites it on the next save, <b>Open a copy</b> keeps it. <b>Open from this device</b> and <b>Download to this device</b> use your phone or PC.",
@@ -11169,7 +11191,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1022"
+"id": "T1024"
 },
 {
 "en": "While the machine works, a draft is kept in this browser and copied to the SD card when Create is open and the machine is idle.",
@@ -11180,7 +11202,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1023"
+"id": "T1025"
 },
 {
 "en": "Leaving with unsaved changes asks first. Create starts empty next time.",
@@ -11191,7 +11213,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1024"
+"id": "T1026"
 },
 {
 "en": "Lines sent and received with time stamps. Pause, Clear, full screen.",
@@ -11202,7 +11224,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1025"
+"id": "T1027"
 },
 {
 "en": "Command field with Send.",
@@ -11213,7 +11235,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1026"
+"id": "T1028"
 },
 {
 "en": "Status reading: every second, every 3 seconds, or off.",
@@ -11224,7 +11246,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1027"
+"id": "T1029"
 },
 {
 "en": "Show status readings; read the SD card on connect.",
@@ -11235,7 +11257,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1028"
+"id": "T1030"
 },
 {
 "en": "Command table.",
@@ -11246,7 +11268,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1029"
+"id": "T1031"
 },
 {
 "en": "Console commands skip the working area check and the power confirmation.",
@@ -11257,7 +11279,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1030"
+"id": "T1032"
 },
 {
 "en": "Area width and depth, slowest and fastest move.",
@@ -11268,7 +11290,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1031"
+"id": "T1033"
 },
 {
 "en": "<a>Tilt protection</a>. Switching it off is only for now.",
@@ -11279,7 +11301,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1032"
+"id": "T1034"
 },
 {
 "en": "Changes apply at once but stay in this browser until you press <b>Save</b> (SD card). <b>Restore</b> reads them back.",
@@ -11290,7 +11312,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1033"
+"id": "T1035"
 },
 {
 "en": "Changed values are marked and can be set back to default.",
@@ -11301,7 +11323,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1034"
+"id": "T1036"
 },
 {
 "en": "Backup file: settings, presets, favorites and framing choice.",
@@ -11312,7 +11334,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1035"
+"id": "T1037"
 },
 {
 "en": "Page and firmware version.",
@@ -11323,7 +11345,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1036"
+"id": "T1038"
 },
 {
 "en": "<b>Back up page</b>, <b>Install new page</b>, <b>Roll back</b>. These are for the main page.",
@@ -11334,7 +11356,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1037"
+"id": "T1039"
 },
 {
 "en": "Files in the controller storage: list, upload, delete. Use it to update <code>create.html.gz</code> and <code>help.html.gz</code>.",
@@ -11345,7 +11367,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1038"
+"id": "T1040"
 },
 {
 "en": "Deleting <code>index.html.gz</code> removes the main page. See <a>Recovery</a>.",
@@ -11356,7 +11378,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1039"
+"id": "T1041"
 },
 {
 "en": "Item",
@@ -11367,7 +11389,7 @@
 ],
 "warn": false,
 "note": "Table heading: what is limited.",
-"id": "T1040"
+"id": "T1042"
 },
 {
 "en": "Limit",
@@ -11378,7 +11400,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1041"
+"id": "T1043"
 },
 {
 "en": "Working area",
@@ -11389,7 +11411,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1042"
+"id": "T1044"
 },
 {
 "en": "55 x 55 mm from front-left home",
@@ -11400,7 +11422,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1043"
+"id": "T1045"
 },
 {
 "en": "up to 1000 mm/min",
@@ -11411,7 +11433,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1044"
+"id": "T1046"
 },
 {
 "en": "Power scale",
@@ -11422,7 +11444,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1045"
+"id": "T1047"
 },
 {
 "en": "S0 to S1000 (1% = S10)",
@@ -11433,7 +11455,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1046"
+"id": "T1048"
 },
 {
 "en": "5% at most",
@@ -11444,7 +11466,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1047"
+"id": "T1049"
 },
 {
 "en": "Manual block",
@@ -11455,7 +11477,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1048"
+"id": "T1050"
 },
 {
 "en": "Job overrides",
@@ -11466,7 +11488,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1049"
+"id": "T1051"
 },
 {
 "en": "10 to 200%",
@@ -11477,7 +11499,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1050"
+"id": "T1052"
 },
 {
 "en": "Preview and framing",
@@ -11488,7 +11510,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1051"
+"id": "T1053"
 },
 {
 "en": "files up to 2 MB",
@@ -11499,7 +11521,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1052"
+"id": "T1054"
 },
 {
 "en": "Create pictures",
@@ -11510,7 +11532,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1053"
+"id": "T1055"
 },
 {
 "en": "40 MB at most, SVG 3 MB",
@@ -11521,7 +11543,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1054"
+"id": "T1056"
 },
 {
 "en": "Z axis",
@@ -11532,7 +11554,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1055"
+"id": "T1057"
 },
 {
 "en": "not controlled, focus by hand",
@@ -11543,7 +11565,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1056"
+"id": "T1058"
 },
 {
 "en": "Soft limits",
@@ -11554,7 +11576,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1057"
+"id": "T1059"
 },
 {
 "en": "off in the controller ($20=0). The page checks its own moves, not console commands.",
@@ -11565,7 +11587,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1058"
+"id": "T1060"
 },
 {
 "en": "locked until three tests pass",
@@ -11576,7 +11598,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1059"
+"id": "T1061"
 },
 {
 "en": "only when Idle",
@@ -11587,7 +11609,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1060"
+"id": "T1062"
 },
 {
 "en": "only Idle or Alarm",
@@ -11598,7 +11620,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1061"
+"id": "T1063"
 },
 {
 "en": "Commands",
@@ -11609,7 +11631,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1062"
+"id": "T1064"
 },
 {
 "en": "one at a time, 8 s timeout, 20 waiting at most",
@@ -11620,7 +11642,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1063"
+"id": "T1065"
 },
 {
 "en": "Known gaps",
@@ -11631,7 +11653,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1064"
+"id": "T1066"
 },
 {
 "en": "The line number during a job and on pause is approximate.",
@@ -11642,7 +11664,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1065"
+"id": "T1067"
 },
 {
 "en": "STOP works only while your device is on the engraver Wi-Fi.",
@@ -11653,7 +11675,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1066"
+"id": "T1068"
 },
 {
 "en": "No message about which device started a run.",
@@ -11664,7 +11686,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1067"
+"id": "T1069"
 },
 {
 "en": "A job is not logged if the page is closed.",
@@ -11675,7 +11697,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1068"
+"id": "T1070"
 },
 {
 "en": "Favorites are not saved on the SD card.",
@@ -11686,7 +11708,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1069"
+"id": "T1071"
 },
 {
 "en": "Problem",
@@ -11697,7 +11719,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1070"
+"id": "T1072"
 },
 {
 "en": "What to do",
@@ -11708,7 +11730,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1071"
+"id": "T1073"
 },
 {
 "en": "Wait until Idle. After an alarm, home on the main page. Turn status reading on.",
@@ -11719,7 +11741,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1072"
+"id": "T1074"
 },
 {
 "en": "Check you are on the engraver Wi-Fi. Turn off automatic switching to other networks. Reload.",
@@ -11730,7 +11752,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1073"
+"id": "T1075"
 },
 {
 "en": "Lost after STOP",
@@ -11741,7 +11763,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1074"
+"id": "T1076"
 },
 {
 "en": "Wait about 20 seconds.",
@@ -11752,7 +11774,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1075"
+"id": "T1077"
 },
 {
 "en": "Laser will not stop",
@@ -11763,7 +11785,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1076"
+"id": "T1078"
 },
 {
 "en": "Switch the power off.",
@@ -11774,7 +11796,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1077"
+"id": "T1079"
 },
 {
 "en": "Strange behaviour after an update",
@@ -11785,7 +11807,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1078"
+"id": "T1080"
 },
 {
 "en": "Clear the browser cache and reload.",
@@ -11796,7 +11818,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1079"
+"id": "T1081"
 },
 {
 "en": "Move refused",
@@ -11807,7 +11829,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1080"
+"id": "T1082"
 },
 {
 "en": "Home, check the area size in Settings.",
@@ -11818,7 +11840,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1081"
+"id": "T1083"
 },
 {
 "en": "Laser buttons locked",
@@ -11829,7 +11851,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1082"
+"id": "T1084"
 },
 {
 "en": "Pass the three tests.",
@@ -11840,7 +11862,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1083"
+"id": "T1085"
 },
 {
 "en": "Tilt protection came back on",
@@ -11851,7 +11873,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1084"
+"id": "T1086"
 },
 {
 "en": "Normal after a restart, a reload or a new connection.",
@@ -11862,7 +11884,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1085"
+"id": "T1087"
 },
 {
 "en": "See <a>Recovery</a>.",
@@ -11873,7 +11895,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1086"
+"id": "T1088"
 },
 {
 "en": "Laser does not fire with M3",
@@ -11884,7 +11906,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1087"
+"id": "T1089"
 },
 {
 "en": "In laser mode, M3 alone does not fire. It needs an active G1 move. G0 never fires.",
@@ -11895,7 +11917,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1088"
+"id": "T1090"
 },
 {
 "en": "Alarm codes",
@@ -11906,7 +11928,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1089"
+"id": "T1091"
 },
 {
 "en": "Standard GRBL 1.1 meanings, not tested on this machine.",
@@ -11917,7 +11939,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1090"
+"id": "T1092"
 },
 {
 "en": "Limit switch hit",
@@ -11928,7 +11950,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1091"
+"id": "T1093"
 },
 {
 "en": "Move target outside travel",
@@ -11939,7 +11961,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1092"
+"id": "T1094"
 },
 {
 "en": "Reset while moving, position may be lost",
@@ -11950,7 +11972,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1093"
+"id": "T1095"
 },
 {
 "en": "Probe failed",
@@ -11961,7 +11983,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1094"
+"id": "T1096"
 },
 {
 "en": "Homing reset",
@@ -11972,7 +11994,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1095"
+"id": "T1097"
 },
 {
 "en": "Door opened while homing",
@@ -11983,7 +12005,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1096"
+"id": "T1098"
 },
 {
 "en": "Homing could not leave the switch",
@@ -11994,7 +12016,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1097"
+"id": "T1099"
 },
 {
 "en": "Homing could not find the switch",
@@ -12005,7 +12027,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1098"
+"id": "T1100"
 },
 {
 "en": "After an alarm, press Home again.",
@@ -12016,7 +12038,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1099"
+"id": "T1101"
 },
 {
 "en": "Choose the language in Settings, at the top. It counts for the main page, Create and Help in this browser. The page reloads, so do it while the machine is idle.",
@@ -12027,7 +12049,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1100"
+"id": "T1102"
 },
 {
 "en": "English is built in. Every other language is one file in the controller storage, for example <code>lang-lv.json.gz</code>.",
@@ -12038,7 +12060,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1101"
+"id": "T1103"
 },
 {
 "en": "<b>Add a language file</b> checks the file, stores it and switches to it.",
@@ -12049,7 +12071,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1102"
+"id": "T1104"
 },
 {
 "en": "A text without a translation stays in English. The button STOP is always in English.",
@@ -12060,7 +12082,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1103"
+"id": "T1105"
 },
 {
 "en": "<b>EN</b> next to a warning shows the English original.",
@@ -12071,7 +12093,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1104"
+"id": "T1106"
 },
 {
 "en": "Make a translation",
@@ -12082,7 +12104,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1105"
+"id": "T1107"
 },
 {
 "en": "Copy an existing language file, change <code>code</code>, <code>name</code> and <code>translator</code>, and translate the text on the right side of each line. Keep the left side, <code>{0}</code> and the tags as they are. No page code has to be changed.",
@@ -12093,7 +12115,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1106"
+"id": "T1108"
 },
 {
 "en": "M3 and M4 control the laser. Use them in files, not typed by hand.",
@@ -12104,7 +12126,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1107"
+"id": "T1109"
 },
 {
 "en": "Code",
@@ -12115,7 +12137,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1108"
+"id": "T1110"
 },
 {
 "en": "Meaning",
@@ -12126,7 +12148,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1109"
+"id": "T1111"
 },
 {
 "en": "Fast move, laser does not fire",
@@ -12137,7 +12159,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1110"
+"id": "T1112"
 },
 {
 "en": "Move at feed F (mm/min), laser fires here",
@@ -12148,7 +12170,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1111"
+"id": "T1113"
 },
 {
 "en": "Arcs, clockwise and counter-clockwise",
@@ -12159,7 +12181,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1112"
+"id": "T1114"
 },
 {
 "en": "Wait 4 seconds",
@@ -12170,7 +12192,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1113"
+"id": "T1115"
 },
 {
 "en": "Inches, millimetres",
@@ -12181,7 +12203,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1114"
+"id": "T1116"
 },
 {
 "en": "Absolute, relative positions",
@@ -12192,7 +12214,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1115"
+"id": "T1117"
 },
 {
 "en": "Count the current place as zero",
@@ -12203,7 +12225,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1116"
+"id": "T1118"
 },
 {
 "en": "Remove that zero",
@@ -12214,7 +12236,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1117"
+"id": "T1119"
 },
 {
 "en": "Feed in units per minute",
@@ -12225,7 +12247,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1118"
+"id": "T1120"
 },
 {
 "en": "Save the current place as work zero",
@@ -12236,7 +12258,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1119"
+"id": "T1121"
 },
 {
 "en": "Laser on, constant power (10%)",
@@ -12247,7 +12269,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1120"
+"id": "T1122"
 },
 {
 "en": "Laser on, power follows speed",
@@ -12258,7 +12280,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1121"
+"id": "T1123"
 },
 {
 "en": "G2, G3, G20 and G10 are standard GRBL. The rest are used by this page or listed by Hanboost.",
@@ -12269,7 +12291,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1122"
+"id": "T1124"
 },
 {
 "en": "Light test file (example)",
@@ -12280,7 +12302,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1123"
+"id": "T1125"
 },
 {
 "en": "This is the Hanboost app's light test: 1% for 4 seconds. Always end a file with M5.",
@@ -12291,7 +12313,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1124"
+"id": "T1126"
 },
 {
 "en": "During <code>G4</code> the tilt sensor does nothing. The page's own light and manual files therefore use very small moves (<code>G1 X0.05 F40</code>, <code>G1 X0</code>, repeated) instead of <code>G4</code>. They also have <code>G92 X0 Y0</code> after G94. The firmware sends the head to zero when a file ends, so this keeps it in place. <code>G92.1</code> follows after the run.",
@@ -12302,7 +12324,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1125"
+"id": "T1127"
 },
 {
 "en": "Information and movement",
@@ -12313,7 +12335,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1126"
+"id": "T1128"
 },
 {
 "en": "Status and position",
@@ -12324,7 +12346,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1127"
+"id": "T1129"
 },
 {
 "en": "All settings",
@@ -12335,7 +12357,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1128"
+"id": "T1130"
 },
 {
 "en": "Firmware info",
@@ -12346,7 +12368,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1129"
+"id": "T1131"
 },
 {
 "en": "Move by a distance",
@@ -12357,7 +12379,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1130"
+"id": "T1132"
 },
 {
 "en": "Move to a position",
@@ -12368,7 +12390,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1131"
+"id": "T1133"
 },
 {
 "en": "Tilt protection on / off. The engraver stores it, but the page switches it on again",
@@ -12379,7 +12401,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1132"
+"id": "T1134"
 },
 {
 "en": "Unlock an alarm",
@@ -12390,7 +12412,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1133"
+"id": "T1135"
 },
 {
 "en": "Offsets, modes, startup lines",
@@ -12401,7 +12423,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1134"
+"id": "T1136"
 },
 {
 "en": "Realtime characters",
@@ -12412,7 +12434,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1135"
+"id": "T1137"
 },
 {
 "en": "Resume",
@@ -12423,7 +12445,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1136"
+"id": "T1138"
 },
 {
 "en": "Reset, stops everything",
@@ -12434,7 +12456,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1137"
+"id": "T1139"
 },
 {
 "en": "Speed: reset, +10, -10, +1, -1",
@@ -12445,7 +12467,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1138"
+"id": "T1140"
 },
 {
 "en": "Power: reset, +10, -10, +1, -1",
@@ -12456,7 +12478,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1139"
+"id": "T1141"
 },
 {
 "en": "ESP commands",
@@ -12467,7 +12489,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1140"
+"id": "T1142"
 },
 {
 "en": "Only [ESP800] and [ESP220] are used by this page. The others come from the stock page; their meaning is not tested.",
@@ -12478,7 +12500,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1141"
+"id": "T1143"
 },
 {
 "en": "Firmware and connection info",
@@ -12489,7 +12511,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1142"
+"id": "T1144"
 },
 {
 "en": "<b>Runs</b> a file from the SD card. The laser may fire.",
@@ -12500,7 +12522,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1143"
+"id": "T1145"
 },
 {
 "en": "SD card status",
@@ -12511,7 +12533,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1144"
+"id": "T1146"
 },
 {
 "en": "List settings",
@@ -12522,7 +12544,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1145"
+"id": "T1147"
 },
 {
 "en": "Change a setting",
@@ -12533,7 +12555,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1146"
+"id": "T1148"
 },
 {
 "en": "Wi-Fi network list",
@@ -12544,7 +12566,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1147"
+"id": "T1149"
 },
 {
 "en": "System status",
@@ -12555,7 +12577,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1148"
+"id": "T1150"
 },
 {
 "en": "Seen in the stock page, purpose not confirmed",
@@ -12566,7 +12588,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1149"
+"id": "T1151"
 },
 {
 "en": "Restart the controller",
@@ -12577,7 +12599,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1150"
+"id": "T1152"
 },
 {
 "en": "Main $ settings",
@@ -12588,7 +12610,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1151"
+"id": "T1153"
 },
 {
 "en": "Setting",
@@ -12599,7 +12621,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1152"
+"id": "T1154"
 },
 {
 "en": "This machine",
@@ -12610,7 +12632,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1153"
+"id": "T1155"
 },
 {
 "en": "$10 status report mask",
@@ -12621,7 +12643,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1154"
+"id": "T1156"
 },
 {
 "en": "$20 soft limits",
@@ -12632,7 +12654,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1155"
+"id": "T1157"
 },
 {
 "en": "0 (off)",
@@ -12643,7 +12665,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1156"
+"id": "T1158"
 },
 {
 "en": "$21 hard limits",
@@ -12654,7 +12676,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1157"
+"id": "T1159"
 },
 {
 "en": "1 (on)",
@@ -12665,7 +12687,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1158"
+"id": "T1160"
 },
 {
 "en": "$22 homing",
@@ -12676,7 +12698,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1159"
+"id": "T1161"
 },
 {
 "en": "$23 homing direction",
@@ -12687,7 +12709,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1160"
+"id": "T1162"
 },
 {
 "en": "$30 / $31 power max / min",
@@ -12698,7 +12720,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1161"
+"id": "T1163"
 },
 {
 "en": "$32 laser mode",
@@ -12709,7 +12731,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1162"
+"id": "T1164"
 },
 {
 "en": "$42 tilt protection",
@@ -12720,7 +12742,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1163"
+"id": "T1165"
 },
 {
 "en": "1 on, 0 off",
@@ -12731,7 +12753,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1164"
+"id": "T1166"
 },
 {
 "en": "$110 / $111 max speed",
@@ -12742,7 +12764,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1165"
+"id": "T1167"
 },
 {
 "en": "$130 / $131 / $132 travel",
@@ -12753,7 +12775,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1166"
+"id": "T1168"
 },
 {
 "en": "Write down the output of <code>$$</code> before you change any setting.",
@@ -12764,7 +12786,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1167"
+"id": "T1169"
 },
 {
 "en": "Base address: <code>http://192.168.4.1</code>. Uploads use <b>POST</b>. No PUT request is known for this firmware. Deleting is a GET link, so opening it deletes at once.",
@@ -12775,7 +12797,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1168"
+"id": "T1170"
 },
 {
 "en": "Encode special characters: <code>$</code> = %24, space = %20, <code>#</code> = %23, <code>?</code> = %3F, <code>!</code> = %21, reset = %18. Replies arrive on the websocket (address from [ESP800], subprotocol <code>arduino</code>).",
@@ -12786,7 +12808,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1169"
+"id": "T1171"
 },
 {
 "en": "The stock page uses <code>/command?commandText=</code> and <code>/command_silent?commandText=</code>.",
@@ -12797,7 +12819,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1170"
+"id": "T1172"
 },
 {
 "en": "SD card: /upload",
@@ -12808,7 +12830,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1171"
+"id": "T1173"
 },
 {
 "en": "Controller storage: /files",
@@ -12819,7 +12841,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1172"
+"id": "T1174"
 },
 {
 "en": "<code>/upload</code> is the SD card. <code>/files</code> is the controller storage with the web pages. Do not mix them up. Createdir and deletedir are not used by this page.",
@@ -12830,7 +12852,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1173"
+"id": "T1175"
 },
 {
 "en": "Pages",
@@ -12841,7 +12863,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1174"
+"id": "T1176"
 },
 {
 "en": "The stock page also uses <code>/login</code>. This setup has no login.",
@@ -12852,7 +12874,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1175"
+"id": "T1177"
 },
 {
 "en": "For a PC on the engraver Wi-Fi. In Windows PowerShell type <code>curl.exe</code> instead of <code>curl</code>.",
@@ -12863,7 +12885,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1176"
+"id": "T1178"
 },
 {
 "en": "Delete a file from controller storage",
@@ -12874,7 +12896,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1177"
+"id": "T1179"
 },
 {
 "en": "List controller storage",
@@ -12885,7 +12907,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1178"
+"id": "T1180"
 },
 {
 "en": "Upload to controller storage",
@@ -12896,7 +12918,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1179"
+"id": "T1181"
 },
 {
 "en": "Replace SIZE with the file size in bytes. Keep this field order.",
@@ -12907,7 +12929,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1180"
+"id": "T1182"
 },
 {
 "en": "SD card: list, delete, upload, download",
@@ -12918,7 +12940,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1181"
+"id": "T1183"
 },
 {
 "en": "Send a command",
@@ -12929,7 +12951,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1182"
+"id": "T1184"
 },
 {
 "en": "Laser off:",
@@ -12940,7 +12962,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1183"
+"id": "T1185"
 },
 {
 "en": "Emergency stop (then send laser off):",
@@ -12951,7 +12973,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1184"
+"id": "T1186"
 },
 {
 "en": "The delete command is the recorded recovery method. The upload commands follow the page's request format and are not tested with curl.",
@@ -12962,7 +12984,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1185"
+"id": "T1187"
 },
 {
 "en": "Controller storage",
@@ -12973,7 +12995,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1186"
+"id": "T1188"
 },
 {
 "en": "Main page",
@@ -12984,7 +13006,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1187"
+"id": "T1189"
 },
 {
 "en": "Create page",
@@ -12995,7 +13017,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1188"
+"id": "T1190"
 },
 {
 "en": "This page",
@@ -13006,7 +13028,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1189"
+"id": "T1191"
 },
 {
 "en": "One language, for example lv",
@@ -13017,7 +13039,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1190"
+"id": "T1192"
 },
 {
 "en": "SD card",
@@ -13028,7 +13050,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1191"
+"id": "T1193"
 },
 {
 "en": "Saved settings",
@@ -13039,7 +13061,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1192"
+"id": "T1194"
 },
 {
 "en": "Presets",
@@ -13050,7 +13072,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1193"
+"id": "T1195"
 },
 {
 "en": "Protected file list, hidden",
@@ -13061,7 +13083,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1194"
+"id": "T1196"
 },
 {
 "en": "Main page backup",
@@ -13072,7 +13094,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1195"
+"id": "T1197"
 },
 {
 "en": "One line per job",
@@ -13083,7 +13105,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1196"
+"id": "T1198"
 },
 {
 "en": "Temporary laser file, deleted after use",
@@ -13094,7 +13116,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1197"
+"id": "T1199"
 },
 {
 "en": "Create project files",
@@ -13105,7 +13127,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1198"
+"id": "T1200"
 },
 {
 "en": "Main page broken",
@@ -13116,7 +13138,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1199"
+"id": "T1201"
 },
 {
 "en": "If Settings still opens, press <b>Roll back</b>.",
@@ -13127,7 +13149,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1200"
+"id": "T1202"
 },
 {
 "en": "If not, join the engraver Wi-Fi on a PC and delete the page with the <a>curl delete command</a>.",
@@ -13138,7 +13160,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1201"
+"id": "T1203"
 },
 {
 "en": "Reload <code>http://192.168.4.1</code>. The controller should offer an upload screen.",
@@ -13149,7 +13171,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1202"
+"id": "T1204"
 },
 {
 "en": "Upload a working <code>index.html.gz</code>.",
@@ -13160,7 +13182,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1203"
+"id": "T1205"
 },
 {
 "en": "Keep a copy of a working <code>index.html.gz</code> on your PC. The SD card backup cannot be restored from a page that does not open.",
@@ -13171,7 +13193,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1204"
+"id": "T1206"
 },
 {
 "en": "Other ways in",
@@ -13182,7 +13204,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1205"
+"id": "T1207"
 },
 {
 "en": "The engraver also works over USB with LightBurn. Hanboost developer files: <code>github.com/Hanboost/T1-Developer-Resources</code>",
@@ -13193,7 +13215,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1206"
+"id": "T1208"
 },
 {
 "en": "Avoid reflashing the controller firmware unless you must.",
@@ -13204,7 +13226,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1207"
+"id": "T1209"
 },
 {
 "en": "When you are asked",
@@ -13215,7 +13237,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1208"
+"id": "T1210"
 },
 {
 "en": "Once in each browser, before the first use, and again if this text changes. Settings shows the date.",
@@ -13226,7 +13248,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1209"
+"id": "T1211"
 },
 {
 "en": "Every confirmation of a dangerous action repeats that you are responsible for it.",
@@ -13237,7 +13259,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1210"
+"id": "T1212"
 },
 {
 "en": "HELP",
@@ -13248,7 +13270,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1211"
+"id": "T1213"
 },
 {
 "en": "Search help",
@@ -13259,7 +13281,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1212"
+"id": "T1214"
 },
 {
 "en": "This page has no STOP. To stop the machine, go to the main page or switch the power off.",
@@ -13270,7 +13292,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1213"
+"id": "T1215"
 },
 {
 "en": "↑ Contents",
@@ -13281,7 +13303,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1214"
+"id": "T1216"
 },
 {
 "en": "Read all of this before you switch the machine on.",
@@ -13292,7 +13314,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1215"
+"id": "T1217"
 },
 {
 "en": "Responsibility",
@@ -13303,7 +13325,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1216"
+"id": "T1218"
 },
 {
 "en": "Only the person who uses the machine is responsible: the one who holds it, switches it on, gives it a command or accepts the terms. Not the author of this software and not anybody else. See the <a>terms of use</a>.",
@@ -13314,7 +13336,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1217"
+"id": "T1219"
 },
 {
 "en": "Before somebody else uses the machine",
@@ -13325,7 +13347,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1218"
+"id": "T1220"
 },
 {
 "en": "Stop the job and switch the machine off.",
@@ -13336,7 +13358,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1219"
+"id": "T1221"
 },
 {
 "en": "Hand it over only when it is off.",
@@ -13347,7 +13369,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1220"
+"id": "T1222"
 },
 {
 "en": "The next person opens the page on their own device, reads the safety rules and accepts the terms.",
@@ -13358,7 +13380,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1221"
+"id": "T1223"
 },
 {
 "en": "If you accepted the terms and another person gets access to the machine in the same session, you are responsible for what they do.",
@@ -13369,7 +13391,7 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1222"
+"id": "T1224"
 },
 {
 "en": "How the page protects you",
@@ -13380,7 +13402,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1223"
+"id": "T1225"
 },
 {
 "en": "That file (<code>t1-run.nc</code>) is not shown in the file lists. If the page warns that it could not be removed, do not start it from another app: the laser would fire at once.",
@@ -13391,33 +13413,11 @@
 ],
 "warn": true,
 "note": "",
-"id": "T1224"
-},
-{
-"en": "<a>Manual high-power mode</a> is off and hidden after every start. It opens only after a full warning and a light test.",
-"lv": "<a>Manuālais lieljaudas režīms</a> pēc katras ieslēgšanas ir izslēgts un paslēpts. Tas atveras tikai pēc pilna brīdinājuma un gaismas pārbaudes.",
-"where": "Help, section Safety rules",
-"pages": [
-"help"
-],
-"warn": true,
-"note": "",
-"id": "T1225"
+"id": "T1226"
 },
 {
 "en": "In this mode you aim the laser yourself, at high power. Aim only at your material, never at yourself, other people, animals or anything else. Mirrors, shiny, glass and clear surfaces can send the beam into eyes.",
 "lv": "Šajā režīmā lieljaudas lāzeru vēršat jūs pats. Vērsiet to tikai uz savu materiālu, nekad uz sevi, citiem cilvēkiem, dzīvniekiem vai ko citu. Spoguļi, spīdīgas, stikla un caurspīdīgas virsmas var novirzīt staru acīs.",
-"where": "Help, section Manual high-power laser",
-"pages": [
-"help"
-],
-"warn": false,
-"note": "",
-"id": "T1226"
-},
-{
-"en": "For handheld engraving or cutting. The laser stays at full set power for the whole block, at most <b>10 seconds</b>.",
-"lv": "Gravēšanai vai griešanai ar roku. Visu bloku lāzers strādā ar pilnu iestatīto jaudu, ne ilgāk par <b>10 sekundēm</b>.",
 "where": "Help, section Manual high-power laser",
 "pages": [
 "help"
@@ -13515,28 +13515,6 @@
 "id": "T1235"
 },
 {
-"en": "Set <b>Power</b> and <b>Block time</b> (1 to 10 seconds).",
-"lv": "Iestatiet <b>Jauda</b> un <b>Bloka laiks</b> (no 1 līdz 10 sekundēm).",
-"where": "Help, section Manual high-power laser",
-"pages": [
-"help"
-],
-"warn": false,
-"note": "",
-"id": "T1236"
-},
-{
-"en": "The 10 second limit applies at any power and cannot be changed.",
-"lv": "10 sekunžu robeža ir spēkā ar jebkuru jaudu, un to nevar mainīt.",
-"where": "Help, section Manual high-power laser",
-"pages": [
-"help"
-],
-"warn": false,
-"note": "",
-"id": "T1237"
-},
-{
 "en": "The three tests, Lock the laser, the tilt test, and <b>Enable manual high-power mode</b>.",
 "lv": "Trīs pārbaudes, lāzera bloķēšana, sasvēršanas pārbaude un <b>Ieslēgt manuālo lieljaudas režīmu</b>.",
 "where": "Help, section Settings and console",
@@ -13545,18 +13523,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1238"
-},
-{
-"en": "10 s at most, at any power",
-"lv": "ne ilgāk par 10 s, ar jebkuru jaudu",
-"where": "Help, section All restrictions",
-"pages": [
-"help"
-],
-"warn": false,
-"note": "",
-"id": "T1239"
+"id": "T1236"
 },
 {
 "en": "off and hidden after every start and after 10 minutes without use",
@@ -13567,7 +13534,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1240"
+"id": "T1237"
 },
 {
 "en": "Manual laser button is gone",
@@ -13578,7 +13545,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1241"
+"id": "T1238"
 },
 {
 "en": "Normal after STOP, a restart, a reload or 10 minutes without use. Enable it again in Settings, Laser safety.",
@@ -13589,7 +13556,7 @@
 ],
 "warn": false,
 "note": "",
-"id": "T1242"
+"id": "T1239"
 },
 {
 "en": "The person who uses the machine now must accept them, on their own device. Do not accept them for somebody else.",
@@ -13600,17 +13567,94 @@
 ],
 "warn": false,
 "note": "",
+"id": "T1240"
+},
+{
+"en": "<a>Manual high-power mode</a> is off and hidden after every start. It opens only after a full warning and a light test. In the public release its power is locked at 1%.",
+"lv": "<a>Manuālais lieljaudas režīms</a> pēc katras ieslēgšanas ir izslēgts un paslēpts. Tas atveras tikai pēc pilna brīdinājuma un gaismas pārbaudes. Publiskajā versijā tā jauda ir bloķēta uz 1%.",
+"where": "Help, section Safety rules",
+"pages": [
+"help"
+],
+"warn": true,
+"note": "",
+"id": "T1241"
+},
+{
+"en": "<b>In the public release the power is locked at 1%</b> until the software and safety review is complete. A release with full power will follow only after that review.",
+"lv": "<b>Publiskajā versijā jauda ir bloķēta uz 1%</b>, līdz būs pabeigta programmatūras un drošības pārbaude. Versija ar pilnu jaudu iznāks tikai pēc šīs pārbaudes.",
+"where": "Help, section Manual high-power laser",
+"pages": [
+"help"
+],
+"warn": false,
+"note": "",
+"id": "T1242"
+},
+{
+"en": "For handheld use. The laser stays on for the whole block, at most <b>10 seconds</b>.",
+"lv": "Lietošanai ar roku. Lāzers ir ieslēgts visu bloku, ne ilgāk par <b>10 sekundēm</b>.",
+"where": "Help, section Manual high-power laser",
+"pages": [
+"help"
+],
+"warn": false,
+"note": "",
 "id": "T1243"
 },
 {
-"en": "Help for main page 0.9.0 and Create 0.3.1, updated 2026-12-28. Not yet confirmed on the machine: language files, the tilt test and the light and manual laser with small moves, enabling manual mode in Settings, removing the laser file after a power cut, a ready job started from a phone by QR code, Send to engrave from Create, and a real engraving compared with Hanboost.",
-"lv": "Palīdzība galvenajai lapai 0.9.0 un Izveidei 0.3.1, atjaunināta 2026-12-28. Iekārtā vēl nav apstiprināts: valodu faili, sasvēršanas pārbaude un gaisma un manuālais lāzers ar mazām kustībām, manuālā režīma ieslēgšana iestatījumos, lāzera faila dzēšana pēc strāvas pārtraukuma, no tālruņa ar QR kodu sākts gatavs darbs, Sūtīt uz gravēšanu no Izveides un īstas gravēšanas salīdzinājums ar Hanboost.",
-"where": "Help, top and bottom",
+"en": "Set <b>Block time</b> (1 to 10 seconds). There is no power setting while the power is locked.",
+"lv": "Iestatiet <b>Bloka laiks</b> (no 1 līdz 10 sekundēm). Kamēr jauda ir bloķēta, jaudas iestatījuma nav.",
+"where": "Help, section Manual high-power laser",
 "pages": [
 "help"
 ],
 "warn": false,
 "note": "",
 "id": "T1244"
+},
+{
+"en": "The 10 second limit cannot be changed.",
+"lv": "10 sekunžu robežu nevar mainīt.",
+"where": "Help, section Manual high-power laser",
+"pages": [
+"help"
+],
+"warn": false,
+"note": "",
+"id": "T1245"
+},
+{
+"en": "The time goes back to 10 seconds after a reload.",
+"lv": "Pēc pārlādes laiks atkal ir 10 sekundes.",
+"where": "Help, section Manual high-power laser",
+"pages": [
+"help"
+],
+"warn": false,
+"note": "",
+"id": "T1246"
+},
+{
+"en": "10 s at most, power locked at 1% in the public release",
+"lv": "ne ilgāk par 10 s, publiskajā versijā jauda bloķēta uz 1%",
+"where": "Help, section All restrictions",
+"pages": [
+"help"
+],
+"warn": false,
+"note": "",
+"id": "T1247"
+},
+{
+"en": "Help for main page 0.10.0 and Create 0.3.2, updated 2026-12-28. Tested on one T1 with version 0.9.0: tilt stop, tilt test, languages, a ready job by QR code, Send to engrave, a real engraving and the recovery page. Not yet confirmed on the machine: the 1% power lock of the manual laser, and removing the laser file after a power cut.",
+"lv": "Palīdzība galvenajai lapai 0.10.0 un Izveidei 0.3.2, atjaunināta 2026-12-28. Ar versiju 0.9.0 vienā T1 pārbaudīts: apstāšanās sasverot, sasvēršanas pārbaude, valodas, gatavs darbs ar QR kodu, Sūtīt uz gravēšanu, īsta gravēšana un atkopšanas lapa. Iekārtā vēl nav apstiprināts: manuālā lāzera jaudas bloķēšana uz 1% un lāzera faila dzēšana pēc strāvas pārtraukuma.",
+"where": "Help, top and bottom",
+"pages": [
+"help"
+],
+"warn": false,
+"note": "",
+"id": "T1248"
 }
 ]

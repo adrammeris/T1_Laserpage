@@ -82,7 +82,7 @@ pre{background:#0f1114;border:1px solid #2c3038;border-radius:8px;padding:10px;w
 <li>That file (<code>t1-run.nc</code>) is not shown in the file lists. If the page warns that it could not be removed, do not start it from another app: the laser would fire at once.</li>
 <li>PAUSE turns the laser off. RESUME continues the job.</li>
 <li>Keep <a href="#tiltp">tilt protection</a> on. Without it the laser keeps firing when the machine is tilted or falls over.</li>
-<li><a href="#manual">Manual high-power mode</a> is off and hidden after every start. It opens only after a full warning and a light test.</li>
+<li><a href="#manual">Manual high-power mode</a> is off and hidden after every start. It opens only after a full warning and a light test. In the public release its power is locked at 1%.</li>
 <li>The laser fires only through files on the SD card, which the machine runs itself. The page's files always end with laser off.</li>
 <li>Do not fire the laser by typing commands in the console or a browser address. This has dropped the Wi-Fi and once left the laser on until the power was cut.</li>
 <li>Remove fumes with ventilation. Keep a fire extinguisher near. Never engrave PVC or vinyl.</li>
@@ -146,7 +146,8 @@ pre{background:#0f1114;border:1px solid #2c3038;border-radius:8px;padding:10px;w
 
 <details id="manual" data-g="Screens and functions"><summary>Manual high-power laser</summary><div class="in">
 <div class="warn"><p>In this mode you aim the laser yourself, at high power. Aim only at your material, never at yourself, other people, animals or anything else. Mirrors, shiny, glass and clear surfaces can send the beam into eyes.</p><p>You are responsible for what happens.</p></div>
-<p>For handheld engraving or cutting. The laser stays at full set power for the whole block, at most <b>10 seconds</b>.</p>
+<div class="warn"><p><b>In the public release the power is locked at 1%</b> until the software and safety review is complete. A release with full power will follow only after that review.</p></div>
+<p>For handheld use. The laser stays on for the whole block, at most <b>10 seconds</b>.</p>
 <p>The mode is <b>off and hidden after every start</b>, so it cannot be used by accident.</p>
 <h3>Enable it</h3>
 <ol>
@@ -164,14 +165,14 @@ pre{background:#0f1114;border:1px solid #2c3038;border-radius:8px;padding:10px;w
 <p>Then you start again from the first step.</p>
 <h3>Use</h3>
 <ol>
-<li>Set <b>Power</b> and <b>Block time</b> (1 to 10 seconds).</li>
+<li>Set <b>Block time</b> (1 to 10 seconds). There is no power setting while the power is locked.</li>
 <li>Press <b>Start manual laser</b> and confirm.</li>
 <li>Press <b>Acknowledge</b> during the block to get another block. If you do not, the laser stops at the end.</li>
 </ol>
 <ul>
 <li>The head stays where it is.</li>
-<li>The 10 second limit applies at any power and cannot be changed.</li>
-<li>Power and time go back to 1% and 10 seconds after a reload.</li>
+<li>The 10 second limit cannot be changed.</li>
+<li>The time goes back to 10 seconds after a reload.</li>
 <li>A test without the laser is available.</li>
 </ul>
 </div></details>
@@ -355,7 +356,7 @@ pre{background:#0f1114;border:1px solid #2c3038;border-radius:8px;padding:10px;w
 <tr><td>Move speed</td><td>up to 1000 mm/min</td></tr>
 <tr><td>Power scale</td><td>S0 to S1000 (1% = S10)</td></tr>
 <tr><td>Positioning light</td><td>5% at most</td></tr>
-<tr><td>Manual block</td><td>10 s at most, at any power</td></tr>
+<tr><td>Manual block</td><td>10 s at most, power locked at 1% in the public release</td></tr>
 <tr><td>Job overrides</td><td>10 to 200%</td></tr>
 <tr><td>Preview and framing</td><td>files up to 2 MB</td></tr>
 <tr><td>Create pictures</td><td>40 MB at most, SVG 3 MB</td></tr>
@@ -601,7 +602,7 @@ GET  /NAME</pre>
 </ul>
 </div></details>
 
-<p class="m">Help for main page 0.9.0 and Create 0.3.1, updated 2026-12-28. Not yet confirmed on the machine: language files, the tilt test and the light and manual laser with small moves, enabling manual mode in Settings, removing the laser file after a power cut, a ready job started from a phone by QR code, Send to engrave from Create, and a real engraving compared with Hanboost.</p>
+<p class="m">Help for main page 0.10.0 and Create 0.3.2, updated 2026-12-28. Tested on one T1 with version 0.9.0: tilt stop, tilt test, languages, a ready job by QR code, Send to engrave, a real engraving and the recovery page. Not yet confirmed on the machine: the 1% power lock of the manual laser, and removing the laser file after a power cut.</p>
 </main>
 </div>
 <button class="btn" id="top" type="button">&uarr; Contents</button>
@@ -637,7 +638,7 @@ function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){retu
    {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
 var Lang=(function(){
  var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
- var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogun93vc",TOTAL=1244;
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogudkkb6",TOTAL=1248;
  function norm(s){return s.replace(/\s+/g," ").trim()}
  function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}

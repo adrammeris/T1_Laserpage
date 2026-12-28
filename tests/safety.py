@@ -30,8 +30,12 @@ with sync_playwright() as p:
     # stop during the light test
     unlock(stop=True);a.tap("#stopbar button:has-text('STOP')");a.wait(4000);ck("STOP in test: off, locked, no question",a.m("!M.laser") and not ask() and off());click("bwifi");a.wait(5000)
     # ten minutes
-    unlock();a.f.evaluate("window.__d=Date.now;Date.now=()=>__d()+590000");a.wait(2500)
-    a.f.evaluate("Date.now=()=>__d()+601000");a.wait(2500);ck("off after 10 minutes",off() and "10 minutes" in scr(),scr());a.f.evaluate("Date.now=__d");a.wait(1500)
+    a.f.evaluate("window.__d=Date.now")
+    for _ in range(4):   # the clock jump can also look like a silent engraver, then try again
+        unlock();a.f.evaluate("Date.now=()=>__d()+590000");a.wait(2500)
+        a.f.evaluate("Date.now=()=>__d()+601000");a.wait(2500);x=scr();o=off();a.f.evaluate("Date.now=__d");a.wait(1500)
+        if "stopped answering" not in x:break
+    ck("off after 10 minutes",o and "10 minutes" in x,x)
     # power cycle with the page open
     unlock();a.m("T1.power()");a.wait(1000);ck("power off switches it off",off());a.wait(12000);ck("still locked when back",a.m("!!T1.ws") and off())
     # page change locks

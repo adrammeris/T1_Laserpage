@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 (2026-12-28): main page 0.10.0, Create 0.3.2, Help, Latvian version 3
+
+Checked in the simulator only, not yet on the machine. For testing and research only, not for real work.
+
+- Manual high-power mode: power is locked at 1% until the software and safety review is complete. Every block is written at 1%, whatever value the browser holds. The power slider is gone, the warnings stay.
+- A release with full power will follow only after that review. Help says so too.
+- Help: list of what was tested on the machine brought up to date.
+- Create 0.3.2: only the shared language data changed.
+
 ## 0.9.0 (2026-12-28): main page 0.9.0, Create 0.3.1, Help, Latvian version 2
 
 Tested on one Hanboost T1. For testing and research only, not for real work.

@@ -32,9 +32,9 @@ with sync_playwright() as p:
     a.tap("#nav [data-id=engrave]");a.wait(800);a.tap("#pnew");a.pg.wait_for_selector("#din:not([hidden])");a.pg.fill("#din","Wood");a.pg.click("#dok");a.wait(1500);ck("preset saved","Wood" in a.m("SDc.f['/t1-presets.json']||''"))
     # page install and roll back
     a.tap("#nav [data-id=settings]");a.wait(300);a.tap("#openf");a.wait(1500);import re
-    t=open("pages/main.html").read().replace('PAGE_VERSION="0.9.0','PAGE_VERSION="0.8.9',1)
+    t=open("pages/main.html").read().replace('PAGE_VERSION="0.10.0','PAGE_VERSION="0.8.9',1)
     a.f.set_input_files("#flup",{"name":"index.html","mimeType":"text/html","buffer":t.encode()});q=a.ok();ck("install asks",'0.8.9' in q,q);a.wait(9000);ck("installed",a.m("Flash1.f['index.html.gz'].text.includes('0.8.9')")and a.m("!!T1.ws"),a.m("T1.log.slice(-6).join('/')"))
-    a.tap("#nav [data-id=settings]");a.wait(300);a.tap("#pgroll");q=a.ok();ck("roll back asks",'0.9.0' in q);a.wait(7000);ck("rolled back",a.m("Flash1.f['index.html.gz'].text===PAGES.main.text"))
+    a.tap("#nav [data-id=settings]");a.wait(300);a.tap("#pgroll");q=a.ok();ck("roll back asks",'0.10.0' in q);a.wait(7000);ck("rolled back",a.m("Flash1.f['index.html.gz'].text===PAGES.main.text"))
     # create -> engrave
     a.tap("#navcreate");a.wait(3500);ck("Create opens",a.m("loc.pathname")=='/create.html' and T("Review and save"));a.f.click("text=+ Text");a.wait(200);a.f.fill("#txt","Hi");a.f.click("text=Review and save");a.wait(3000);a.pg.screenshot(path="/tmp/p5.png")
     a.f.click("button:text-is('Save to SD card')");a.wait(2500);a.f.click("button:text-is('Send to engrave')");a.wait(500);a.f.click("button:text-is('Leave without saving')");a.wait(5000)

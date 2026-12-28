@@ -116,7 +116,7 @@ function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){retu
    {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
 var Lang=(function(){
  var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
- var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogun93vc",TOTAL=1244;
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogudkkb6",TOTAL=1248;
  function norm(s){return s.replace(/\s+/g," ").trim()}
  function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
@@ -199,7 +199,7 @@ var Lang=(function(){
   ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title","placeholder"]})};
  return L})();
 /*COMMON-END*/
-var PAGE_VERSION="0.9.0 (safety texts, manual mode hidden)";
+var PAGE_VERSION="0.10.0 (manual power locked at 1%)";
 
 /* Command reference table. Every firmware command lives here. If testing shows a command is wrong, change it here only.
    tested:false means not yet confirmed on the machine. {x} {y} {f} {s} {d} are filled in when the command is sent. */
@@ -412,6 +412,11 @@ var Hold={on:false,busy:false,from:null,
   Hold.on=false;Hold.busy=false;draw();return msg}};
 /* A manual high-power block is never longer than this, at any power. Not a setting. */
 var MANMAX=10;
+/* Highest power of a manual block in percent. Not a setting. Locked at 1 until the software and safety review is complete.
+   Used where the block is written (Man.start), so a value held by the browser cannot raise it. */
+var MANPOWER=1;
+function manPower(){var p=+Store.get("manPct");return MANPOWER<=1?MANPOWER:Math.max(0.1,Math.min(MANPOWER,p||1))}
+function manLocked(){return MANPOWER<=1?'<div class="box warn"><b>Power is locked at 1% until the software and safety review is complete.</b></div>':""}
 /* The firmware's tilt sensor stops the laser only while the machine reports a movement. During a wait (G4) it does nothing, on or off.
    So the head trembles by 0.05 mm (4 motor steps) instead of waiting, and ends exactly where it began. No G4 while the laser fires. */
 function tremble(x,sec,d){
@@ -604,8 +609,8 @@ function manState(){var e=el("manbox");if(e)e.hidden=!Man.open;manSet()}
 function manSet(){
  var d=el("manset");if(!d)return;
  var m=Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"";
- if(Man.open)d.innerHTML='<b>Manual mode is on.</b>'+m+mu("The button is now on Control. It switches off after "+MANIDLE/60+" minutes without use.")+row(btn("mgo","Open manual laser","danger"),btn("moff","Switch off"));
- else d.innerHTML='<b>Off</b>'+mu(esc(Man.why))+mu("For handheld engraving or cutting at high power, at most "+MANMAX+" seconds per block. Hidden on Control until you enable it here.")+
+ if(Man.open)d.innerHTML='<b>Manual mode is on.</b>'+manLocked()+m+mu("The button is now on Control. It switches off after "+MANIDLE/60+" minutes without use.")+row(btn("mgo","Open manual laser","danger"),btn("moff","Switch off"));
+ else d.innerHTML='<b>Off</b>'+mu(esc(Man.why))+manLocked()+(MANPOWER<=1?mu("For handheld use, at most "+MANMAX+" seconds per block. Hidden on Control until you enable it here."):mu("For handheld engraving or cutting at high power, at most "+MANMAX+" seconds per block. Hidden on Control until you enable it here."))+
   '<ol class="steps"><li>Read the whole warning, tick every box and type <b>confirm</b>.</li><li>The laser fires at 1% for 4 seconds where the head is now. Put scrap material under it.</li><li>Answer if it went off by itself.</li></ol>'+
   btn("munlock",Man.testing?"Light test running":"Enable manual high-power mode","danger big",Man.testing)+m+
   mu("It switches off after STOP, a restart, a lost connection, a tilt, a reload (also after opening Create or Help) or "+MANIDLE/60+" minutes without use. Then you start again from step 1.");
@@ -617,7 +622,7 @@ Man.unlock=async function(){
  if(Man.testing||Man.open)return;
  var g=Man.gate();if(g)return say(g);
  var safe=tiltSafe();
- if(!await askSafe({title:"DANGER: Enable manual high-power mode",legal:true,html:(safe?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>')+MANRISK+safetyHtml()+'<p>Next: a light test. The laser fires at 1% for 4 seconds where the head is now.</p>',
+ if(!await askSafe({title:"DANGER: Enable manual high-power mode",legal:true,html:(safe?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>')+manLocked()+MANRISK+safetyHtml()+'<p>Next: a light test. The laser fires at 1% for 4 seconds where the head is now.</p>',
   check:["I have read and understood the whole warning.","Goggles are on. No people, animals, mirrors, shiny or clear surfaces are near the beam.","I am responsible for everything that happens, also if another person uses the machine."].concat(safe?[]:["I accept working without tilt protection."]),word:"confirm",yes:"Start light test"}))return;
  g=Man.gate()||(safe&&!tiltSafe()?"Tilt protection was switched off. Start again.":"");if(g)return say(g);
  var n=Man.n;Man.testing=true;Hold.begin();say("Light test running: 1% for 4 seconds.");
@@ -634,7 +639,7 @@ function laserLock(){Store.set("laserOk2",0);S.moveOk=S.stopOk=false;LS.set("tMo
 Man.start=async function(){
  function no(){Man.watch();var g=Man.open?Man.gate():"Manual mode is off.";if(g){Man.msg=g;manShow()}return g}
  if(no())return;
- var p=Store.get("manPct"),len=Math.max(1,Math.min(MANMAX,Math.round(+Store.get("manSec"))||1));
+ var p=manPower(),len=Math.max(1,Math.min(MANMAX,Math.round(+Store.get("manSec"))||1));
  if(!await askSafe({title:"DANGER: Start the manual laser?",html:(tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+"</b></div>")+"<p>The laser fires at <b>"+p+"%</b> power in blocks of "+len+" s. It stops after a block unless you press Acknowledge during it.</p>"+AIMS+"<p>Goggles on, nobody near the beam, hand near the power switch?</p>",yes:"Start laser",legal:true}))return;
  if(no())return;
  Man.used=Date.now();Man.on=true;Man.acked=false;Man.len=len;Man.pct=p;Man.msg="";clearInterval(Man.tm);Man.tm=setInterval(manUi,250);Hold.begin();manShow();
@@ -1597,10 +1602,10 @@ function preBind(){
 /* Manual mode: a subpage of Control. Settings first, then the running view with the countdown. */
 register("manual","Manual laser",function(){
  if(Man.on)return'<section class="box live"><h2>Manual high-power mode</h2><div style="text-align:center"><div class="num" id="mcount" style="font-size:72px;font-weight:700;line-height:1.1"></div>'+mu("until the laser turns off")+'</div><progress id="mbar" max="100" value="100"></progress>'+
-  btn("mack","Acknowledge","act","")+mu("Press once during each block to run another "+Man.len+" s. The head stays where it is.")+row('<span class="mu">Power <b style="color:var(--tx)">'+Man.pct+'%</b></span>','<span class="mu" style="text-align:right">Block <b style="color:var(--tx)">'+Man.len+' s</b></span>')+'</section>';
+  btn("mack","Acknowledge","act","")+mu("Press once during each block to run another "+Man.len+" s. The head stays where it is.")+row('<span class="mu">Power <b style="color:var(--tx)">'+Man.pct+'%</b></span>','<span class="mu" style="text-align:right">Block <b style="color:var(--tx)">'+Man.len+' s</b></span>')+manLocked()+'</section>';
  var busy=Exec.busy||Exec.writing||Hold.busy;
- if(!Man.open)return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",'<div class="top"><b style="font-size:18px">Off</b>'+LOCK.replace(/"12"/g,'"22"')+'</div>',mu(esc(Man.why)),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",mu("To use it again, enable it from the start in Settings, Laser safety."),btn("mset","Go to Settings","act"));
- return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>','<div class="box warn">'+AIMS+'<p>Goggles on. Never leave the laser alone. Full power for the whole block can start a fire.</p><p>'+RESP+'</p></div>',sld("Power","manPct",0.1,100,0.1,"%",5),sld("Block time","manSec",1,MANMAX,1,"s"),mu("At most "+MANMAX+" seconds per block, at any power."),
+ if(!Man.open)return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",'<div class="top"><b style="font-size:18px">Off</b>'+LOCK.replace(/"12"/g,'"22"')+'</div>',manLocked(),mu(esc(Man.why)),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",mu("To use it again, enable it from the start in Settings, Laser safety."),btn("mset","Go to Settings","act"));
+ return btn("mback","&#8592; Back to Control")+box("Manual high-power mode",tiltSafe()?"":'<div class="box blocked"><b>'+tiltWarn()+'</b> The laser keeps firing if the machine is tilted or falls over.</div>','<div class="box warn">'+AIMS+'<p>Goggles on. Never leave the laser alone. Full power for the whole block can start a fire.</p><p>'+RESP+'</p></div>',manLocked(),MANPOWER<=1?"":sld("Power","manPct",0.1,MANPOWER,0.1,"%",5),sld("Block time","manSec",1,MANMAX,1,"s"),MANPOWER<=1?mu("At most "+MANMAX+" seconds per block."):mu("At most "+MANMAX+" seconds per block, at any power."),
   btn("mstart","Start manual laser","act big",busy),Man.msg?'<div class="box warn" role="status">'+esc(Man.msg)+'</div>':"",mu("Asks before it starts. Runs one block, then stops unless you press Acknowledge. The head stays where it is."),
   '<hr><h3>Check without the laser</h3>',mu("Runs a 2 second block with the laser off and checks that the head did not move."),btn("mtest","Test: head stays in place","",busy),'<hr>',btn("mlock","Switch off manual mode"))
 },function(){

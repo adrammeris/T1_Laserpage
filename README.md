@@ -29,11 +29,11 @@ This software controls a laser that can blind, burn and start a fire. **You use 
 - **Create:** make a G-code file from pictures, text and shapes.
 - **Help:** manual, command list, recovery and terms of use.
 - **Languages:** English, and Latvian as an extra file.
-- **Manual high-power mode** is off and hidden after every start, needs a full warning and a light test, and fires at most 10 seconds per block. Laser tests must pass before the laser can be used at all.
+- **Manual high-power mode** is off and hidden after every start, needs a full warning and a light test, and fires at most 10 seconds per block. **Its power is locked at 1% until the software and safety review is complete.** A release with full power will follow only after that review. Laser tests must pass before the laser can be used at all.
 
 ## Tested on
 
-One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.9.0 and confirmed on the machine: tilting stops the machine, the tilt test, switching languages, a ready job started by QR code, "Send to engrave" from Create, a real engraving and the recovery page. The end of the Help page in 0.9.0 was written before these tests and still lists some of them as not confirmed. Other hardware or firmware versions are untested.
+One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.9.0 and confirmed on the machine: tilting stops the machine, the tilt test, switching languages, a ready job started by QR code, "Send to engrave" from Create, a real engraving and the recovery page. Version 0.10.0 changes the manual laser power and texts; it was checked in the simulator, not yet on the machine. Other hardware or firmware versions are untested.
 
 ## Not reviewed
 
@@ -42,7 +42,7 @@ One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm).
 
 ## Install
 
-Read [INSTALL.md](INSTALL.md) first, and **back up your original page before you change anything**. Ready-made files are in [`release/0.9.0/`](release/0.9.0/).
+Read [INSTALL.md](INSTALL.md) first, and **back up your original page before you change anything**. Ready-made files are in [`release/0.10.0/`](release/0.10.0/).
 
 ## Develop
 

@@ -117,7 +117,7 @@ function termsHtml(){return'<ol class="terms">'+TERMS.items.map(function(x){retu
    {0} is a value that the page fills in. <b>, <code>, <a>, <br> may stand inside a text. */
 var Lang=(function(){
  var L={code:"en",name:"English",info:null},exact,pats,memo=new Map(),outs=new Set(),ob=null,rec=new WeakMap();
- var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogun93vc",TOTAL=1244;
+ var WARN="y2lh6g0n3tvv486rm4i65nqwq6nbdlkzvat9a73cvx200ra1t8hqlfexipefjmomn8vu2ons44am7qwcuo6obvf95dctf3cjlry2lj7zu6dl2o3iyb6udgs3tdd4vzvr3m1rzgi3l3f1g7znsbkedj44zq4vc1h4ldiwf24szspdpetws15xy2luy6wmopaq2yxeqa9ym7jws3lr7g4ygm88d66mziiits6m2af0klpsoaxtqxrjfjjli9gt84s680jaq71h34oq4rvt7kqz813tf7z2052m1gamwc76pqkyf90a8gmfnqphmv3r4fk10ed01p3itat2y4vesrjr53a6vjawvq5gt7rdrv9da1nyz5hfekysqoofay2egof8b88880173omwtlkrfook7n0u5j7usy6bplrd1b7lys84oded1phlx6n81c4dxqecr446su1ccnp0gpl4j6x8t6qp1qy0mgm2thdm2gp61cxnxaizwjk2vgymiano2u283ihiz7sx2tzall9rhxzrq50qimx2x3p1gc86qc909rlewjryzdn57e8s4uoeyk4yyvtk37krnt7wl7qldaosgpudorauch9tfn1t3jmtbrlcwzcbz887i0rlng0mhbxalatc8wfbgriammdy1nhip3ffc01axz2q9b8wygniljdl6pn507oltuvds9w9hnbitd57ewbxogudkkb6",TOTAL=1248;
  function norm(s){return s.replace(/\s+/g," ").trim()}
  function marks(s){return(s.match(/\{\d\}|<\/?(?:b|code|a|br)>/g)||[]).sort().join("")}
  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return("00000"+((h>>>0)%60466176).toString(36)).slice(-5)}
@@ -203,7 +203,7 @@ var Lang=(function(){
 Lang.init('create');
 /* T1 Create. Separate drawing page for the Hanboost T1. Talks to the stock firmware only.
    Modules: Cfg, Net, Machine, Files, Store, Doc, Render, Trace, Gcode, View, UI, Screens. */
-const VERSION='0.3.1';
+const VERSION='0.3.2';
 
 /* ---------- Cfg: every command and address in one place ---------- */
 const CMD={status:'?',settings:'$$',info:'[ESP800]',home:'$H',off:'M5',pause:'!',resume:'~',reset:'\x18'};
