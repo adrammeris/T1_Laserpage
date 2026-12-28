@@ -2,6 +2,8 @@
 
 Laser-only web pages for phones and PCs, replacing the stock web page of the Hanboost T1 engraver. They run from the engraver itself: no app, no internet, no extra hardware.
 
+**For testing and research only, not for real work.** This software is provided "as is", without any warranty.
+
 **Beta.** Unofficial. Not made, checked or approved by Hanboost. "Hanboost" is named only to say which machine this is for.
 
 ## Safety first
@@ -31,7 +33,7 @@ This software controls a laser that can blind, burn and start a fire. **You use 
 
 ## Tested on
 
-One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.8.0 and reports that it works. Version 0.9.0 is tested in the simulator only. Not every function has been checked one by one on the machine; the end of the Help page lists what is not confirmed. Other hardware or firmware versions are untested.
+One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.9.0 and confirmed on the machine: tilting stops the machine, the tilt test, switching languages, a ready job started by QR code, "Send to engrave" from Create, a real engraving and the recovery page. The end of the Help page in 0.9.0 was written before these tests and still lists some of them as not confirmed. Other hardware or firmware versions are untested.
 
 ## Not reviewed
 

@@ -2,6 +2,8 @@
 
 ## 0.9.0 (2026-12-28): main page 0.9.0, Create 0.3.1, Help, Latvian version 2
 
+Tested on one Hanboost T1. For testing and research only, not for real work.
+
 - Manual high-power mode is hidden on Control until it is enabled in Settings. Enabling needs the full warning, three checkboxes, the word "confirm" and a light test. It is never stored: a reload, restart, STOP, lost connection, tilt or 10 minutes without use switches it off.
 - A manual block is at most 10 seconds at any power. The two settings for this limit are gone. Acknowledge still runs another block.
 - The temporary laser file is hidden in all file lists. It is also removed after a power cut or reload, and the page warns if it cannot be removed.

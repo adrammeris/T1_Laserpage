@@ -1,5 +1,7 @@
 # Install, update and roll back
 
+**For testing and research only, not for real work.** This software is provided "as is", without any warranty.
+
 Do this while the machine is idle. Join the engraver Wi-Fi; the address is `http://192.168.4.1`.
 
 **Upload the `.gz` files as they are. Do not unpack them, rename them or upload `.html` files.**
@@ -39,7 +41,7 @@ After an update to 0.9.0 the page asks you to read and accept the new safety rul
 ## Roll back
 
 - If the page opens: Settings > Web page and storage > Roll back (returns the previous version of these pages).
-- If the page does not open, or to return to the original page: open `http://192.168.4.1/?forcefallback=yes` and upload your backup, named `index.html.gz`. This upload screen is documented for the ESP3D 2.1 firmware but **has not been tested on the T1**.
+- If the page does not open, or to return to the original page: open `http://192.168.4.1/?forcefallback=yes` and upload your backup, named `index.html.gz`. This recovery page was tested on one T1.
 - If that does not work, delete the page and reload; the controller should then offer the upload screen:
 
 ```
