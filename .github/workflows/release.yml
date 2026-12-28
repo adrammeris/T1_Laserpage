@@ -1,0 +1,51 @@
+# Makes a DRAFT release with the four engraver files from release/<version>/. It never publishes: a person does that.
+# Start it by hand: Actions > Draft release > Run workflow.
+name: Draft release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, for example 0.10.0"
+        required: true
+        type: string
+      check_only:
+        description: "Only check the files, make no release"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: draft-release
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+      SHA: ${{ github.sha }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Get the code
+        run: |
+          [ "$BRANCH" = main ] || { echo "Run this on the main branch."; exit 1; }
+          gh auth setup-git
+          git clone --quiet "https://github.com/$GH_REPO" code
+          git -C code checkout --quiet "$SHA"
+      - name: Check the release files
+        working-directory: code
+        run: python3 release.py check "$VERSION"
+      - name: Make the draft release
+        if: ${{ !inputs.check_only }}
+        working-directory: code
+        run: |
+          tags=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -Fxq "v$VERSION" <<< "$tags"; then
+            echo "There is already a release or draft for v$VERSION. Nothing was changed."; exit 1
+          fi
+          cd "release/$VERSION"
+          tail -n +2 README.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" --draft --prerelease --target "$SHA" \
+            --title "T1 laser pages $VERSION (beta)" --notes-file "$RUNNER_TEMP/notes.md" \
+            index.html.gz create.html.gz help.html.gz lang-lv.json.gz
+          echo "Draft made. Open Releases, check it and press Publish release." >> "$GITHUB_STEP_SUMMARY"
