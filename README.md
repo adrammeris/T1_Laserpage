@@ -44,6 +44,11 @@ One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm).
 
 Read [INSTALL.md](INSTALL.md) first, and **back up your original page before you change anything**. Ready-made files are in [`release/0.10.0/`](release/0.10.0/).
 
+## Documents
+
+- [Quick start](docs/T1-laser-quick-start.pdf) (PDF)
+- [User manual](docs/T1-laser-user-manual.pdf) (PDF)
+
 ## Develop
 
 The pages are plain HTML and JavaScript. A simulated engraver runs them without a machine.
