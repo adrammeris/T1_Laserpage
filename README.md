@@ -33,7 +33,7 @@ This software controls a laser that can blind, burn and start a fire. **You use 
 
 ## Tested on
 
-One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.9.0 and confirmed on the machine: tilting stops the machine, the tilt test, switching languages, a ready job started by QR code, "Send to engrave" from Create, a real engraving and the recovery page. Version 0.10.0 changes the manual laser power and texts; it was checked in the simulator, not yet on the machine. Other hardware or firmware versions are untested.
+One Hanboost T1 (ESP32, MKS GRBL 1.1h, access point mode, work area 55 x 55 mm). The owner installed version 0.9.0 and confirmed on the machine: tilting stops the machine, the tilt test, switching languages, a ready job started by QR code, "Send to engrave" from Create, a real engraving and the recovery page. Version 0.10.0 changes the manual laser power and texts; it was installed on the same machine, and tilting stops it. The 1% power limit of the manual laser is not confirmed on the machine. Other hardware or firmware versions are untested.
 
 ## Not reviewed
 
