@@ -17,6 +17,10 @@ Checked in the simulator only. The version before it was tested on one Hanboost 
 - Mirrors, shiny metal, glass and glossy surfaces can throw the beam into eyes. It also goes through clear and thin materials.
 - The person who uses the machine is responsible for everything that happens. Do not accept the terms and then hand the machine over.
 
+## Documents
+- [Quick start (PDF)](https://github.com/adrammeris/T1_Laserpage/blob/main/docs/T1-laser-quick-start.pdf)
+- [User manual (PDF)](https://github.com/adrammeris/T1_Laserpage/blob/main/docs/T1-laser-user-manual.pdf)
+
 ## Upload the .gz files, not unpacked HTML
 - Upload the files exactly as downloaded, ending in `.gz`.
 - Do not unpack or rename them. Do not upload `.html` files.
