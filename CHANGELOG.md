@@ -2,7 +2,7 @@
 
 ## 0.10.0 (2026-12-28): main page 0.10.0, Create 0.3.2, Help, Latvian version 3
 
-Checked in the simulator only, not yet on the machine. For testing and research only, not for real work.
+Installed on one Hanboost T1: tilting stops it. The 1% power limit is not confirmed on the machine. For testing and research only, not for real work.
 
 - Manual high-power mode: power is locked at 1% until the software and safety review is complete. Every block is written at 1%, whatever value the browser holds. The power slider is gone, the warnings stay.
 - A release with full power will follow only after that review. Help says so too.

@@ -5,7 +5,7 @@
 ### **For testing and research only, not for real work.** This software is provided "as is", without any warranty.
 
 Main page 0.10.0, Create 0.3.2, Help, Latvian (not reviewed).
-Checked in the simulator only. The version before it was tested on one Hanboost T1.
+Installed on one Hanboost T1: tilting stops it. The 1% power limit is not confirmed on the machine.
 
 ## New in 0.10.0
 - **Manual mode power is locked at 1%** until the software and safety review is complete. A release with full power will follow only after that review.
